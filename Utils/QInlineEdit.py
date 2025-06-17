@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QLineEdit
 from Utils.IQResponsive import IQResponsive
-from PySide6.QtGui import QFont, QFontMetrics
+from PySide6.QtGui import QFont, QFontMetrics, QColor, QPalette
 from PySide6.QtCore import Qt
 
 class QInlineEdit(QLineEdit, IQResponsive):
@@ -33,3 +33,9 @@ class QInlineEdit(QLineEdit, IQResponsive):
     def setScale(self, scale: float):
         self.windowScale = scale
         self._updateFont()
+
+    def setHighlightedColors(self, backgroundColor: QColor, textColor: QColor):
+        pal = self.palette()
+        pal.setColor(QPalette.All, QPalette.Highlight, backgroundColor)
+        pal.setColor(QPalette.All, QPalette.HighlightedText, textColor)
+        self.setPalette(pal)

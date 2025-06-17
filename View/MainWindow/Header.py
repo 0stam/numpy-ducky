@@ -1,6 +1,9 @@
 from PySide6.QtWidgets import QHBoxLayout, QWidget, QPushButton
 from Utils.QBetterLabel import QBetterLabel
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSize
+from PySide6.QtGui import QIcon
+from Constants import Constants
+from Utils.QIconedPushButton import QIconedPushButton
 
 from View.IViewManager import IViewManager
 
@@ -20,9 +23,9 @@ class Header(QHBoxLayout):
     def _getNavigationPanel(self):
         otherLabel = QBetterLabel(f"Current level: {self.viewManager.getCurrentLevel()}", 16)
         
-        leftButton = QPushButton("Previous")
+        leftButton = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(24, 24))
         leftButton.clicked.connect(self.viewManager.switchToPreviousView)
-        rightButton = QPushButton("Next")
+        rightButton = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(24, 24))
         rightButton.clicked.connect(self.viewManager.switchToNextMenu)
 
         navigationLayout = QHBoxLayout()

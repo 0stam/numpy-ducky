@@ -2,6 +2,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QLabel
 from PySide6.QtGui import QFont
 from PySide6.QtCore import Qt
 from View.IViewManager import IViewManager
+from Constants import Constants
 
 from View.ILevelView import ILevelView
 from View.LevelView.LevelView import LevelView
@@ -20,7 +21,7 @@ class MainWindow(QResponsiveWindow, IViewManager):
         self.view: ILevelView = LevelView(self, level=LevelExample())
         
         self.setWindowTitle("Numpy Ducky")
-        self.setStyleSheet("background-color: #D7AC00;")
+        self.setStyleSheet(f"background-color: {Constants.BAKCGORUND_COLOR};")
 
         mainWidget = QWidget()
         mainWidget.setContentsMargins(10, 5, 10, 5)

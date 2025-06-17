@@ -19,7 +19,8 @@ class MainWindow(QResponsiveWindow, IViewManager):
         IViewManager.__init__(self)
         self.view: ILevelView = LevelView(self, level=LevelExample())
         
-        self.setWindowTitle("Main Window")
+        self.setWindowTitle("Numpy Ducky")
+        self.setStyleSheet("background-color: #D7AC00;")
 
         mainWidget = QWidget()
         mainWidget.setContentsMargins(10, 5, 10, 5)
@@ -33,6 +34,7 @@ class MainWindow(QResponsiveWindow, IViewManager):
         leftLayout.setAlignment(Qt.AlignTop)
         leftLayout.addLayout(Header(self))
         leftLayout.addWidget(self.view.getContentArea())
+        leftLayout.addWidget(self.view.getCodeArea())
         
         mainLayout.addLayout(leftLayout)
         mainLayout.addWidget(self.view.getVisualArea())

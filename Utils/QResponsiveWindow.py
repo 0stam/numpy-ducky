@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QMainWindow
 
-from Utils.QBetterLabel import QBetterLabel
+from Utils.IQResponsive import IQResponsive
 
 class QResponsiveWindow(QMainWindow):
     
@@ -34,9 +34,6 @@ class QResponsiveWindow(QMainWindow):
 
         self.windowScale = min(scaled_w, scaled_h, self.maxScale)
 
-
-
     def _updateResponsiveLabels(self):
-        print(f"Window scale: {self.windowScale}")
-        for label in self.findChildren(QBetterLabel):
-            label._setScale(self.windowScale)
+        for label in self.findChildren(IQResponsive):
+            label.setScale(self.windowScale)

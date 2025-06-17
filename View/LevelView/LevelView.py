@@ -1,6 +1,7 @@
 from View.ILevelView import ILevelView
 
 from Utils.QBetterLabel import QBetterLabel
+from Utils.QCodeSection import QCodeSection
 from PySide6.QtCore import Qt, QEvent
 
 class LevelView(ILevelView):
@@ -14,6 +15,10 @@ class LevelView(ILevelView):
     def getContentArea(self):
         label = QBetterLabel(self.level.getLevelDescriptionHTML())
         return label
+    
+    def getCodeArea(self):
+        return QCodeSection()
+        
 
     def getVisualArea(self):
         label = QBetterLabel("\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0Visual Area\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0", 28)

@@ -11,7 +11,7 @@ class Header(QHBoxLayout):
         
         self.setContentsMargins(10, 10, 10, 10)
         
-        self.titleLabel = QBetterLabel("Numpy Froggy", 20)
+        self.titleLabel = QBetterLabel("Numpy Ducky", 20)
         self.addWidget(self.titleLabel)
         self.addStretch(1)
 

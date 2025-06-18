@@ -66,38 +66,51 @@ class QCodeSection(QWidget):
             self.setSpacing(0)
             self.setContentsMargins(5,2,5,0)
             self.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignLeft)
+
+            self.inputFragments = []
+
             for line in fragmentedText:
                 layout = QHBoxLayout()
                 layout.setAlignment(Qt.AlignLeft)
+                
                 for fragment in line:
                     layout.addWidget(fragment.getWidget())
+                    if isinstance(fragment, InputFragment):
+                        self.inputFragments.append(fragment.getWidget()) #order is imporrtant, that's why we don't look for input fields in children
                 layout.addStretch()
+                
                 self.addLayout(layout)
 
+        def getAnswers(self):
+            answers = []
+            for inputFieldWidhet in self.inputFragments:
+                answers.append(inputFieldWidhet.text())
 
-    def __init__(self, parent=None):
+            return answers
+
+
+    def __init__(self, viewManager, codePart, parent=None):
         super().__init__(parent)
+        self.viewManager = viewManager
 
-        fragmentedCodeText = [[
-            TextFragment("How many is 2 + 2?", parent),
-            InputFragment("4", parent),
-            TextFragment(". That's some real stuff")],[
-            TextFragment("\nYou can add more fragments as needed."),
-            InputFragment("Another input", parent)
-            ]
-        ]
         self.setStyleSheet(f"background-color: {Constants.CODE_PRIMARY};")
 
-        self.leftLayout = QCodeSection.NumberedWidget(len(fragmentedCodeText)+2, parent)
+        self.leftLayout = QCodeSection.NumberedWidget(len(codePart)+2, parent)
 
         self.rightLayout = QVBoxLayout()
         self.rightLayout.setContentsMargins(0, 0, 0, 0)
         self.rightLayout.setSpacing(0)
-        self.rightLayout.addLayout(QCodeSection.CodeLayout(fragmentedCodeText, parent))
+        codeLayout = QCodeSection.CodeLayout(codePart, parent)
+        self.rightLayout.addLayout(codeLayout)
 
         self.nextButton = QBetterPushButton("Next")
         self.rightLayout.addWidget(self.nextButton, alignment=Qt.AlignRight | Qt.AlignBottom)
-        self.nextButton.setBackgroundColor(Constants.NEXT_BUTTON_COLOR)
+        
+        self.nextButton.setTextColor(Constants.TEXT_BUTTON_COLOR)
+        self.nextButton.setBackgroundColor(Constants.BUTTON_COLOR, Constants.BUTTON_HOVER_COLOR, Constants.BUTTON_PRESSED_COLOR)
+        self.nextButton.clicked.connect(lambda: (
+            self.updateButton(viewManager.check(codeLayout.getAnswers()))
+        ))
 
         self.mainLayout = QHBoxLayout()
         self.mainLayout.setContentsMargins(0, 0, 0, 0)
@@ -107,6 +120,20 @@ class QCodeSection(QWidget):
         
         self.mainLayout.addLayout(self.rightLayout)
         self.setLayout(self.mainLayout)
+    
+    wasOk = False
+    def updateButton(self, result):
+        if result is True:
+            if self.wasOk:
+                self.viewManager.switchToNextLevel()
+            else:
+                self.wasOk = True
+                self.nextButton.setText("Congratulations! Click here to move to the next level.")
+                self.nextButton.setBackgroundColor(Constants.CORRECT_COLOR, Constants.CORRECT_HOVER_COLOR, Constants.CORRECT_PRESSED_COLOR)
+        else:
+            self.wasOk = False
+            self.nextButton.setText("Wrong, try again.")
+            self.nextButton.setBackgroundColor(Constants.WRONG_COLOR, Constants.WRONG_HOVER_COLOR, Constants.WRONG_PRESSED_COLOR)
 
     def paintEvent(self, event):
         painter = QPainter(self)

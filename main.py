@@ -3,9 +3,8 @@ import sys
 
 app = QApplication(sys.argv)
 
-from view.MainWindow.MainWindow import MainWindow
+from controller.Controller import Controller
 
-window = MainWindow()
-window.show()
+Controller()
 
 sys.exit(app.exec()) 

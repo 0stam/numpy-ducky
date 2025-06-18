@@ -42,7 +42,7 @@ class DefaultLevelView(ILevelViewSrategy):
         
     def _getVisualArea(self):
         plotter = PlotterWidget()
-        array = np.random.randint(0, 4, (4, 4, 4))  # Remove after testing
-        plotter.displayArray(array)
+        array = np.random.randint(0, 4, (5, 4, 4))  # Remove after testing
+        plotter.plot(array)
         #label = QBetterLabel("\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0Visual Area\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0", 28)
         return plotter

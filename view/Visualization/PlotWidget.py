@@ -15,15 +15,29 @@ from pyvistaqt import QtInteractor, MainWindow
 
 from typing import Dict
 from time import sleep
+from pathlib import Path
 
 
 class PlotterWidget(QWidget):
     DEFAULT_COLORMAP = {
-        0: "red",
+        0: "green",
         1: "blue",
-        2: "orange",
-        3: "brown"
+        2: "green",
+        3: "blue"
     }
+
+    IMAGE_ROOT = Path("assets/images")
+    IMAGE_PATHS = {
+        0: "tile_grass.jpg",
+        1: "tile_water.jpg",
+        2: "tile_grass_duck.jpg",
+        3: "tile_water_duck.jpg"
+    }
+    IMAGE_OFFSET = 499
+
+    MODEL_ROOT = Path("assets/models")
+    DUCK_MODEL_PATH = Path("duck.obj")
+    DUCK_TEXTURE_PATH = Path("duck.png")
 
     def __init__(
         self,
@@ -41,19 +55,60 @@ class PlotterWidget(QWidget):
 
         self.zSpacing = zSpacing
 
-        self.plotter = QtInteractor(self)
-        self.plotter.background_color = "#dbca84"
+        self._setupPlotter()
+        self._loadMeshes()
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
 
         layout.addWidget(self.plotter)
 
-    def displayArray(self, arr: np.ndarray) -> None:
-        # Create each flat 2D layer
+    def plot(self, arr: np.ndarray) -> None:
+        self.plotter.clear()
+
+        while arr.ndim < 2:
+            arr = np.expand_dims(arr, -1)
+
+        if arr.ndim == 2:
+            self._plot2D(arr)
+        elif arr.ndim == 3:
+            self._plot3D(arr)
+        else:
+            raise ValueError("Can't display array with more than 3 dimensions")
+
+    def _setupPlotter(self) -> None:
+        self.plotter = QtInteractor(self)
+        self.plotter.background_color = "#dbca84"
+        self.plotter.enable_parallel_projection()
+        #self.plotter.disable()
+
+    def _loadMeshes(self) -> None:
+        self.imageMeshMap = {
+            i: pv.read(self.IMAGE_ROOT / path)
+            for i, path in self.IMAGE_PATHS.items()
+        }
+
+        self.duck_model_mesh = pv.read(self.MODEL_ROOT / self.DUCK_MODEL_PATH).scale(0.2).rotate(((0, 0, 1), (1, 0, 0), (0, 1, 0)))
+        self.duck_texture = pv.read_texture(self.MODEL_ROOT / self.DUCK_TEXTURE_PATH)
+    
+
+    def _plot2D(self, arr: np.ndarray) -> None:
+        width, height = arr.shape
+
+        for x in range(width):
+            for y in range(height):
+                mesh = self.imageMeshMap[arr[x, y]].copy()
+                mesh.origin = (y * self.IMAGE_OFFSET, x * self.IMAGE_OFFSET, 0)
+                self.plotter.add_mesh(mesh, rgb=True)
+
+        self.plotter.camera_position = "xy"
+        self.plotter.camera.zoom(0.9)
+
+    def _plot3D(self, arr: np.ndarray) -> None:
         nRows, nCols, nLayers = arr.shape
         cellSize = 1.0
 
+        # Create each flat 2D layer
         for z in range(nLayers):
             points = []
             quads = []
@@ -77,6 +132,10 @@ class PlotterWidget(QWidget):
                     quads.append([4, start, start + 1, start + 2, start + 3])
                     colors.append(arr[i, j, z])
 
+                    if arr[i, j, z] >= 2:
+                        duck = self.duck_model_mesh.translate(((x0 + x1) / 2 - 0.1, (y0 + y1) / 2 + 0.1, z0))
+                        self.plotter.add_mesh(duck, texture=self.duck_texture, specular=0.5, lighting="three lights")
+
             mesh = pv.PolyData()
             mesh.points = np.array(points)
             mesh.faces = np.hstack(quads)
@@ -92,89 +151,69 @@ class PlotterWidget(QWidget):
                 clim=[0, max(self.colorMap)],
             )
 
+        # Custom X/Y axis labels
+        labelSettings = {
+            "font_size": 20,
+            "text_color": "black",
+            "point_color": None,
+            "point_size": 1,
+            "shape_opacity": 0,
+            "always_visible": False,
+        }
+
+        labelOffset = -0.2
+
         # Add custom X axis labels (center of each column at Y = -offset)
-        x_labels = []
-        x_points = []
-        y_offset = -0.3  # Slightly below the grid
+        xLabels = []
+        xPoints = []
 
         for j in range(nCols):
             x = (j + 0.5) * cellSize
-            x_labels.append(f"{j}")
-            x_points.append([x, y_offset, 0])
+            xLabels.append(f"{j}")
+            xPoints.append([x, labelOffset, 0])
 
         self.plotter.add_point_labels(
-            x_points,
-            x_labels,
-            font_size=20,
-            text_color="black",
-            point_color=None,
-            point_size=1,
-            shape_opacity=0,
-            always_visible=False
-
+            xPoints,
+            xLabels,
+            **labelSettings
         )
 
         # Add custom Y axis labels (center of each row at X = -offset)
-        y_labels = []
-        y_points = []
-        x_offset = -0.3  # Slightly to the left of the grid
+        yLabels = []
+        yPoints = []
 
         for i in range(nRows):
             y = (i + 0.5) * cellSize
-            y_labels.append(f"{i}")
-            y_points.append([x_offset, y, 0])
+            yLabels.append(f"{i}")
+            yPoints.append([labelOffset, y, 0])
 
         self.plotter.add_point_labels(
-            y_points,
-            y_labels,
-            font_size=20,
-            text_color="black",
-            point_color=None,
-            point_size=1,
-            shape_opacity=0,
-            always_visible=False
+            yPoints,
+            yLabels,
+            **labelSettings
         )
 
-        # Compute total bounds
-        x_length = nCols * cellSize
-        y_length = nRows * cellSize
-        z_length = (nLayers - 1) * self.zSpacing
+        # Show bounding grid
+        xLength = nCols * cellSize
+        yLength = nRows * cellSize
+        zLength = (nLayers - 1) * self.zSpacing
 
         self.plotter.show_bounds(
             all_edges=False,
             xtitle="X",
             ytitle="Y",
             ztitle="Z",
+            n_xlabels=nCols + 1,
+            n_ylabels=nRows + 1,
             n_zlabels=nLayers,
-            bounds=(0, x_length, 0, y_length, 0, z_length),
-            axes_ranges=(0, x_length, 0, y_length, 0, z_length / self.zSpacing),
+            bounds=(0, xLength, 0, yLength, -0.005, zLength),  # Workaround for grid sometimes showing through bottom layer
             grid="back",
             location='outer',
             use_2d=False,
-            fmt=" ",
+            fmt=" ",  # Workaround for hiding labels but keeping grid lines
         )
 
-        #self.plotter.reset_camera()
-        self.plotter.enable_parallel_projection()
-        self.plotter.view_isometric()
-#        self.plotter.camera_position = [
-#            (12.459318077281912, 13.112780889362607, 8.740836568797462),
-#            (1.85, 1.85, 3.0),
-#            (-0.2436533472503112, -0.2483560264262, 0.9375245759506827)
-#        ]
         self.plotter.camera.elevation = -10
         self.plotter.camera.azimuth = -5
         self.plotter.camera.zoom(0.9)
-        self.plotter.disable()
-        self.plotter.show()
 
-
-if __name__ == '__main__':
-    app = QtWidgets.QApplication(sys.argv)
-    window = PlotterWidget()
-    array = np.random.randint(0, 4, (4, 4, 2))
-    window.displayArray(array)
-    window.plotter.key_press_event_signal.connect(lambda: print(window.plotter.camera.roll, window.plotter.camera.elevation, window.plotter.camera.azimuth))
-    window.show()
-
-    sys.exit(app.exec_())

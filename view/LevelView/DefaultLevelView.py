@@ -6,6 +6,9 @@ from PySide6.QtCore import Qt, QEvent
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QLabel
 
 from view.Header import Header
+from view.Visualization.PlotWidget import PlotterWidget
+
+import numpy as np
 
 class DefaultLevelView(ILevelViewSrategy):
     def __init__(self, viewManager, level):
@@ -38,5 +41,8 @@ class DefaultLevelView(ILevelViewSrategy):
         return QCodeSection(self.viewManager, self.level.getCodeTask())
         
     def _getVisualArea(self):
-        label = QBetterLabel("\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0Visual Area\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0", 28)
-        return label
+        plotter = PlotterWidget()
+        array = np.random.randint(0, 4, (4, 4, 4))  # Remove after testing
+        plotter.displayArray(array)
+        #label = QBetterLabel("\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0Visual Area\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0", 28)
+        return plotter

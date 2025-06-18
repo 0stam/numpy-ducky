@@ -1,4 +1,4 @@
-from Model.ILevel import ILevel
+from model.ILevel import ILevel
 
 class LevelExample(ILevel):
     def getLevelDescriptionHTML(self) -> str:

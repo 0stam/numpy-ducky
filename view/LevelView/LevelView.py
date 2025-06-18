@@ -1,7 +1,7 @@
-from View.ILevelView import ILevelView
+from view.ILevelView import ILevelView
 
-from Utils.QBetterLabel import QBetterLabel
-from Utils.QCodeSection import QCodeSection
+from utils.QBetterLabel import QBetterLabel
+from utils.QCodeSection import QCodeSection
 from PySide6.QtCore import Qt, QEvent
 
 class LevelView(ILevelView):

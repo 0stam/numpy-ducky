@@ -10,3 +10,6 @@ pyside6 = "*"
 
 [requires]
 python_version = "3.13"
+
+[scripts]
+start = "python main.py"

@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QMainWindow
 
-from Utils.IQResponsive import IQResponsive
+from utils.IQResponsive import IQResponsive
 
 class QResponsiveWindow(QMainWindow):
     

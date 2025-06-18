@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QWidget
-from View.IViewManager import IViewManager
-from Model.ILevel import ILevel
+from view.IViewManager import IViewManager
+from model.ILevel import ILevel
 
 class ILevelView(QWidget):
     def __init__(self, viewManager: IViewManager, level: ILevel):

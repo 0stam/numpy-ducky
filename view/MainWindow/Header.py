@@ -1,11 +1,11 @@
 from PySide6.QtWidgets import QHBoxLayout, QWidget, QPushButton
-from Utils.QBetterLabel import QBetterLabel
+from utils.QBetterLabel import QBetterLabel
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QIcon
-from Constants import Constants
-from Utils.QIconedPushButton import QIconedPushButton
+from constants import Constants
+from utils.QIconedPushButton import QIconedPushButton
 
-from View.IViewManager import IViewManager
+from view.IViewManager import IViewManager
 
 class Header(QHBoxLayout):
     def __init__(self, viewManager: IViewManager):

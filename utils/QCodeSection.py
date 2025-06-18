@@ -1,11 +1,11 @@
-from Utils.QBetterLabel import QBetterLabel
+from utils.QBetterLabel import QBetterLabel
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QPushButton
-from Utils.QInlineEdit import QInlineEdit
+from utils.QInlineEdit import QInlineEdit
 from PySide6.QtGui import QPainter, QColor
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPalette
-from Constants import Constants
-from Utils.QBetterPushButton import QBetterPushButton
+from constants import Constants
+from utils.QBetterPushButton import QBetterPushButton
 
 class Fragment(QWidget):
     def getWidget(self):

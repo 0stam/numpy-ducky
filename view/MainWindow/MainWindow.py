@@ -1,17 +1,17 @@
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QLabel
 from PySide6.QtGui import QFont
 from PySide6.QtCore import Qt
-from View.IViewManager import IViewManager
-from Constants import Constants
+from view.IViewManager import IViewManager
+from constants import Constants
 
-from View.ILevelView import ILevelView
-from View.LevelView.LevelView import LevelView
-from Model.Levelmpl import LevelExample
+from view.ILevelView import ILevelView
+from view.LevelView.LevelView import LevelView
+from model.Levelmpl import LevelExample
 
-from Utils.QResponsiveWindow import QResponsiveWindow
-from Utils.QBetterLabel import QBetterLabel
+from utils.QResponsiveWindow import QResponsiveWindow
+from utils.QBetterLabel import QBetterLabel
 
-from View.MainWindow.Header import Header
+from view.MainWindow.Header import Header
 
 class MainWindow(QResponsiveWindow, IViewManager):
     

@@ -1,13 +1,19 @@
-from PySide6.QtWidgets import QPushButton
-from Utils.IQResponsive import IQResponsive
-from Constants import Constants
+from PySide6.QtWidgets import QLabel
+from PySide6.QtCore import Qt
+from utils.IQResponsive import IQResponsive
+from constants import Constants
 
-class QBetterPushButton(QPushButton, IQResponsive):
+
+#why its better?
+#1. It's responsive (if you use QResponsiveWindow)
+#2. It adds option: setFontSize
+class QBetterLabel(QLabel, IQResponsive):
     def __init__(self, text, fontSize: int = 12, font_base = Constants.TEXT_FONT_BASE,  parent=None):
         super().__init__(parent)
         self.setText(text)
         self.originalFontSize = fontSize
         self.windowScale = 1.0
+        self.setTextFormat(Qt.RichText)
         self.setFont(font_base)
         self._updateFont()
 
@@ -21,15 +27,8 @@ class QBetterPushButton(QPushButton, IQResponsive):
 
     def _updateFont(self):
         font = self.font()
-        scaledSize = int(self.originalFontSize * self.windowScale)
-        font.setPointSize(scaledSize)
+        font.setPointSize(int(self.originalFontSize * self.windowScale))
         self.setFont(font)
-
-        # Skalowanie rozmiaru przycisku (szerokość i wysokość)
-        padding = 10  # dodatkowe marginesy
-        self.setFixedHeight(int(scaledSize * 2))
-        self.setFixedWidth(int(scaledSize * len(self.text()) + padding))
-
 
     def setTextColor(self, color: str):
         style = self.styleSheet()

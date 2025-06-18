@@ -3,7 +3,7 @@ import sys
 
 app = QApplication(sys.argv)
 
-from View.MainWindow.MainWindow import MainWindow
+from view.MainWindow.MainWindow import MainWindow
 
 window = MainWindow()
 window.show()

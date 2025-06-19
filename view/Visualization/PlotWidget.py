@@ -13,7 +13,7 @@ import numpy as np
 import pyvista as pv
 from pyvistaqt import QtInteractor, MainWindow
 
-from typing import Dict, Tuple
+from typing import Any, Dict, Tuple, Sequence, Callable, Optional
 from time import sleep
 from pathlib import Path
 
@@ -72,13 +72,13 @@ class PlotterWidget(QWidget):
 
         layout.addWidget(self.plotter)
 
-    def plot(self, arr: np.ndarray) -> None:
+    def plot(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]=None) -> None:
         self.plotter.clear()
 
         if arr.ndim <= 2:
-            self._plot2D(arr)
+            self._plot2D(arr, axisOrder)
         elif arr.ndim == 3:
-            self._plot3D(arr)
+            self._plot3D(arr, axisOrder)
         else:
             raise ValueError("Can't display array with more than 3 dimensions")
 
@@ -98,20 +98,21 @@ class PlotterWidget(QWidget):
         self.duck_texture = pv.read_texture(self.MODEL_ROOT / self.DUCK_TEXTURE_PATH)
     
 
-    def _plot2D(self, arr: np.ndarray) -> None:
+    def _plot2D(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
         showYAxis = True
 
         if arr.ndim == 1:
             arr = np.expand_dims(arr, -1)
             showYAxis = False
 
-        height, width = arr.shape
+        (height, width), (xName, yName), getElem = self.getAxisRemap(arr, axisOrder)
+
         xSize = height * self.IMAGE_OFFSET
         ySize = width * self.IMAGE_OFFSET
 
         for x in range(height):
             for y in range(width):
-                mesh = self.imageMeshMap[arr[x, y]].copy()
+                mesh = self.imageMeshMap[getElem(x, y)].copy()
                 mesh.origin = (y * self.IMAGE_OFFSET, -(x + 1) * self.IMAGE_OFFSET, 0)
                 self.plotter.add_mesh(mesh, rgb=True)
 
@@ -119,14 +120,14 @@ class PlotterWidget(QWidget):
         xOffset = -100
         yOffset = 50
 
-        axNames = ["X"]
+        axNames = [xName]
         axNamesPoints = [(ySize - xOffset, -xSize / 2 - self.LABEL_STYLE["font_size"], 0)]
 
         self._plotLabels(height, (xOffset, -self.IMAGE_OFFSET / 2 - self.LABEL_STYLE["font_size"], 0), (0, -self.IMAGE_OFFSET, 0))
 
         if showYAxis:
             self._plotLabels(width, (self.IMAGE_OFFSET / 2, yOffset, 0), (self.IMAGE_OFFSET, 0, 0))
-            axNames.append("Y")
+            axNames.append(yName)
             axNamesPoints.append((ySize / 2, -xSize - yOffset * 3, 0))
 
         self.plotter.add_point_labels(
@@ -139,8 +140,8 @@ class PlotterWidget(QWidget):
         self.plotter.camera.zoom(0.9)
         self.plotter.enable_image_style()
 
-    def _plot3D(self, arr: np.ndarray) -> None:
-        nRows, nCols, nLayers = arr.shape
+    def _plot3D(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
+        (nRows, nCols, nLayers), (xName, yName, zName), getElem = self.getAxisRemap(arr, axisOrder)
         cellSize = 1.0
 
         xLength = nCols * cellSize
@@ -169,9 +170,9 @@ class PlotterWidget(QWidget):
                     start = len(points)
                     points.extend([p0, p1, p2, p3])
                     quads.append([4, start, start + 1, start + 2, start + 3])
-                    colors.append(arr[i, j, z])
+                    colors.append(getElem(i, j, z))
 
-                    if arr[i, j, z] >= 2:
+                    if getElem(i, j, z) >= 2:
                         duck = self.duck_model_mesh.translate(((x0 + x1) / 2 - 0.1, (y0 + y1) / 2 + 0.1, z0))
                         self.plotter.add_mesh(duck, texture=self.duck_texture, specular=0.5, lighting="three lights")
 
@@ -235,4 +236,19 @@ class PlotterWidget(QWidget):
             labels,
             **self.LABEL_STYLE
         )
+
+    @staticmethod
+    def getAxisRemap(arr: np.ndarray, axOrder: Optional[Sequence[int]]=None, baseAxNames: Sequence[str]=["X", "Y", "Z"]) -> Tuple[Tuple[int, ...], Tuple[str, ...], Callable[..., Any]]:
+        if not axOrder:
+            return arr.shape, tuple(baseAxNames[:arr.ndim]), lambda *x: arr[x]
+
+        newShape = tuple(arr.shape[ax] for ax in axOrder)
+        newAxNames = tuple(baseAxNames[ax] for ax in axOrder)
+
+        def getElement(*idx: int):
+            remappedIdx = tuple(idx[ax] for ax in axOrder)
+
+            return arr[remappedIdx]
+
+        return newShape, newAxNames, getElement
 

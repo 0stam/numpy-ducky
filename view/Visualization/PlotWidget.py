@@ -201,9 +201,9 @@ class PlotterWidget(QWidget):
         # Show bounding grid
         self.plotter.show_bounds(
             all_edges=False,
-            xtitle="X",
-            ytitle="Y",
-            ztitle="Z",
+            xtitle=xName,
+            ytitle=yName,
+            ztitle=zName,
             n_xlabels=nCols + 1,
             n_ylabels=nRows + 1,
             n_zlabels=nLayers,

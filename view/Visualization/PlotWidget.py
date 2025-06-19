@@ -13,7 +13,7 @@ import numpy as np
 import pyvista as pv
 from pyvistaqt import QtInteractor, MainWindow
 
-from typing import Dict
+from typing import Dict, Tuple
 from time import sleep
 from pathlib import Path
 
@@ -28,9 +28,9 @@ class PlotterWidget(QWidget):
 
     IMAGE_ROOT = Path("assets/images")
     IMAGE_PATHS = {
-        0: "tile_grass.jpg",
+        0: "tile_actual_grass.jpg",
         1: "tile_water.jpg",
-        2: "tile_grass_duck.jpg",
+        2: "tile_actual_grass_duck.jpg",
         3: "tile_water_duck.jpg"
     }
     IMAGE_OFFSET = 499
@@ -38,6 +38,15 @@ class PlotterWidget(QWidget):
     MODEL_ROOT = Path("assets/models")
     DUCK_MODEL_PATH = Path("duck.obj")
     DUCK_TEXTURE_PATH = Path("duck.png")
+
+    LABEL_STYLE = {
+        "font_size": 20,
+        "text_color": "black",
+        "point_color": None,
+        "point_size": 1,
+        "shape_opacity": 0,
+        "always_visible": False,
+    }
 
     def __init__(
         self,
@@ -66,10 +75,7 @@ class PlotterWidget(QWidget):
     def plot(self, arr: np.ndarray) -> None:
         self.plotter.clear()
 
-        while arr.ndim < 2:
-            arr = np.expand_dims(arr, -1)
-
-        if arr.ndim == 2:
+        if arr.ndim <= 2:
             self._plot2D(arr)
         elif arr.ndim == 3:
             self._plot3D(arr)
@@ -93,20 +99,53 @@ class PlotterWidget(QWidget):
     
 
     def _plot2D(self, arr: np.ndarray) -> None:
-        width, height = arr.shape
+        showYAxis = True
 
-        for x in range(width):
-            for y in range(height):
+        if arr.ndim == 1:
+            arr = np.expand_dims(arr, -1)
+            showYAxis = False
+
+        height, width = arr.shape
+        xSize = height * self.IMAGE_OFFSET
+        ySize = width * self.IMAGE_OFFSET
+
+        for x in range(height):
+            for y in range(width):
                 mesh = self.imageMeshMap[arr[x, y]].copy()
-                mesh.origin = (y * self.IMAGE_OFFSET, x * self.IMAGE_OFFSET, 0)
+                mesh.origin = (y * self.IMAGE_OFFSET, -(x + 1) * self.IMAGE_OFFSET, 0)
                 self.plotter.add_mesh(mesh, rgb=True)
+
+        # Axes labels
+        xOffset = -100
+        yOffset = 50
+
+        axNames = ["X"]
+        axNamesPoints = [(ySize - xOffset, -xSize / 2 - self.LABEL_STYLE["font_size"], 0)]
+
+        self._plotLabels(height, (xOffset, -self.IMAGE_OFFSET / 2 - self.LABEL_STYLE["font_size"], 0), (0, -self.IMAGE_OFFSET, 0))
+
+        if showYAxis:
+            self._plotLabels(width, (self.IMAGE_OFFSET / 2, yOffset, 0), (self.IMAGE_OFFSET, 0, 0))
+            axNames.append("Y")
+            axNamesPoints.append((ySize / 2, -xSize - yOffset * 3, 0))
+
+        self.plotter.add_point_labels(
+            axNamesPoints,
+            axNames,
+            **self.LABEL_STYLE
+        )
 
         self.plotter.camera_position = "xy"
         self.plotter.camera.zoom(0.9)
+        self.plotter.enable_image_style()
 
     def _plot3D(self, arr: np.ndarray) -> None:
         nRows, nCols, nLayers = arr.shape
         cellSize = 1.0
+
+        xLength = nCols * cellSize
+        yLength = nRows * cellSize
+        zLength = (nLayers - 1) * self.zSpacing
 
         # Create each flat 2D layer
         for z in range(nLayers):
@@ -151,53 +190,14 @@ class PlotterWidget(QWidget):
                 clim=[0, max(self.colorMap)],
             )
 
-        # Custom X/Y axis labels
-        labelSettings = {
-            "font_size": 20,
-            "text_color": "black",
-            "point_color": None,
-            "point_size": 1,
-            "shape_opacity": 0,
-            "always_visible": False,
-        }
-
+        # Custom axis labels
         labelOffset = -0.2
 
-        # Add custom X axis labels (center of each column at Y = -offset)
-        xLabels = []
-        xPoints = []
-
-        for j in range(nCols):
-            x = (j + 0.5) * cellSize
-            xLabels.append(f"{j}")
-            xPoints.append([x, labelOffset, 0])
-
-        self.plotter.add_point_labels(
-            xPoints,
-            xLabels,
-            **labelSettings
-        )
-
-        # Add custom Y axis labels (center of each row at X = -offset)
-        yLabels = []
-        yPoints = []
-
-        for i in range(nRows):
-            y = (i + 0.5) * cellSize
-            yLabels.append(f"{i}")
-            yPoints.append([labelOffset, y, 0])
-
-        self.plotter.add_point_labels(
-            yPoints,
-            yLabels,
-            **labelSettings
-        )
+        self._plotLabels(nCols, (0.5, labelOffset, 0), (1, 0, 0))
+        self._plotLabels(nRows, (labelOffset, 0.5, 0), (0, 1, 0))
+        self._plotLabels(nLayers, (labelOffset, yLength - labelOffset, 0), (0, 0, self.zSpacing))
 
         # Show bounding grid
-        xLength = nCols * cellSize
-        yLength = nRows * cellSize
-        zLength = (nLayers - 1) * self.zSpacing
-
         self.plotter.show_bounds(
             all_edges=False,
             xtitle="X",
@@ -216,4 +216,23 @@ class PlotterWidget(QWidget):
         self.plotter.camera.elevation = -10
         self.plotter.camera.azimuth = -5
         self.plotter.camera.zoom(0.9)
+
+    def _plotLabels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
+        labels = []
+        points = []
+
+        xOf, yOf, zOf = offset
+
+        for i in range(n):
+            labels.append(f"{i}")
+            points.append(origin)
+
+            x, y, z = origin
+            origin = (x + xOf, y + yOf, z + zOf)
+
+        self.plotter.add_point_labels(
+            points,
+            labels,
+            **self.LABEL_STYLE
+        )
 

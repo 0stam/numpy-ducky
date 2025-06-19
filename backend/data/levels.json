@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Level 1",
+        "description": "Dana jest tablica 5×8. Zaznacz wszystkie komórki, które należą do prostokąta o wierzchołkach (1,2) i (2,4).",
+        "dimensions": [5, 8],
+        "solution": [10, 11, 12, 18, 19, 20],
+        "axes_order": []
+    },
+    {
+        "id": 2,
+        "name": "Proste 1D",
+        "description": "Tablica 1×10. Zaznacz elementy o indeksach 3 i 7.",
+        "dimensions": [10],
+        "solution": [3, 7]
+    },
+    {
+        "id": 3,
+        "name": "Pojedynczy punkt",
+        "description": "Tablica 3×3×3. Zaznacz punkt (1,1,1).",
+        "dimensions": [3, 3, 3],
+        "solution": [13] 
+    },
+    {
+        "id": 4,
+        "name": "Example name",
+        "description": "\n        <ul>\n            <li>Example Level</li>\n            <li>Contains basic elements</li>\n            <li>Use this as a template for new levels</li>\n        </ul>\n        <pre><code>def example_function():\n    pass</code></pre>\n        ",
+        "dimensions": [4, 4],
+        "solution": [5, 6, 9, 10],
+        "axes_order": []
+    }
+]

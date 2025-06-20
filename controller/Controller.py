@@ -3,11 +3,13 @@ from utils.QCodeSection import InputFragment, TextFragment
 from view.LevelView.ILevelView import ILevelView
 from view.MainWindow import MainWindow
 from model.Levelmpl import LevelExample
+from backend.factory.ControllerFactory import ControllerFactory
 import sys
 import numpy as np
 
 class Controller(IViewManager):
     def __init__(self):
+        self.backend = ControllerFactory.create_level_controller()
         self.active_level = 0
 
         self.window = self._create_window()
@@ -16,8 +18,8 @@ class Controller(IViewManager):
         self.change_level(self.active_level)
 
     def change_level(self, idx: int) -> None:
-        # TODO: level from backend
-        # TODO: array from backend
+        level = self.backend.get_level_detail(idx)
+        solution_mask_array = self.backend.get_solution_mask_array(idx)
 
         self.level_view.updateLevel(
             idx,
@@ -27,7 +29,12 @@ class Controller(IViewManager):
             [[TextFragment("arr["), InputFragment(10), TextFragment("]")]]
         )
 
-        self.level_view.updateUserSelection(np.random.randint(0, 4, (4, 4, 4)), None)
+        print(solution_mask_array.ndim)
+        print(solution_mask_array.shape)
+        print(solution_mask_array)
+
+        self.level_view.updateUserSelection(solution_mask_array, None)
+        #self.level_view.updateUserSelection(np.random.randint(0, 4, (4, 4, 4)), None)
         self.window._updateResponsiveLabels()  # Can be removed if the code section regeneration logic is improved
 
     def on_previous_level_clicked(self):
@@ -36,13 +43,24 @@ class Controller(IViewManager):
             self.change_level(self.active_level)
 
     def on_next_level_clicked(self):
-        # TODO: check max valid level from backend
-        self.active_level += 1
-        self.change_level(self.active_level)
+        if self.active_level < self.backend.get_levels_amount():
+            self.active_level += 1
+            self.change_level(self.active_level)
 
     def on_code_submitted(self, code: list[str]):
         # TODO: validate user code and update selection
-        pass
+
+        # validate; 1) None -> show default solution_mask_array 2) result -> show result true/false and array
+
+        is_valid, choice_codes_array = self.backend.check_user_solution(self.active_level, code)
+
+        if choice_codes_array is None:
+            self.level_view.updateUserSelection(self.backend.get_solution_mask_array(self.active_level), None)
+        else:
+            self.level_view.updateUserSelection(choice_codes_array, None)
+
+        # info tekstowy czy poprawne, czy niepoprawne
+
 
     def _create_window(self) -> MainWindow:
         window = MainWindow()

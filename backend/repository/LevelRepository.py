@@ -29,6 +29,6 @@ class LevelRepository:
         return self._levels.copy()
     
     def get_level_by_number(self, level_number: int) -> Optional[Level]:
-        if level_number <= 0 or level_number > len(self._levels):
+        if level_number < 0 or level_number >= len(self._levels):
             return None
-        return self._levels[level_number - 1]
+        return self._levels[level_number]

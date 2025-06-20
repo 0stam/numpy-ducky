@@ -11,7 +11,7 @@ class Level:
 
         self.total_elements: int = int(np.prod(self.dimensions))
         self.solution_mask_array: np.ndarray = np.zeros(self.total_elements, dtype=int)
-        self.solution_mask_array[solution] = 1              # 2 ?? - zalezy jak wyswietlamy w wizualizacji
+        self.solution_mask_array[solution] = 2
         self.solution_mask_array = self.solution_mask_array.reshape(self.dimensions)
 
     def __str__(self):

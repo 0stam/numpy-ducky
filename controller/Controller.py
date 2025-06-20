@@ -29,10 +29,6 @@ class Controller(IViewManager):
             [[TextFragment("arr["), InputFragment(10), TextFragment("]")]]
         )
 
-        print(solution_mask_array.ndim)
-        print(solution_mask_array.shape)
-        print(solution_mask_array)
-
         self.level_view.updateUserSelection(solution_mask_array, None)
         #self.level_view.updateUserSelection(np.random.randint(0, 4, (4, 4, 4)), None)
         self.window._updateResponsiveLabels()  # Can be removed if the code section regeneration logic is improved
@@ -43,7 +39,7 @@ class Controller(IViewManager):
             self.change_level(self.active_level)
 
     def on_next_level_clicked(self):
-        if self.active_level < self.backend.get_levels_amount():
+        if self.active_level < self.backend.get_levels_amount() - 1:
             self.active_level += 1
             self.change_level(self.active_level)
 
@@ -62,6 +58,7 @@ class Controller(IViewManager):
         else:
             self.level_view.updateUserSelection(choice_codes_array, None)
 
+        print(is_valid)
         # info tekstowy czy poprawne, czy niepoprawne
 
 

@@ -51,7 +51,7 @@ class LevelService:
         user_mask[selected_elements] = 1
         level_mask = level.solution_mask_array.flatten()
 
-        choice_codes_array = level_mask * 2 + user_mask
+        choice_codes_array = level_mask + user_mask
         choice_codes_array = choice_codes_array.reshape(level.dimensions)
         is_correct_solution = np.array_equal(user_mask, level_mask)
 

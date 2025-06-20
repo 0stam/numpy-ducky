@@ -58,8 +58,10 @@ class Controller(IViewManager):
         else:
             self.level_view.updateUserSelection(choice_codes_array, None)
 
-        print(is_valid)
+        print(is_valid, choice_codes_array)
         # info tekstowy czy poprawne, czy niepoprawne
+
+        # somehow link nextButton in CodeSection 
 
 
     def _create_window(self) -> MainWindow:

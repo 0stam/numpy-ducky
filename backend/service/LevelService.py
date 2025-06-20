@@ -38,7 +38,7 @@ class LevelService:
         print(base_array)
 
         try:
-            expression = f"base_array{user_code}"
+            expression = f"base_array[{user_code}]"
             selected_fragments = eval(expression, {"__builtins__": None, "np": np}, {"base_array": base_array})
         except Exception as e:
             return False, None
@@ -53,7 +53,7 @@ class LevelService:
 
         choice_codes_array = level_mask + user_mask
         choice_codes_array = choice_codes_array.reshape(level.dimensions)
-        is_correct_solution = np.array_equal(user_mask, level_mask)
+        is_correct_solution = np.array_equal(user_mask * 2, level_mask)
 
         return is_correct_solution, choice_codes_array
 

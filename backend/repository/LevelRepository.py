@@ -1,7 +1,7 @@
 import os
 import json
 from backend.model.Level import Level
-from typing import Optional
+from typing import Optional, List
 
 
 class LevelRepository:
@@ -13,10 +13,9 @@ class LevelRepository:
         with open(path_to_json_db_file, 'r', encoding='utf-8') as file:
             raw = json.load(file)
 
-        self._levels = []
+        self._levels: List[Level] = []
         for item in raw:
             level = Level(
-                level_id=item['id'],
                 name=item['name'],
                 description=item['description'],
                 dimensions=item['dimensions'],
@@ -26,11 +25,10 @@ class LevelRepository:
             self._levels.append(level)
 
 
-    def get_all_levels(self):
+    def get_all_levels(self) -> List[Level]:
         return self._levels.copy()
     
-    def get_level_by_id(self, level_id: int) -> Optional[Level]:
-        for level in self._levels:
-            if level.level_id == level_id:
-                return level
-        return None
+    def get_level_by_number(self, level_number: int) -> Optional[Level]:
+        if level_number <= 0 or level_number > len(self._levels):
+            return None
+        return self._levels[level_number - 1]

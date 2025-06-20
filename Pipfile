@@ -7,6 +7,7 @@ name = "pypi"
 pyside6 = "*"
 pyvista = "*"
 pyvistaqt = "*"
+numpy = "*"
 
 [dev-packages]
 

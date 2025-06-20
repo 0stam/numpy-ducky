@@ -38,7 +38,7 @@ class InputFragment(Fragment):
 
 
 class QCodeSection(QWidget):
-    codeSubmitted = Signal(list[str])
+    codeSubmitted = Signal(list)
     nextClicked = Signal()
 
     class NumberedWidget(QWidget):
@@ -89,7 +89,7 @@ class QCodeSection(QWidget):
                 self.addLayout(layout)
             
 
-        def getAnswers(self):
+        def getAnswers(self) -> list[str]:
             answers = []
             for inputFieldWidhet in self.inputFragments:
                 answers.append(inputFieldWidhet.text())

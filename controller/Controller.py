@@ -52,7 +52,10 @@ class Controller(IViewManager):
 
         # validate; 1) None -> show default solution_mask_array 2) result -> show result true/false and array
 
-        is_valid, choice_codes_array = self.backend.check_user_solution(self.active_level, code)
+        if len(code) != 1:
+            raise ValueError("Incorrect number of labels")
+
+        is_valid, choice_codes_array = self.backend.check_user_solution(self.active_level, code[0])
 
         if choice_codes_array is None:
             self.level_view.updateUserSelection(self.backend.get_solution_mask_array(self.active_level), None)

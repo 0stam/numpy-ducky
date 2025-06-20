@@ -8,7 +8,7 @@ from utils.QABC import AbstractWidget
 
 
 class ILevelView(QWidget, AbstractWidget):
-    codeSubmitted = Signal(list[str])
+    codeSubmitted = Signal(list)
     previousClicked = Signal()
     nextClicked = Signal()
 

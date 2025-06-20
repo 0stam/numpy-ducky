@@ -226,8 +226,11 @@ class PlotterWidget(QWidget):
             fmt=" ",  # Workaround for hiding labels but keeping grid lines
         )
 
+        self.plotter.enable_trackball_style()
+        self.plotter.view_isometric()
         self.plotter.camera.elevation = -10
         self.plotter.camera.azimuth = -5
+        self.plotter.reset_camera()
 
     def _plotLabels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
         labels = []

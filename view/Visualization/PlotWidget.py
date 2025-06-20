@@ -67,12 +67,16 @@ class PlotterWidget(QWidget):
         self._setupPlotter()
         self._loadMeshes()
 
+        self.plottedOnce = False
+        self.active = False
+
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
 
         layout.addWidget(self.plotter)
 
     def plot(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]=None) -> None:
+        self.plotter.ren_win.SetOffScreenRendering(1)
         self.plotter.clear()
 
         if arr.ndim <= 2:
@@ -82,8 +86,17 @@ class PlotterWidget(QWidget):
         else:
             raise ValueError("Can't display array with more than 3 dimensions")
 
+        if not self.plottedOnce:
+            self.plottedOnce = True
+            self.plotter.camera.zoom(0.9)
+
+        self.plotter.ren_win.SetOffScreenRendering(0)
+        self.plotter.render()
+
+
+
     def _setupPlotter(self) -> None:
-        self.plotter = QtInteractor(self)
+        self.plotter = QtInteractor(self, auto_update=False)
         self.plotter.background_color = "#dbca84"
         self.plotter.enable_parallel_projection()
         #self.plotter.disable()
@@ -137,7 +150,6 @@ class PlotterWidget(QWidget):
         )
 
         self.plotter.camera_position = "xy"
-        self.plotter.camera.zoom(0.9)
         self.plotter.enable_image_style()
 
     def _plot3D(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
@@ -216,7 +228,6 @@ class PlotterWidget(QWidget):
 
         self.plotter.camera.elevation = -10
         self.plotter.camera.azimuth = -5
-        self.plotter.camera.zoom(0.9)
 
     def _plotLabels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
         labels = []

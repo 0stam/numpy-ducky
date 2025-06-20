@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QHBoxLayout, QWidget, QPushButton
 from utils.QBetterLabel import QBetterLabel
-from PySide6.QtCore import QSize
+from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
 from constants import Constants
 from utils.QIconedPushButton import QIconedPushButton
@@ -8,9 +8,11 @@ from utils.QIconedPushButton import QIconedPushButton
 from controller.IViewManager import IViewManager
 
 class Header(QHBoxLayout):
-    def __init__(self, viewManager: IViewManager):
+    nextClicked = Signal()
+    previousClicked = Signal()
+
+    def __init__(self):
         super().__init__()
-        self.viewManager = viewManager
         
         self.setContentsMargins(10, 10, 10, 10)
 
@@ -18,17 +20,20 @@ class Header(QHBoxLayout):
         self.addStretch(1)
         self.addLayout(self._getNavigationPanel())
 
+    def updateNavigationPanel(self, level: int|str, prevAvailable: bool, nextAvailable: bool) -> None:
+        self.levelLabel.setText(f"Level: {level}")
+
     def _getNavigationPanel(self):
-        levelLabel = QBetterLabel(f"Level {self.viewManager.getCurrentLevel()}", 16)
+        self.levelLabel = QBetterLabel("", 16)
         
-        leftButton = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(24, 24))
-        leftButton.clicked.connect(self.viewManager.switchToPreviousLevel)
-        rightButton = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(24, 24))
-        rightButton.clicked.connect(self.viewManager.switchToNextLevel)
+        self.leftButton = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(24, 24))
+        self.leftButton.clicked.connect(self.previousClicked.emit)
+        self.rightButton = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(24, 24))
+        self.rightButton.clicked.connect(self.nextClicked.emit)
 
         navigationLayout = QHBoxLayout()
-        navigationLayout.addWidget(leftButton)
-        navigationLayout.addWidget(levelLabel)
-        navigationLayout.addWidget(rightButton)
+        navigationLayout.addWidget(self.leftButton)
+        navigationLayout.addWidget(self.levelLabel)
+        navigationLayout.addWidget(self.rightButton)
 
         return navigationLayout

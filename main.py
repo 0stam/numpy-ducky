@@ -5,6 +5,6 @@ app = QApplication(sys.argv)
 
 from controller.Controller import Controller
 
-Controller()
+controller = Controller()
 
 sys.exit(app.exec()) 

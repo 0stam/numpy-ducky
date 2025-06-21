@@ -23,3 +23,7 @@ class ILevelView(QWidget, AbstractWidget):
     @abstractmethod
     def updateIsLevelCorrect(self, isCorrect: bool) -> None:
         pass
+
+    @abstractmethod
+    def updateError(self, errorMessage: str = "") -> None:
+        pass

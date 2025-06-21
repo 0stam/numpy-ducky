@@ -21,5 +21,5 @@ class LevelController:
         return self._level_service.get_solution_mask_array(level_number)
 
 
-    def check_user_solution(self, level_number: int, user_code: str) -> Tuple[bool, np.ndarray | None]:
+    def check_user_solution(self, level_number: int, user_code: str) -> Tuple[bool, np.ndarray | None, str | None]:
         return self._level_service.check_user_solution(level_number, user_code)

@@ -25,27 +25,24 @@ class LevelService:
         return self._level_repo.get_level_by_number(level_number).solution_mask_array
     
 
-    def check_user_solution(self, level_number: int, user_code: str) -> Tuple[bool, np.ndarray | None]:
+    def check_user_solution(self, level_number: int, user_code: str) -> Tuple[bool, np.ndarray | None, str | None]:
         level = self._level_repo.get_level_by_number(level_number)
         if not level:
-            return False, None
+            return False, None, "Server problem. Such level does not exist."
         
         regex_pattern = r'[\d\[\]\(\),:\s-]+'           
         if not re.fullmatch(regex_pattern, user_code):
-            return False, None
+            return False, None, "Invalid input format. You can use only digits, brackets [](), commas, colons, whitespace, and hyphens."
     
         base_array = np.arange(level.total_elements).reshape(level.dimensions)
-        print(base_array)
 
         try:
             expression = f"base_array[{user_code}]"
             selected_fragments = eval(expression, {"__builtins__": None, "np": np}, {"base_array": base_array})
         except Exception as e:
-            return False, None
-
+            return False, None, f"Error evaluating expression: {str(e)}"
 
         selected_elements = selected_fragments.flatten()
-        print(selected_elements)
 
         user_mask = np.zeros(level.total_elements, dtype=int)
         user_mask[selected_elements] = 1
@@ -55,7 +52,7 @@ class LevelService:
         choice_codes_array = choice_codes_array.reshape(level.dimensions)
         is_correct_solution = np.array_equal(user_mask * 2, level_mask)
 
-        return is_correct_solution, choice_codes_array
+        return is_correct_solution, choice_codes_array, None
 
 
         

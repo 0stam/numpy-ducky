@@ -1,4 +1,4 @@
-from typing import Optional, Sequence
+from typing import Optional, Sequence, List
 from view.ILevelViewSrategy import ILevelViewSrategy
 
 from utils.QBetterLabel import QBetterLabel
@@ -24,6 +24,7 @@ class DefaultLevelView(ILevelView):
         leftLayout.addLayout(self._getHeader())
         leftLayout.addWidget(self._getContentArea())
         leftLayout.addWidget(self._getCodeArea())
+        leftLayout.addWidget(self._getErrorArea())
         
         mainLayout.addLayout(leftLayout)
         mainLayout.addWidget(self._getVisualArea())
@@ -41,12 +42,16 @@ class DefaultLevelView(ILevelView):
         self.header.updateNavigationPanel(levelName, True, True)
         self.contentArea.setText(htmlDescription)
         self.codeArea.updateFragments(codeSection)
+        self.updateError()
 
     def updateUserSelection(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
         self.visualArea.plot(arr, axisOrder)
 
     def updateIsLevelCorrect(self, isCorrect: bool) -> None:
         pass
+
+    def updateError(self, errorMessage: str = "") -> None:
+        self.errorArea.setText(errorMessage)
 
     def _getHeader(self) -> Header:
         self.header = Header()
@@ -70,6 +75,12 @@ class DefaultLevelView(ILevelView):
         self.visualArea = PlotterWidget()
 
         return self.visualArea
+    
+    def _getErrorArea(self) -> QBetterLabel:
+        self.errorArea = QBetterLabel("", fontSize=10)
+        self.errorArea.setTextColor("red")
+
+        return self.errorArea
 
 
 #class DefaultLevelView(ILevelViewSrategy):

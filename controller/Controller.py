@@ -46,14 +46,18 @@ class Controller(IViewManager):
         
         level = self.backend.get_level_detail(self.active_level)
 
-        is_valid, choice_codes_array = self.backend.check_user_solution(self.active_level, code[0])
+        is_valid, choice_codes_array, error_msg = self.backend.check_user_solution(self.active_level, code[0])
 
         if choice_codes_array is None:
             self.level_view.updateUserSelection(self.backend.get_solution_mask_array(self.active_level), level.axis_order)
         else:
             self.level_view.updateUserSelection(choice_codes_array, level.axis_order)
 
-        # info tekstowe czy poprawne, czy niepoprawne
+        self.level_view.updateError()
+        if error_msg:
+            self.level_view.updateError(error_msg)
+        
+        # info czy rozwiązanie jest poprawne czy nie
 
 
     def _create_window(self) -> MainWindow:

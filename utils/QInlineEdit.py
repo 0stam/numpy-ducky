@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QLineEdit
 from utils.IQResponsive import IQResponsive
-from PySide6.QtGui import QFont, QFontMetrics, QColor, QPalette
+from PySide6.QtGui import QFontMetrics, QColor, QPalette
 from PySide6.QtCore import Qt
 
 class QInlineEdit(QLineEdit, IQResponsive):

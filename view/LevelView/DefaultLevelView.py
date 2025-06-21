@@ -1,10 +1,9 @@
-from typing import Optional, Sequence, List
-from view.ILevelViewSrategy import ILevelViewSrategy
+from typing import Optional, Sequence
 
 from utils.QBetterLabel import QBetterLabel
 from utils.QCodeSection import QCodeSection
-from PySide6.QtCore import Qt, QEvent
-from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QLabel
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout
 
 from view.Header import Header
 from view.LevelView.ILevelView import ILevelView

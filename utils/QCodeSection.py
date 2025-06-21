@@ -1,10 +1,9 @@
 from typing import Sequence
 from utils.QBetterLabel import QBetterLabel
-from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QPushButton
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from utils.QInlineEdit import QInlineEdit
-from PySide6.QtGui import QFontMetrics, QPainter, QColor
+from PySide6.QtGui import QPainter, QColor
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPalette
 from constants import Constants
 from utils.QBetterPushButton import QBetterPushButton
 

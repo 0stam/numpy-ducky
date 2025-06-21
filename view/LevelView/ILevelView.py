@@ -1,7 +1,7 @@
 from typing import Optional, Sequence
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 import numpy as np
 
 from utils.QABC import AbstractWidget

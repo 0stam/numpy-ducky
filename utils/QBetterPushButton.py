@@ -1,7 +1,6 @@
 from PySide6.QtWidgets import QPushButton
 from utils.IQResponsive import IQResponsive
 from constants import Constants
-from PySide6.QtGui import QFont
 
 class QBetterPushButton(QPushButton, IQResponsive):
     def __init__(self, text, fontSize: int = 12, font_base=Constants.TEXT_FONT_BASE, parent=None):

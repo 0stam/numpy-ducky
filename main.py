@@ -3,8 +3,8 @@ import sys
 
 app = QApplication(sys.argv)
 
-from controller.Controller import Controller
+from controller.Controller import Controller # noqa: E402
 
-controller = Controller()
+controller = Controller() 
 
 sys.exit(app.exec()) 

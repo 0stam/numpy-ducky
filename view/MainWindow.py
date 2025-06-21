@@ -1,15 +1,9 @@
 from typing import Optional
-from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QLabel
-from PySide6.QtGui import QFont
-from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QWidget
 from constants import Constants
 
 from utils.QResponsiveWindow import QResponsiveWindow
-from utils.QBetterLabel import QBetterLabel
 from view.LevelView.DefaultLevelView import DefaultLevelView
-from view.ILevelViewSrategy import ILevelViewSrategy
-
-from view.Header import Header
 from view.LevelView.ILevelView import ILevelView
 
 class MainWindow(QResponsiveWindow):

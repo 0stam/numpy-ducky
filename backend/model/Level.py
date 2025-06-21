@@ -1,4 +1,4 @@
-from typing import List, Any, Tuple, Sequence, Optional
+from typing import List, Tuple, Sequence, Optional
 import numpy as np
 
 class Level:

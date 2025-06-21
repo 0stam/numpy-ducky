@@ -2,10 +2,7 @@ from controller.IViewManager import IViewManager
 from utils.QCodeSection import InputFragment, TextFragment
 from view.LevelView.ILevelView import ILevelView
 from view.MainWindow import MainWindow
-from model.Levelmpl import LevelExample
 from backend.factory.ControllerFactory import ControllerFactory
-import sys
-import numpy as np
 
 class Controller(IViewManager):
     def __init__(self):

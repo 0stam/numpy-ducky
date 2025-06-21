@@ -1,20 +1,16 @@
-import sys
+
 
 # Setting the Qt bindings for QtPy
 import os
 os.environ["QT_API"] = "pyside6"
-
-from PySide6 import QtWidgets
-from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout
-from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QWidget, QVBoxLayout
 
 import numpy as np
 
 import pyvista as pv
-from pyvistaqt import QtInteractor, MainWindow
+from pyvistaqt import QtInteractor
 
 from typing import Any, Dict, Tuple, Sequence, Callable, Optional
-from time import sleep
 from pathlib import Path
 
 

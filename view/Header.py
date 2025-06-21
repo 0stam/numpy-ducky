@@ -1,11 +1,9 @@
-from PySide6.QtWidgets import QHBoxLayout, QWidget, QPushButton
+from PySide6.QtWidgets import QHBoxLayout
 from utils.QBetterLabel import QBetterLabel
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
-from constants import Constants
 from utils.QIconedPushButton import QIconedPushButton
 
-from controller.IViewManager import IViewManager
 
 class Header(QHBoxLayout):
     nextClicked = Signal()

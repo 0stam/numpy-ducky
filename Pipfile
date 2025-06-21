@@ -8,8 +8,10 @@ pyside6 = "*"
 pyvista = "*"
 pyvistaqt = "*"
 numpy = "*"
+ruff = "*"
 
 [dev-packages]
+ruff = "*"
 
 [requires]
 python_version = "3.13"

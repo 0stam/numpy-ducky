@@ -114,7 +114,7 @@ class PlotterWidget(QWidget):
             arr = np.expand_dims(arr, -1)
             showYAxis = False
 
-        (height, width), (xName, yName), getElem = self.getAxisRemap(arr, axisOrder)
+        (height, width), (xName, yName), getElem = self.get_axis_remap(arr, axisOrder)
 
         xSize = height * self.IMAGE_OFFSET
         ySize = width * self.IMAGE_OFFSET
@@ -132,10 +132,10 @@ class PlotterWidget(QWidget):
         axNames = [xName]
         axNamesPoints = [(ySize - xOffset, -xSize / 2 - self.LABEL_STYLE["font_size"], 0)]
 
-        self._plotLabels(height, (xOffset, -self.IMAGE_OFFSET / 2 - self.LABEL_STYLE["font_size"], 0), (0, -self.IMAGE_OFFSET, 0))
+        self._plot_labels(height, (xOffset, -self.IMAGE_OFFSET / 2 - self.LABEL_STYLE["font_size"], 0), (0, -self.IMAGE_OFFSET, 0))
 
         if showYAxis:
-            self._plotLabels(width, (self.IMAGE_OFFSET / 2, yOffset, 0), (self.IMAGE_OFFSET, 0, 0))
+            self._plot_labels(width, (self.IMAGE_OFFSET / 2, yOffset, 0), (self.IMAGE_OFFSET, 0, 0))
             axNames.append(yName)
             axNamesPoints.append((ySize / 2, -xSize - yOffset * 3, 0))
 
@@ -149,7 +149,7 @@ class PlotterWidget(QWidget):
         self.plotter.enable_image_style()
 
     def _plot3D(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
-        (nRows, nCols, nLayers), (xName, yName, zName), getElem = self.getAxisRemap(arr, axisOrder)
+        (nRows, nCols, nLayers), (xName, yName, zName), getElem = self.get_axis_remap(arr, axisOrder)
         cellSize = 1.0
 
         xLength = nCols * cellSize
@@ -202,9 +202,9 @@ class PlotterWidget(QWidget):
         # Custom axis labels
         labelOffset = -0.2
 
-        self._plotLabels(nCols, (0.5, labelOffset, 0), (1, 0, 0))
-        self._plotLabels(nRows, (labelOffset, 0.5, 0), (0, 1, 0))
-        self._plotLabels(nLayers, (labelOffset, yLength - labelOffset, 0), (0, 0, self.zSpacing))
+        self._plot_labels(nCols, (0.5, labelOffset, 0), (1, 0, 0))
+        self._plot_labels(nRows, (labelOffset, 0.5, 0), (0, 1, 0))
+        self._plot_labels(nLayers, (labelOffset, yLength - labelOffset, 0), (0, 0, self.zSpacing))
 
         # Show bounding grid
         self.plotter.show_bounds(
@@ -228,18 +228,18 @@ class PlotterWidget(QWidget):
         self.plotter.camera.azimuth = -5
         self.plotter.reset_camera()
 
-    def _plotLabels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
+    def _plot_labels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
         labels = []
         points = []
 
-        xOf, yOf, zOf = offset
+        x_of, y_of, z_of = offset
 
         for i in range(n):
             labels.append(f"{i}")
             points.append(origin)
 
             x, y, z = origin
-            origin = (x + xOf, y + yOf, z + zOf)
+            origin = (x + x_of, y + y_of, z + z_of)
 
         self.plotter.add_point_labels(
             points,
@@ -248,17 +248,17 @@ class PlotterWidget(QWidget):
         )
 
     @staticmethod
-    def getAxisRemap(arr: np.ndarray, axOrder: Optional[Sequence[int]]=None, baseAxNames: Sequence[str]=["X", "Y", "Z"]) -> Tuple[Tuple[int, ...], Tuple[str, ...], Callable[..., Any]]:
-        if not axOrder:
-            return arr.shape, tuple(baseAxNames[:arr.ndim]), lambda *x: arr[x]
+    def get_axis_remap(arr: np.ndarray, ax_order: Optional[Sequence[int]]=None, base_ax_names: Sequence[str]=["X", "Y", "Z"]) -> Tuple[Tuple[int, ...], Tuple[str, ...], Callable[..., Any]]:
+        if not ax_order:
+            return arr.shape, tuple(base_ax_names[:arr.ndim]), lambda *x: arr[x]
 
-        newShape = tuple(arr.shape[ax] for ax in axOrder)
-        newAxNames = tuple(baseAxNames[ax] for ax in axOrder)
+        new_shape = tuple(arr.shape[ax] for ax in ax_order)
+        new_ax_names = tuple(base_ax_names[ax] for ax in ax_order)
 
         def getElement(*idx: int):
-            remappedIdx = tuple(idx[ax] for ax in axOrder)
+            remapped_idx = tuple(idx[ax] for ax in ax_order)
 
-            return arr[remappedIdx]
+            return arr[remapped_idx]
 
-        return newShape, newAxNames, getElement
+        return new_shape, new_ax_names, getElement
 

@@ -8,7 +8,7 @@ from constants import Constants
 from utils.QBetterPushButton import QBetterPushButton
 
 class Fragment(QWidget):
-    def getWidget(self):
+    def get_widget(self):
         raise NotImplementedError("This method should be overridden by subclasses.")
 
 class TextFragment(Fragment):
@@ -18,7 +18,7 @@ class TextFragment(Fragment):
         self.label.setTextColor(Constants.CODE_PRIMARY)
         self.label.setBackgroundColor(Constants.CODE_SECONDARY)
 
-    def getWidget(self):
+    def get_widget(self):
         return self.label
 
 class InputFragment(Fragment):
@@ -31,7 +31,7 @@ class InputFragment(Fragment):
         style = self.input.styleSheet()
         self.input.setStyleSheet(style + "background-color: #ffffff; color:#000;")
 
-    def getWidget(self):
+    def get_widget(self):
         return self.input
 
 
@@ -69,10 +69,10 @@ class QCodeSection(QWidget):
             self.setSpacing(0)
             self.setContentsMargins(5,2,5,0)
             self.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignLeft)
-            self.updateFragments(fragmentedText)
+            self.update_fragments(fragmentedText)
 
 
-        def updateFragments(self, fragmentedText: Sequence[Sequence[Fragment]]) -> None:
+        def update_fragments(self, fragmentedText: Sequence[Sequence[Fragment]]) -> None:
             self.inputFragments = []
 
             for line in fragmentedText:
@@ -80,9 +80,9 @@ class QCodeSection(QWidget):
                 layout.setAlignment(Qt.AlignLeft)
                 
                 for fragment in line:
-                    layout.addWidget(fragment.getWidget())
+                    layout.addWidget(fragment.get_widget())
                     if isinstance(fragment, InputFragment):
-                        self.inputFragments.append(fragment.getWidget()) #order is important, that's why we don't look for input fields in children
+                        self.inputFragments.append(fragment.get_widget()) #order is important, that's why we don't look for input fields in children
                 layout.addStretch()
                 
                 self.addLayout(layout)
@@ -127,21 +127,21 @@ class QCodeSection(QWidget):
         self.mainLayout.addLayout(self.rightLayout)
         self.setLayout(self.mainLayout)
     
-    wasOk = False
-    def updateButton(self, result):
+    was_ok = False
+    def update_button(self, result):
         if result is True:
-            if self.wasOk:
+            if self.was_ok:
                 self.nextClicked.emit()
             else:
-                self.wasOk = True
+                self.was_ok = True
                 self.nextButton.setText("Congratulations! Click here to move to the next level.")
                 self.nextButton.setBackgroundColor(Constants.CORRECT_COLOR, Constants.CORRECT_HOVER_COLOR, Constants.CORRECT_PRESSED_COLOR)
         else:
-            self.wasOk = False
+            self.was_ok = False
             self.nextButton.setText("Wrong, try again.")
             self.nextButton.setBackgroundColor(Constants.WRONG_COLOR, Constants.WRONG_HOVER_COLOR, Constants.WRONG_PRESSED_COLOR)
 
-    def updateFragments(self, fragmentedText: Sequence[Sequence[Fragment]]):
+    def update_fragments(self, fragmentedText: Sequence[Sequence[Fragment]]):
         newCodeLayout = QCodeSection.CodeLayout(fragmentedText)
         replace_child_layout(self.rightLayout, self.codeLayout, newCodeLayout)
         self.codeLayout = newCodeLayout

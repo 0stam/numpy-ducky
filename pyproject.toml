@@ -1,10 +1,10 @@
 [tool.ruff]
 line-length = 100
+extend-select = ["N"]
 
-[tool.ruff.lint]
-select = ["E", "F", "N"]
-
-[tool.ruff.lint.naming]
-class-case = "PascalCase"
-function-case = "snake_case"
-variable-case = "snake_case"
+[tool.ruff.lint.pep8-naming]
+ignore-names = [
+    "getElement",
+    "paintEvent",
+    "resizeEvent"
+]

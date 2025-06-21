@@ -40,7 +40,7 @@ class DefaultLevelView(ILevelView):
     ) -> None:
         self.header.updateNavigationPanel(levelName, True, True)
         self.contentArea.setText(htmlDescription)
-        self.codeArea.updateFragments(codeSection)
+        self.codeArea.update_fragments(codeSection)
         self.updateError()
 
     def updateUserSelection(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:

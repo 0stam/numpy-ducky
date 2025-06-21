@@ -1,13 +1,12 @@
-from typing import List, Any, Tuple
+from typing import List, Any, Tuple, Sequence, Optional
 import numpy as np
 
 class Level:
-    def __init__(self, name: str, description: str, dimensions: List[int], solution: List[int], axes_order: List[Any] = None) -> None:
-        self.name: str = name
+    def __init__(self, description: str, dimensions: List[int], solution: List[int], axis_order: List[int] = None) -> None:
         self.description: str = description
         self.dimensions: Tuple[int] = tuple(dimensions)
         self.solution: List[int] = solution
-        self.axes_order: List[Any] = axes_order
+        self.axis_order: Optional[Sequence[int]] = axis_order
 
         self.total_elements: int = int(np.prod(self.dimensions))
         self.solution_mask_array: np.ndarray = np.zeros(self.total_elements, dtype=int)

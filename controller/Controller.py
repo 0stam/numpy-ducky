@@ -19,18 +19,15 @@ class Controller(IViewManager):
 
     def change_level(self, idx: int) -> None:
         level = self.backend.get_level_detail(idx)
-        solution_mask_array = self.backend.get_solution_mask_array(idx)
-
         self.level_view.updateLevel(
             idx,
             True,
             True,
-            "Some excellent content here",
+            level.description,
             [[TextFragment("arr["), InputFragment(10), TextFragment("]")]]
         )
 
-        self.level_view.updateUserSelection(solution_mask_array, None)
-        #self.level_view.updateUserSelection(np.random.randint(0, 4, (4, 4, 4)), None)
+        self.level_view.updateUserSelection(self.backend.get_solution_mask_array(idx), level.axis_order)
         self.window._updateResponsiveLabels()  # Can be removed if the code section regeneration logic is improved
 
     def on_previous_level_clicked(self):
@@ -44,24 +41,19 @@ class Controller(IViewManager):
             self.change_level(self.active_level)
 
     def on_code_submitted(self, code: list[str]):
-        # TODO: validate user code and update selection
-
-        # validate; 1) None -> show default solution_mask_array 2) result -> show result true/false and array
-
         if len(code) != 1:
             raise ValueError("Incorrect number of labels")
+        
+        level = self.backend.get_level_detail(self.active_level)
 
         is_valid, choice_codes_array = self.backend.check_user_solution(self.active_level, code[0])
 
         if choice_codes_array is None:
-            self.level_view.updateUserSelection(self.backend.get_solution_mask_array(self.active_level), None)
+            self.level_view.updateUserSelection(self.backend.get_solution_mask_array(self.active_level), level.axis_order)
         else:
-            self.level_view.updateUserSelection(choice_codes_array, None)
+            self.level_view.updateUserSelection(choice_codes_array, level.axis_order)
 
-        print(is_valid, choice_codes_array)
-        # info tekstowy czy poprawne, czy niepoprawne
-
-        # somehow link nextButton in CodeSection 
+        # info tekstowe czy poprawne, czy niepoprawne
 
 
     def _create_window(self) -> MainWindow:

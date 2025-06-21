@@ -16,11 +16,10 @@ class LevelRepository:
         self._levels: List[Level] = []
         for item in raw:
             level = Level(
-                name=item['name'],
                 description=item['description'],
                 dimensions=item['dimensions'],
                 solution=item['solution'],
-                axes_order=item.get('axes_order', None)
+                axis_order=item.get('axis_order', None)
             )
             self._levels.append(level)
 

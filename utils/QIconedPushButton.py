@@ -9,15 +9,15 @@ class QIconedPushButton(QPushButton, IQResponsive):
         super().__init__(parent)
         self.setIcon(icon)
         self.setIconSize(iconSize)
-        self.originalIconSize = iconSize
+        self.original_icon_size = iconSize
         self.setStyleSheet(f"color: {Constants.TEXT_COLOR}")
 
-        self.windowScale = 1.0
+        self.window_scale = 1.0
 
-    def setScale(self, scale: float):
-        self.windowScale = scale
+    def set_scale(self, scale: float):
+        self.window_scale = scale
         self._updateScale()
 
     def _updateScale(self):
-        scaledSize = self.originalIconSize * self.windowScale
+        scaledSize = self.original_icon_size * self.window_scale
         self.setIconSize(scaledSize)

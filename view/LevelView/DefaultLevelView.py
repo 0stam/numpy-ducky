@@ -15,67 +15,67 @@ class DefaultLevelView(ILevelView):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        mainLayout = QHBoxLayout(self)
+        main_layout = QHBoxLayout(self)
         
-        leftLayout = QVBoxLayout()
-        leftLayout.setAlignment(Qt.AlignTop)
+        left_layout = QVBoxLayout()
+        left_layout.setAlignment(Qt.AlignTop)
 
-        leftLayout.addLayout(self._getHeader())
-        leftLayout.addWidget(self._getContentArea())
-        leftLayout.addWidget(self._getCodeArea())
-        leftLayout.addWidget(self._getErrorArea())
+        left_layout.addLayout(self._get_header())
+        left_layout.addWidget(self._get_content_area())
+        left_layout.addWidget(self._get_code_area())
+        left_layout.addWidget(self._get_error_area())
         
-        mainLayout.addLayout(leftLayout)
-        mainLayout.addWidget(self._getVisualArea())
+        main_layout.addLayout(left_layout)
+        main_layout.addWidget(self._get_visual_area())
 
-        self.setLayout(mainLayout)
+        self.setLayout(main_layout)
 
     def updateLevel(
         self,
-        levelName: int|str,
-        prevAvailable: bool,
-        nextAvailable: bool,
-        htmlDescription: str,
-        codeSection: list
+        level_name: int|str,
+        prev_available: bool,
+        next_available: bool,
+        html_description: str,
+        code_section: list
     ) -> None:
-        self.header.updateNavigationPanel(levelName, True, True)
-        self.contentArea.setText(htmlDescription)
-        self.codeArea.update_fragments(codeSection)
-        self.updateError()
+        self.header.updateNavigationPanel(level_name, True, True)
+        self.content_area.setText(html_description)
+        self.code_area.update_fragments(code_section)
+        self.update_error()
 
-    def updateUserSelection(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
-        self.visualArea.plot(arr, axisOrder)
+    def update_user_selection(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
+        self.visualArea.plot(arr, axis_order)
 
-    def updateIsLevelCorrect(self, isCorrect: bool) -> None:
+    def update_is_level_correct(self, is_correct: bool) -> None:
         pass
 
-    def updateError(self, errorMessage: str = "") -> None:
-        self.errorArea.setText(errorMessage)
+    def update_error(self, error_message: str = "") -> None:
+        self.errorArea.setText(error_message)
 
-    def _getHeader(self) -> Header:
+    def _get_header(self) -> Header:
         self.header = Header()
         self.header.previousClicked.connect(self.previousClicked.emit)
         self.header.nextClicked.connect(self.nextClicked.emit)
 
         return self.header
 
-    def _getContentArea(self) -> QBetterLabel:
-        self.contentArea = QBetterLabel("")
-        return self.contentArea
+    def _get_content_area(self) -> QBetterLabel:
+        self.content_area = QBetterLabel("")
+        return self.content_area
     
-    def _getCodeArea(self) -> QCodeSection:
-        self.codeArea = QCodeSection([])
-        self.codeArea.codeSubmitted.connect(self.codeSubmitted.emit)
-        self.codeArea.nextClicked.connect(self.nextClicked.emit)
+    def _get_code_area(self) -> QCodeSection:
+        self.code_area = QCodeSection([])
+        self.code_area.codeSubmitted.connect(self.codeSubmitted.emit)
+        self.code_area.nextClicked.connect(self.nextClicked.emit)
 
-        return self.codeArea
+        return self.code_area
 
-    def _getVisualArea(self) -> PlotterWidget:
+    def _get_visual_area(self) -> PlotterWidget:
         self.visualArea = PlotterWidget()
 
         return self.visualArea
     
-    def _getErrorArea(self) -> QBetterLabel:
+    def _get_error_area(self) -> QBetterLabel:
         self.errorArea = QBetterLabel("", fontSize=10)
         self.errorArea.setTextColor("red")
 

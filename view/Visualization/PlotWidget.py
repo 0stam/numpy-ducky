@@ -47,7 +47,7 @@ class PlotterWidget(QWidget):
     def __init__(
         self,
         colorMap: Dict[int, str] = {},
-        zSpacing: float = 3.0,  # Must be a float or it won't work
+        z_spacing: float = 3.0,  # Must be a float or it won't work
         *args,
         **kwargs
     ) -> None:
@@ -58,7 +58,7 @@ class PlotterWidget(QWidget):
         else:
             self.colorMap = self.DEFAULT_COLORMAP.copy()
 
-        self.zSpacing = zSpacing
+        self.z_spacing = z_spacing
 
         self._setupPlotter()
         self._loadMeshes()
@@ -71,14 +71,14 @@ class PlotterWidget(QWidget):
 
         layout.addWidget(self.plotter)
 
-    def plot(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]=None) -> None:
+    def plot(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]=None) -> None:
         self.plotter.ren_win.SetOffScreenRendering(1)
         self.plotter.clear()
 
         if arr.ndim <= 2:
-            self._plot2D(arr, axisOrder)
+            self._plot2D(arr, axis_order)
         elif arr.ndim == 3:
-            self._plot3D(arr, axisOrder)
+            self._plot_3d(arr, axis_order)
         else:
             raise ValueError("Can't display array with more than 3 dimensions")
 
@@ -107,17 +107,17 @@ class PlotterWidget(QWidget):
         self.duck_texture = pv.read_texture(self.MODEL_ROOT / self.DUCK_TEXTURE_PATH)
     
 
-    def _plot2D(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
+    def _plot2D(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
         showYAxis = True
 
         if arr.ndim == 1:
             arr = np.expand_dims(arr, -1)
             showYAxis = False
 
-        (height, width), (xName, yName), getElem = self.get_axis_remap(arr, axisOrder)
+        (height, width), (x_name, y_name), getElem = self.get_axis_remap(arr, axis_order)
 
-        xSize = height * self.IMAGE_OFFSET
-        ySize = width * self.IMAGE_OFFSET
+        x_size = height * self.IMAGE_OFFSET
+        y_size = width * self.IMAGE_OFFSET
 
         for x in range(height):
             for y in range(width):
@@ -126,18 +126,18 @@ class PlotterWidget(QWidget):
                 self.plotter.add_mesh(mesh, rgb=True)
 
         # Axes labels
-        xOffset = -100
-        yOffset = 50
+        x_offset = -100
+        y_offset = 50
 
-        axNames = [xName]
-        axNamesPoints = [(ySize - xOffset, -xSize / 2 - self.LABEL_STYLE["font_size"], 0)]
+        axNames = [x_name]
+        axNamesPoints = [(y_size - x_offset, -x_size / 2 - self.LABEL_STYLE["font_size"], 0)]
 
-        self._plot_labels(height, (xOffset, -self.IMAGE_OFFSET / 2 - self.LABEL_STYLE["font_size"], 0), (0, -self.IMAGE_OFFSET, 0))
+        self._plot_labels(height, (x_offset, -self.IMAGE_OFFSET / 2 - self.LABEL_STYLE["font_size"], 0), (0, -self.IMAGE_OFFSET, 0))
 
         if showYAxis:
-            self._plot_labels(width, (self.IMAGE_OFFSET / 2, yOffset, 0), (self.IMAGE_OFFSET, 0, 0))
-            axNames.append(yName)
-            axNamesPoints.append((ySize / 2, -xSize - yOffset * 3, 0))
+            self._plot_labels(width, (self.IMAGE_OFFSET / 2, y_offset, 0), (self.IMAGE_OFFSET, 0, 0))
+            axNames.append(y_name)
+            axNamesPoints.append((y_size / 2, -x_size - y_offset * 3, 0))
 
         self.plotter.add_point_labels(
             axNamesPoints,
@@ -148,27 +148,27 @@ class PlotterWidget(QWidget):
         self.plotter.camera_position = "xy"
         self.plotter.enable_image_style()
 
-    def _plot3D(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
-        (nRows, nCols, nLayers), (xName, yName, zName), getElem = self.get_axis_remap(arr, axisOrder)
-        cellSize = 1.0
+    def _plot_3d(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
+        (n_rows, n_cols, n_layers), (x_name, y_name, z_name), get_elem = self.get_axis_remap(arr, axis_order)
+        cell_size = 1.0
 
-        xLength = nCols * cellSize
-        yLength = nRows * cellSize
-        zLength = (nLayers - 1) * self.zSpacing
+        x_length = n_cols * cell_size
+        y_length = n_rows * cell_size
+        z_length = (n_layers - 1) * self.z_spacing
 
         # Create each flat 2D layer
-        for z in range(nLayers):
+        for z in range(n_layers):
             points = []
             quads = []
             colors = []
 
-            for i in range(nRows):
-                for j in range(nCols):
-                    x0 = j * cellSize
-                    x1 = (j + 1) * cellSize
-                    y0 = i * cellSize
-                    y1 = (i + 1) * cellSize
-                    z0 = z * self.zSpacing
+            for i in range(n_rows):
+                for j in range(n_cols):
+                    x0 = j * cell_size
+                    x1 = (j + 1) * cell_size
+                    y0 = i * cell_size
+                    y1 = (i + 1) * cell_size
+                    z0 = z * self.z_spacing
 
                     p0 = [x0, y0, z0]
                     p1 = [x1, y0, z0]
@@ -178,9 +178,9 @@ class PlotterWidget(QWidget):
                     start = len(points)
                     points.extend([p0, p1, p2, p3])
                     quads.append([4, start, start + 1, start + 2, start + 3])
-                    colors.append(getElem(i, j, z))
+                    colors.append(get_elem(i, j, z))
 
-                    if getElem(i, j, z) >= 2:
+                    if get_elem(i, j, z) >= 2:
                         duck = self.duck_model_mesh.translate(((x0 + x1) / 2 - 0.1, (y0 + y1) / 2 + 0.1, z0))
                         self.plotter.add_mesh(duck, texture=self.duck_texture, specular=0.5, lighting="three lights")
 
@@ -200,22 +200,22 @@ class PlotterWidget(QWidget):
             )
 
         # Custom axis labels
-        labelOffset = -0.2
+        label_offset = -0.2
 
-        self._plot_labels(nCols, (0.5, labelOffset, 0), (1, 0, 0))
-        self._plot_labels(nRows, (labelOffset, 0.5, 0), (0, 1, 0))
-        self._plot_labels(nLayers, (labelOffset, yLength - labelOffset, 0), (0, 0, self.zSpacing))
+        self._plot_labels(n_cols, (0.5, label_offset, 0), (1, 0, 0))
+        self._plot_labels(n_rows, (label_offset, 0.5, 0), (0, 1, 0))
+        self._plot_labels(n_layers, (label_offset, y_length - label_offset, 0), (0, 0, self.z_spacing))
 
         # Show bounding grid
         self.plotter.show_bounds(
             all_edges=False,
-            xtitle=xName,
-            ytitle=yName,
-            ztitle=zName,
-            n_xlabels=nCols + 1,
-            n_ylabels=nRows + 1,
-            n_zlabels=nLayers,
-            bounds=(0, xLength, 0, yLength, -0.005, zLength),  # Workaround for grid sometimes showing through bottom layer
+            xtitle=x_name,
+            ytitle=y_name,
+            ztitle=z_name,
+            n_xlabels=n_cols + 1,
+            n_ylabels=n_rows + 1,
+            n_zlabels=n_layers,
+            bounds=(0, x_length, 0, y_length, -0.005, z_length),  # Workaround for grid sometimes showing through bottom layer
             grid="back",
             location='outer',
             use_2d=False,

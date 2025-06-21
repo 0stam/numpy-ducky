@@ -18,7 +18,7 @@ class Header(QHBoxLayout):
         self.addStretch(1)
         self.addLayout(self._getNavigationPanel())
 
-    def updateNavigationPanel(self, level: int|str, prevAvailable: bool, nextAvailable: bool) -> None:
+    def updateNavigationPanel(self, level: int|str, prev_available: bool, next_available: bool) -> None:
         self.levelLabel.setText(f"Level: {level}")
 
     def _getNavigationPanel(self):

@@ -8,7 +8,7 @@ class QInlineEdit(QLineEdit, IQResponsive):
         super().__init__(parent)
         self.length = length
         self.originalFontSize = fontSize
-        self.windowScale = 1.0
+        self.window_scale = 1.0
         self._recalculateWidth()
         self.setStyleSheet("""border-radius: 0px;""")
         self.setAlignment(Qt.AlignCenter)
@@ -25,12 +25,12 @@ class QInlineEdit(QLineEdit, IQResponsive):
 
     def _updateFont(self):
         font = self.font()
-        font.setPointSize(int(self.originalFontSize * self.windowScale))
+        font.setPointSize(int(self.originalFontSize * self.window_scale))
         self.setFont(font)
         self._recalculateWidth()
 
-    def setScale(self, scale: float):
-        self.windowScale = scale
+    def set_scale(self, scale: float):
+        self.window_scale = scale
         self._updateFont()
 
     def setHighlightedColors(self, backgroundColor: QColor, textColor: QColor):

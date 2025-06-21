@@ -12,13 +12,13 @@ class QBetterLabel(QLabel, IQResponsive):
         super().__init__(parent)
         self.setText(text)
         self.originalFontSize = fontSize
-        self.windowScale = 1.0
+        self.window_scale = 1.0
         self.setTextFormat(Qt.RichText)
         self.setFont(font_base)
         self._updateFont()
 
-    def setScale(self, scale: float):
-        self.windowScale = scale
+    def set_scale(self, scale: float):
+        self.window_scale = scale
         self._updateFont()
 
     def setFontSize(self, size: int):
@@ -27,7 +27,7 @@ class QBetterLabel(QLabel, IQResponsive):
 
     def _updateFont(self):
         font = self.font()
-        font.setPointSize(int(self.originalFontSize * self.windowScale))
+        font.setPointSize(int(self.originalFontSize * self.window_scale))
         self.setFont(font)
 
     def setTextColor(self, color: str):

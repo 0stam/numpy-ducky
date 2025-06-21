@@ -24,7 +24,7 @@ class Controller(IViewManager):
             [[TextFragment("arr["), InputFragment(10), TextFragment("]")]]
         )
 
-        self.level_view.updateUserSelection(self.backend.get_solution_mask_array(idx), level.axis_order)
+        self.level_view.update_user_selection(self.backend.get_solution_mask_array(idx), level.axis_order)
         self.window._updateResponsiveLabels()  # Can be removed if the code section regeneration logic is improved
 
     def on_previous_level_clicked(self):
@@ -46,13 +46,13 @@ class Controller(IViewManager):
         is_valid, choice_codes_array, error_msg = self.backend.check_user_solution(self.active_level, code[0])
 
         if choice_codes_array is None:
-            self.level_view.updateUserSelection(self.backend.get_solution_mask_array(self.active_level), level.axis_order)
+            self.level_view.update_user_selection(self.backend.get_solution_mask_array(self.active_level), level.axis_order)
         else:
-            self.level_view.updateUserSelection(choice_codes_array, level.axis_order)
+            self.level_view.update_user_selection(choice_codes_array, level.axis_order)
 
-        self.level_view.updateError()
+        self.level_view.update_error()
         if error_msg:
-            self.level_view.updateError(error_msg)
+            self.level_view.update_error(error_msg)
         
         # info czy rozwiązanie jest poprawne czy nie
 

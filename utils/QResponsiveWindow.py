@@ -16,7 +16,7 @@ class QResponsiveWindow(QMainWindow):
         self._updateResponsiveLabels()
 
     def getWindowScale(self):
-        return self.windowScale
+        return self.window_scale
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -32,8 +32,8 @@ class QResponsiveWindow(QMainWindow):
         scaled_h = max(scale_h, self.minScale) * dpi_scale
         scaled_w = max(scale_w, self.minScale) * dpi_scale
 
-        self.windowScale = min(scaled_w, scaled_h, self.maxScale)
+        self.window_scale = min(scaled_w, scaled_h, self.maxScale)
 
     def _updateResponsiveLabels(self):
         for label in self.findChildren(IQResponsive):
-            label.setScale(self.windowScale)
+            label.set_scale(self.window_scale)

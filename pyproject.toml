@@ -6,5 +6,8 @@ extend-select = ["N"]
 ignore-names = [
     "getElement",
     "paintEvent",
-    "resizeEvent"
+    "resizeEvent",
+    "setTextColor",
+    "setBackgroundColor",
+    "_updateStyle"
 ]

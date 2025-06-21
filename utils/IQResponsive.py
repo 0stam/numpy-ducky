@@ -1,4 +1,4 @@
 
 class IQResponsive:
-    def setScale(self, scale: float):
+    def set_scale(self, scale: float):
         raise NotImplementedError("This method should be implemented by subclasses.")

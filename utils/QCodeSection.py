@@ -41,10 +41,10 @@ class QCodeSection(QWidget):
     nextClicked = Signal()
 
     class NumberedWidget(QWidget):
-        def __init__(self, howMany, parent=None):
+        def __init__(self, how_many, parent=None):
             super().__init__(parent)
 
-            self.howMany = howMany
+            self.how_many = how_many
             self.setStyleSheet(f"background-color: {Constants.CODE_PRIMARY};") 
 
             self.setLayout(QVBoxLayout(self))
@@ -52,7 +52,7 @@ class QCodeSection(QWidget):
             self.layout().setContentsMargins(5, 5, 5, 5)
 
             self.labels = []
-            for i in range(howMany):
+            for i in range(how_many):
                 label = QBetterLabel(str(i + 1), 12)
                 label.setStyleSheet(f"color: {Constants.CODE_SECONDARY};")
                 self.labels.append(label)
@@ -72,10 +72,10 @@ class QCodeSection(QWidget):
             self.update_fragments(fragmentedText)
 
 
-        def update_fragments(self, fragmentedText: Sequence[Sequence[Fragment]]) -> None:
+        def update_fragments(self, fragmented_text: Sequence[Sequence[Fragment]]) -> None:
             self.inputFragments = []
 
-            for line in fragmentedText:
+            for line in fragmented_text:
                 layout = QHBoxLayout()
                 layout.setAlignment(Qt.AlignLeft)
                 
@@ -88,7 +88,7 @@ class QCodeSection(QWidget):
                 self.addLayout(layout)
             
 
-        def getAnswers(self) -> list[str]:
+        def get_answers(self) -> list[str]:
             answers = []
             for inputFieldWidhet in self.inputFragments:
                 answers.append(inputFieldWidhet.text())
@@ -100,32 +100,32 @@ class QCodeSection(QWidget):
         super().__init__(parent)
         self.setStyleSheet(f"background-color: {Constants.CODE_PRIMARY};")
 
-        self.leftLayout = QCodeSection.NumberedWidget(len(codePart)+2, parent)
+        self.left_layout = QCodeSection.NumberedWidget(len(codePart)+2, parent)
 
-        self.rightLayout = QVBoxLayout()
-        self.rightLayout.setContentsMargins(0, 0, 0, 0)
-        self.rightLayout.setSpacing(0)
+        self.right_layout = QVBoxLayout()
+        self.right_layout.setContentsMargins(0, 0, 0, 0)
+        self.right_layout.setSpacing(0)
 
-        self.codeLayout = QCodeSection.CodeLayout(codePart, parent)
-        self.rightLayout.addLayout(self.codeLayout)
+        self.code_layout = QCodeSection.CodeLayout(codePart, parent)
+        self.right_layout.addLayout(self.code_layout)
 
-        self.nextButton = QBetterPushButton("Next")
-        self.rightLayout.addWidget(self.nextButton, alignment=Qt.AlignRight | Qt.AlignBottom)
+        self.next_button = QBetterPushButton("Next")
+        self.right_layout.addWidget(self.next_button, alignment=Qt.AlignRight | Qt.AlignBottom)
         
-        self.nextButton.setTextColor(Constants.TEXT_BUTTON_COLOR)
-        self.nextButton.setBackgroundColor(Constants.BUTTON_COLOR, Constants.BUTTON_HOVER_COLOR, Constants.BUTTON_PRESSED_COLOR)
-        self.nextButton.clicked.connect(lambda:
-            self.codeSubmitted.emit(self.codeLayout.getAnswers())
+        self.next_button.setTextColor(Constants.TEXT_BUTTON_COLOR)
+        self.next_button.setBackgroundColor(Constants.BUTTON_COLOR, Constants.BUTTON_HOVER_COLOR, Constants.BUTTON_PRESSED_COLOR)
+        self.next_button.clicked.connect(lambda:
+            self.codeSubmitted.emit(self.code_layout.get_answers())
         )
 
-        self.mainLayout = QHBoxLayout()
-        self.mainLayout.setContentsMargins(0, 0, 0, 0)
-        self.mainLayout.setSpacing(0)
-        self.mainLayout.addWidget(self.leftLayout)
+        self.main_layout = QHBoxLayout()
+        self.main_layout.setContentsMargins(0, 0, 0, 0)
+        self.main_layout.setSpacing(0)
+        self.main_layout.addWidget(self.left_layout)
 
         
-        self.mainLayout.addLayout(self.rightLayout)
-        self.setLayout(self.mainLayout)
+        self.main_layout.addLayout(self.right_layout)
+        self.setLayout(self.main_layout)
     
     was_ok = False
     def update_button(self, result):
@@ -134,17 +134,17 @@ class QCodeSection(QWidget):
                 self.nextClicked.emit()
             else:
                 self.was_ok = True
-                self.nextButton.setText("Congratulations! Click here to move to the next level.")
-                self.nextButton.setBackgroundColor(Constants.CORRECT_COLOR, Constants.CORRECT_HOVER_COLOR, Constants.CORRECT_PRESSED_COLOR)
+                self.next_button.setText("Congratulations! Click here to move to the next level.")
+                self.next_button.setBackgroundColor(Constants.CORRECT_COLOR, Constants.CORRECT_HOVER_COLOR, Constants.CORRECT_PRESSED_COLOR)
         else:
             self.was_ok = False
-            self.nextButton.setText("Wrong, try again.")
-            self.nextButton.setBackgroundColor(Constants.WRONG_COLOR, Constants.WRONG_HOVER_COLOR, Constants.WRONG_PRESSED_COLOR)
+            self.next_button.setText("Wrong, try again.")
+            self.next_button.setBackgroundColor(Constants.WRONG_COLOR, Constants.WRONG_HOVER_COLOR, Constants.WRONG_PRESSED_COLOR)
 
-    def update_fragments(self, fragmentedText: Sequence[Sequence[Fragment]]):
-        newCodeLayout = QCodeSection.CodeLayout(fragmentedText)
-        replace_child_layout(self.rightLayout, self.codeLayout, newCodeLayout)
-        self.codeLayout = newCodeLayout
+    def update_fragments(self, fragmented_text: Sequence[Sequence[Fragment]]):
+        new_code_layout = QCodeSection.CodeLayout(fragmented_text)
+        replace_child_layout(self.right_layout, self.code_layout, new_code_layout)
+        self.code_layout = new_code_layout
 
     def paintEvent(self, event):
         painter = QPainter(self)

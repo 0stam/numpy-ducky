@@ -13,17 +13,17 @@ class ILevelView(QWidget, AbstractWidget):
     nextClicked = Signal()
 
     @abstractmethod
-    def updateLevel(self, levelName: int|str, prevAvailable: bool, nextAvailable: bool, htmlDescription: str, codeSection: list) -> None:
+    def updateLevel(self, level_name: int|str, prev_available: bool, next_available: bool, html_description: str, code_section: list) -> None:
         pass
 
     @abstractmethod
-    def updateUserSelection(self, arr: np.ndarray, axisOrder: Optional[Sequence[int]]) -> None:
+    def update_user_selection(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
         pass
 
     @abstractmethod
-    def updateIsLevelCorrect(self, isCorrect: bool) -> None:
+    def update_is_level_correct(self, is_correct: bool) -> None:
         pass
 
     @abstractmethod
-    def updateError(self, errorMessage: str = "") -> None:
+    def update_error(self, error_message: str = "") -> None:
         pass

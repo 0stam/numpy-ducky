@@ -7,7 +7,5 @@ ignore-names = [
     "getElement",
     "paintEvent",
     "resizeEvent",
-    "setTextColor",
-    "setBackgroundColor",
-    "_updateStyle"
+    "setText"
 ]

@@ -14,21 +14,21 @@ class MainWindow(QResponsiveWindow):
         self.setWindowTitle("Numpy Ducky")
         self.setStyleSheet(f"background-color: {Constants.BAKCGORUND_COLOR};")
 
-        self.mainWidget = QWidget()
-        self.mainWidget.setContentsMargins(5, 5, 5, 5)
-        self.setCentralWidget(self.mainWidget)
+        self.main_widget = QWidget()
+        self.main_widget.setContentsMargins(5, 5, 5, 5)
+        self.setCentralWidget(self.main_widget)
 
-    def initLevelView(self, levelView: Optional[ILevelView]=None) -> ILevelView:
-        if levelView:
-            self.levelView = levelView
+    def init_level_view(self, level_view: Optional[ILevelView]=None) -> ILevelView:
+        if level_view:
+            self.level_view = level_view
         else:
-            self.levelView = DefaultLevelView()
+            self.level_view = DefaultLevelView()
 
-        self.setCentralWidget(self.levelView)
-        self.levelView.update()
-        self._updateResponsiveLabels()
+        self.setCentralWidget(self.level_view)
+        self.level_view.update()
+        self._update_responsive_labels()
 
-        return self.levelView
+        return self.level_view
 
 #    def _updateLayout(self):
 #        old_layout = self.mainWidget.layout()

@@ -30,7 +30,7 @@ class DefaultLevelView(ILevelView):
 
         self.setLayout(main_layout)
 
-    def updateLevel(
+    def update_level(
         self,
         level_name: int|str,
         prev_available: bool,
@@ -38,24 +38,24 @@ class DefaultLevelView(ILevelView):
         html_description: str,
         code_section: list
     ) -> None:
-        self.header.updateNavigationPanel(level_name, True, True)
+        self.header.update_navigation_panel(level_name, True, True)
         self.content_area.setText(html_description)
         self.code_area.update_fragments(code_section)
         self.update_error()
 
     def update_user_selection(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
-        self.visualArea.plot(arr, axis_order)
+        self.visual_area.plot(arr, axis_order)
 
     def update_is_level_correct(self, is_correct: bool) -> None:
         pass
 
     def update_error(self, error_message: str = "") -> None:
-        self.errorArea.setText(error_message)
+        self.error_area.setText(error_message)
 
     def _get_header(self) -> Header:
         self.header = Header()
-        self.header.previousClicked.connect(self.previousClicked.emit)
-        self.header.nextClicked.connect(self.nextClicked.emit)
+        self.header.previous_clicked.connect(self.previous_clicked.emit)
+        self.header.next_clicked.connect(self.next_clicked.emit)
 
         return self.header
 
@@ -65,21 +65,21 @@ class DefaultLevelView(ILevelView):
     
     def _get_code_area(self) -> QCodeSection:
         self.code_area = QCodeSection([])
-        self.code_area.codeSubmitted.connect(self.codeSubmitted.emit)
-        self.code_area.nextClicked.connect(self.nextClicked.emit)
+        self.code_area.code_submitted.connect(self.code_submitted.emit)
+        self.code_area.next_clicked.connect(self.next_clicked.emit)
 
         return self.code_area
 
     def _get_visual_area(self) -> PlotterWidget:
-        self.visualArea = PlotterWidget()
+        self.visual_area = PlotterWidget()
 
-        return self.visualArea
+        return self.visual_area
     
     def _get_error_area(self) -> QBetterLabel:
-        self.errorArea = QBetterLabel("", fontSize=10)
-        self.errorArea.setTextColor("red")
+        self.error_area = QBetterLabel("", font_size=10)
+        self.error_area.set_text_color("red")
 
-        return self.errorArea
+        return self.error_area
 
 
 #class DefaultLevelView(ILevelViewSrategy):

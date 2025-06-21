@@ -6,8 +6,8 @@ from utils.QIconedPushButton import QIconedPushButton
 
 
 class Header(QHBoxLayout):
-    nextClicked = Signal()
-    previousClicked = Signal()
+    next_clicked = Signal()
+    previous_clicked = Signal()
 
     def __init__(self):
         super().__init__()
@@ -16,22 +16,22 @@ class Header(QHBoxLayout):
 
         self.addWidget(QBetterLabel("Numpy Ducky", 20))
         self.addStretch(1)
-        self.addLayout(self._getNavigationPanel())
+        self.addLayout(self._get_navigation_panel())
 
-    def updateNavigationPanel(self, level: int|str, prev_available: bool, next_available: bool) -> None:
-        self.levelLabel.setText(f"Level: {level}")
+    def update_navigation_panel(self, level: int|str, prev_available: bool, next_available: bool) -> None:
+        self.level_label.setText(f"Level: {level}")
 
-    def _getNavigationPanel(self):
-        self.levelLabel = QBetterLabel("", 16)
+    def _get_navigation_panel(self):
+        self.level_label = QBetterLabel("", 16)
         
-        self.leftButton = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(24, 24))
-        self.leftButton.clicked.connect(self.previousClicked.emit)
-        self.rightButton = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(24, 24))
-        self.rightButton.clicked.connect(self.nextClicked.emit)
+        self.left_button = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(24, 24))
+        self.left_button.clicked.connect(self.previous_clicked.emit)
+        self.right_button = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(24, 24))
+        self.right_button.clicked.connect(self.next_clicked.emit)
 
-        navigationLayout = QHBoxLayout()
-        navigationLayout.addWidget(self.leftButton)
-        navigationLayout.addWidget(self.levelLabel)
-        navigationLayout.addWidget(self.rightButton)
+        navigation_layout = QHBoxLayout()
+        navigation_layout.addWidget(self.left_button)
+        navigation_layout.addWidget(self.level_label)
+        navigation_layout.addWidget(self.right_button)
 
-        return navigationLayout
+        return navigation_layout

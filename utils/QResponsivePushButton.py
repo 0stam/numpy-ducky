@@ -3,22 +3,22 @@ from PySide6.QtCore import Qt
 from utils.IQResponsive import IQResponsive
 
 class QResponsivePushButton(QPushButton, IQResponsive):
-    def __init__(self, text, fontSize: int = 12, parent=None):
+    def __init__(self, text, font_size: int = 12, parent=None):
         super().__init__(text, parent)
-        self.originalFontSize = fontSize
+        self.originalFontSize = font_size
         self.window_scale = 1.0
         self.setTextFormat(Qt.RichText)
-        self._updateFont()
+        self._update_font()
 
     def set_scale(self, scale: float):
         self.window_scale = scale
-        self._updateFont()
+        self._update_font()
 
-    def setFontSize(self, size: int):
+    def set_font_size(self, size: int):
         self.originalFontSize = size
-        self._updateFont()
+        self._update_font()
 
-    def _updateFont(self):
+    def _update_font(self):
         font = self.font()
         font.setPointSize(int(self.originalFontSize * self.window_scale))
         self.setFont(font)

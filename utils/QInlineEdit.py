@@ -4,37 +4,37 @@ from PySide6.QtGui import QFontMetrics, QColor, QPalette
 from PySide6.QtCore import Qt
 
 class QInlineEdit(QLineEdit, IQResponsive):
-    def __init__(self, length: int, fontSize: int = 12, parent=None):
+    def __init__(self, length: int, font_size: int = 12, parent=None):
         super().__init__(parent)
         self.length = length
-        self.originalFontSize = fontSize
+        self.originalFontSize = font_size
         self.window_scale = 1.0
-        self._recalculateWidth()
+        self._recalculate_width()
         self.setStyleSheet("""border-radius: 0px;""")
         self.setAlignment(Qt.AlignCenter)
 
-    def _recalculateWidth(self):
+    def _recalculate_width(self):
         font_metrics = QFontMetrics(self.font())
         self.char_width = font_metrics.horizontalAdvance("M" * self.length + "9") # dodajemy "9" żeby mieć trochę marginesu, nie jest to "M" bo za dlugie, a to zalezy od skali i czcionki, wiec tak jest najlepiej
         self.setTextMargins(0, 0, 0, 0)
         self.setFixedWidth(self.char_width)
 
-    def setFontSize(self, size: int):
+    def set_font_size(self, size: int):
         self.originalFontSize = size
-        self._updateFont()
+        self._update_font()
 
-    def _updateFont(self):
+    def _update_font(self):
         font = self.font()
         font.setPointSize(int(self.originalFontSize * self.window_scale))
         self.setFont(font)
-        self._recalculateWidth()
+        self._recalculate_width()
 
     def set_scale(self, scale: float):
         self.window_scale = scale
-        self._updateFont()
+        self._update_font()
 
-    def setHighlightedColors(self, backgroundColor: QColor, textColor: QColor):
+    def set_highlighted_colors(self, background_color: QColor, text_color: QColor):
         pal = self.palette()
-        pal.setColor(QPalette.All, QPalette.Highlight, backgroundColor)
-        pal.setColor(QPalette.All, QPalette.HighlightedText, textColor)
+        pal.setColor(QPalette.All, QPalette.Highlight, background_color)
+        pal.setColor(QPalette.All, QPalette.HighlightedText, text_color)
         self.setPalette(pal)

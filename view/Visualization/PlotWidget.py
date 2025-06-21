@@ -46,22 +46,22 @@ class PlotterWidget(QWidget):
 
     def __init__(
         self,
-        colorMap: Dict[int, str] = {},
+        color_map: Dict[int, str] = {},
         z_spacing: float = 3.0,  # Must be a float or it won't work
         *args,
         **kwargs
     ) -> None:
         super().__init__(*args, **kwargs)
 
-        if colorMap:
-            self.colorMap = colorMap
+        if color_map:
+            self.colorMap = color_map
         else:
             self.colorMap = self.DEFAULT_COLORMAP.copy()
 
         self.z_spacing = z_spacing
 
-        self._setupPlotter()
-        self._loadMeshes()
+        self._setup_plotter()
+        self._load_meshes()
 
         self.plottedOnce = False
         self.active = False
@@ -76,7 +76,7 @@ class PlotterWidget(QWidget):
         self.plotter.clear()
 
         if arr.ndim <= 2:
-            self._plot2D(arr, axis_order)
+            self._plot_2d(arr, axis_order)
         elif arr.ndim == 3:
             self._plot_3d(arr, axis_order)
         else:
@@ -91,13 +91,13 @@ class PlotterWidget(QWidget):
 
 
 
-    def _setupPlotter(self) -> None:
+    def _setup_plotter(self) -> None:
         self.plotter = QtInteractor(self, auto_update=False)
         self.plotter.background_color = "#dbca84"
         self.plotter.enable_parallel_projection()
         #self.plotter.disable()
 
-    def _loadMeshes(self) -> None:
+    def _load_meshes(self) -> None:
         self.imageMeshMap = {
             i: pv.read(self.IMAGE_ROOT / path)
             for i, path in self.IMAGE_PATHS.items()
@@ -107,21 +107,21 @@ class PlotterWidget(QWidget):
         self.duck_texture = pv.read_texture(self.MODEL_ROOT / self.DUCK_TEXTURE_PATH)
     
 
-    def _plot2D(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
-        showYAxis = True
+    def _plot_2d(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
+        show_y_axis = True
 
         if arr.ndim == 1:
             arr = np.expand_dims(arr, -1)
-            showYAxis = False
+            show_y_axis = False
 
-        (height, width), (x_name, y_name), getElem = self.get_axis_remap(arr, axis_order)
+        (height, width), (x_name, y_name), get_elem = self.get_axis_remap(arr, axis_order)
 
         x_size = height * self.IMAGE_OFFSET
         y_size = width * self.IMAGE_OFFSET
 
         for x in range(height):
             for y in range(width):
-                mesh = self.imageMeshMap[getElem(x, y)].copy()
+                mesh = self.imageMeshMap[get_elem(x, y)].copy()
                 mesh.origin = (y * self.IMAGE_OFFSET, -(x + 1) * self.IMAGE_OFFSET, 0)
                 self.plotter.add_mesh(mesh, rgb=True)
 
@@ -129,19 +129,19 @@ class PlotterWidget(QWidget):
         x_offset = -100
         y_offset = 50
 
-        axNames = [x_name]
-        axNamesPoints = [(y_size - x_offset, -x_size / 2 - self.LABEL_STYLE["font_size"], 0)]
+        ax_names = [x_name]
+        ax_names_points = [(y_size - x_offset, -x_size / 2 - self.LABEL_STYLE["font_size"], 0)]
 
         self._plot_labels(height, (x_offset, -self.IMAGE_OFFSET / 2 - self.LABEL_STYLE["font_size"], 0), (0, -self.IMAGE_OFFSET, 0))
 
-        if showYAxis:
+        if show_y_axis:
             self._plot_labels(width, (self.IMAGE_OFFSET / 2, y_offset, 0), (self.IMAGE_OFFSET, 0, 0))
-            axNames.append(y_name)
-            axNamesPoints.append((y_size / 2, -x_size - y_offset * 3, 0))
+            ax_names.append(y_name)
+            ax_names_points.append((y_size / 2, -x_size - y_offset * 3, 0))
 
         self.plotter.add_point_labels(
-            axNamesPoints,
-            axNames,
+            ax_names_points,
+            ax_names,
             **self.LABEL_STYLE
         )
 

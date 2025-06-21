@@ -8,12 +8,12 @@ from utils.QABC import AbstractWidget
 
 
 class ILevelView(QWidget, AbstractWidget):
-    codeSubmitted = Signal(list)
-    previousClicked = Signal()
-    nextClicked = Signal()
+    code_submitted = Signal(list)
+    previous_clicked = Signal()
+    next_clicked = Signal()
 
     @abstractmethod
-    def updateLevel(self, level_name: int|str, prev_available: bool, next_available: bool, html_description: str, code_section: list) -> None:
+    def update_level(self, level_name: int|str, prev_available: bool, next_available: bool, html_description: str, code_section: list) -> None:
         pass
 
     @abstractmethod

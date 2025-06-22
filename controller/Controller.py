@@ -18,8 +18,8 @@ class Controller(IViewManager):
         level = self.backend.get_level_detail(idx)
         self.level_view.update_level(
             idx,
-            True,
-            True,
+            idx > 0,
+            idx < self.backend.get_levels_amount() - 1,
             level.description,
             [[TextFragment("arr["), InputFragment(10), TextFragment("]")]]
         )

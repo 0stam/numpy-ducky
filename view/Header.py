@@ -20,6 +20,8 @@ class Header(QHBoxLayout):
 
     def update_navigation_panel(self, level: int|str, prev_available: bool, next_available: bool) -> None:
         self.level_label.setText(f"Level: {level}")
+        self.left_button.setEnabled(prev_available)
+        self.right_button.setEnabled(next_available)
 
     def _get_navigation_panel(self):
         self.level_label = QBetterLabel("", 16)

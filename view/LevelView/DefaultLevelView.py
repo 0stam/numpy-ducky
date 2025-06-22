@@ -46,7 +46,7 @@ class DefaultLevelView(ILevelView):
         html_description: str,
         code_section: list
     ) -> None:
-        self.header.update_navigation_panel(level_name, True, True)
+        self.header.update_navigation_panel(level_name, prev_available, next_available)
         self.content_area.setText(html_description)
         self.code_area.update_fragments(code_section)
         self.update_error()

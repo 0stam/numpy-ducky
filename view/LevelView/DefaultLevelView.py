@@ -3,7 +3,7 @@ from typing import Optional, Sequence
 from utils.QBetterLabel import QBetterLabel
 from utils.QCodeSection import QCodeSection
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QSplitter
 
 from view.Header import Header
 from view.LevelView.ILevelView import ILevelView
@@ -15,9 +15,11 @@ class DefaultLevelView(ILevelView):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        splitter = QSplitter(Qt.Horizontal, self)
         main_layout = QHBoxLayout(self)
         
-        left_layout = QVBoxLayout()
+        self.left_widget = QWidget(self)
+        left_layout = QVBoxLayout(self.left_widget)
         left_layout.setAlignment(Qt.AlignTop)
 
         left_layout.addLayout(self._get_header())
@@ -25,10 +27,16 @@ class DefaultLevelView(ILevelView):
         left_layout.addWidget(self._get_code_area())
         left_layout.addWidget(self._get_error_area())
         
-        main_layout.addLayout(left_layout)
-        main_layout.addWidget(self._get_visual_area())
+        splitter.addWidget(self.left_widget)
+        splitter.addWidget(self._get_visual_area())
+        splitter.setSizes([self.width()//2, self.width()//2])
+        main_layout.addWidget(splitter)
 
         self.setLayout(main_layout)
+
+        self.content_area.setWordWrap(True)
+        self.error_area.setWordWrap(True)
+
 
     def update_level(
         self,

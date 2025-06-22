@@ -1,6 +1,6 @@
 [tool.ruff]
 line-length = 100
-extend-select = ["N"]
+lint.extend-select = ["N"]
 
 [tool.ruff.lint.pep8-naming]
 ignore-names = [

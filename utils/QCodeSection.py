@@ -109,32 +109,36 @@ class QCodeSection(QWidget):
         self.code_layout = QCodeSection.CodeLayout(code_part, parent)
         self.right_layout.addLayout(self.code_layout)
 
-        self.next_button = QBetterPushButton("Next")
+        self.next_button = QBetterPushButton("Check")
+        self.reset_next_button()
         self.right_layout.addWidget(self.next_button, alignment=Qt.AlignRight | Qt.AlignBottom)
-        
-        self.next_button.set_text_color(Constants.TEXT_BUTTON_COLOR)
-        self.next_button.set_background_color(Constants.BUTTON_COLOR, Constants.BUTTON_HOVER_COLOR, Constants.BUTTON_PRESSED_COLOR)
-        self.next_button.clicked.connect(lambda:
-            self.code_submitted.emit(self.code_layout.get_answers())
-        )
+        self.next_button.clicked.connect(self._on_next_button_clicked)
 
         self.main_layout = QHBoxLayout()
         self.main_layout.setContentsMargins(0, 0, 0, 0)
         self.main_layout.setSpacing(0)
         self.main_layout.addWidget(self.left_layout)
 
-        
         self.main_layout.addLayout(self.right_layout)
         self.setLayout(self.main_layout)
-    
-    was_ok = False
+
+    def _on_next_button_clicked(self):
+        if not self.was_ok:
+            self.code_submitted.emit(self.code_layout.get_answers())
+        else:
+            self.next_clicked.emit()
+
+    def reset_next_button(self):
+        self.was_ok = False
+        self.next_button.setText("Check")
+        self.next_button.set_text_color(Constants.TEXT_BUTTON_COLOR)
+        self.next_button.set_background_color(Constants.BUTTON_COLOR, Constants.BUTTON_HOVER_COLOR, Constants.BUTTON_PRESSED_COLOR)
+
     def update_button(self, result):
-        if result is True:
-            if self.was_ok:
-                self.next_clicked.emit()
-            else:
+        if result:
+            if not self.was_ok:
                 self.was_ok = True
-                self.next_button.setText("Congratulations! Click here to move to the next level.")
+                self.next_button.setText("Correct! Next level")
                 self.next_button.set_background_color(Constants.CORRECT_COLOR, Constants.CORRECT_HOVER_COLOR, Constants.CORRECT_PRESSED_COLOR)
         else:
             self.was_ok = False
@@ -145,6 +149,7 @@ class QCodeSection(QWidget):
         new_code_layout = QCodeSection.CodeLayout(fragmented_text)
         replace_child_layout(self.right_layout, self.code_layout, new_code_layout)
         self.code_layout = new_code_layout
+        self.reset_next_button()
 
     def paintEvent(self, event):
         painter = QPainter(self)

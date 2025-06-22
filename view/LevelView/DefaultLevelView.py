@@ -54,8 +54,11 @@ class DefaultLevelView(ILevelView):
     def update_user_selection(self, arr: np.ndarray, axis_order: Optional[Sequence[int]]) -> None:
         self.visual_area.plot(arr, axis_order)
 
-    def update_is_level_correct(self, is_correct: bool) -> None:
-        pass
+    def update_is_level_correct(self, is_correct: bool | None = None) -> None:
+        if is_correct is None:
+            self.code_area.reset_next_button()
+        else:
+            self.code_area.update_button(is_correct)
 
     def update_error(self, error_message: str = "") -> None:
         self.error_area.setText(error_message)

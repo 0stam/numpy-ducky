@@ -59,9 +59,10 @@ class Controller(IViewManager):
         self.level_view.update_error()
         if error_msg:
             self.level_view.update_error(error_msg)
+            self.level_view.update_is_level_correct()
+        else:
+            self.level_view.update_is_level_correct(is_valid)
         
-        # info czy rozwiązanie jest poprawne czy nie
-
 
     def _create_window(self) -> MainWindow:
         window = MainWindow()

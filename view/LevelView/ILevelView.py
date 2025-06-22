@@ -11,6 +11,7 @@ class ILevelView(QWidget, AbstractWidget):
     code_submitted = Signal(list)
     previous_clicked = Signal()
     next_clicked = Signal()
+    level_selected = Signal(int)
 
     @abstractmethod
     def update_level(self, level_name: int|str, prev_available: bool, next_available: bool, html_description: str, code_section: list) -> None:
@@ -26,4 +27,8 @@ class ILevelView(QWidget, AbstractWidget):
 
     @abstractmethod
     def update_error(self, error_message: str = "") -> None:
+        pass
+
+    @abstractmethod
+    def set_levels(self, levels_amount: int) -> None:
         pass

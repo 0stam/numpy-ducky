@@ -11,6 +11,7 @@ class Controller(IViewManager):
 
         self.window = self._create_window()
         self.level_view = self._create_level_view()
+        self.level_view.set_levels(self.backend.get_levels_amount())
 
         self.change_level(self.active_level)
 
@@ -26,6 +27,11 @@ class Controller(IViewManager):
 
         self.level_view.update_user_selection(self.backend.get_solution_mask_array(idx), level.axis_order)
         self.window._update_responsive_labels()  # Can be removed if the code section regeneration logic is improved
+
+    def on_level_selected(self, level: int):
+        if level >= 0 and level < self.backend.get_levels_amount():
+            self.active_level = level
+            self.change_level(self.active_level)
 
     def on_previous_level_clicked(self):
         if self.active_level > 0:
@@ -68,6 +74,7 @@ class Controller(IViewManager):
         level_view.update_level("1", True, True, "Some content here", [])
         level_view.previous_clicked.connect(self.on_previous_level_clicked)
         level_view.next_clicked.connect(self.on_next_level_clicked)
+        level_view.level_selected.connect(self.on_level_selected)
         level_view.code_submitted.connect(self.on_code_submitted)
 
         return level_view

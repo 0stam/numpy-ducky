@@ -60,10 +60,14 @@ class DefaultLevelView(ILevelView):
     def update_error(self, error_message: str = "") -> None:
         self.error_area.setText(error_message)
 
+    def set_levels(self, levels_amount: int) -> None:
+        self.header.set_levels(list(range(levels_amount)))
+
     def _get_header(self) -> Header:
         self.header = Header()
         self.header.previous_clicked.connect(self.previous_clicked.emit)
         self.header.next_clicked.connect(self.next_clicked.emit)
+        self.header.level_selected.connect(self.level_selected.emit)
 
         return self.header
 

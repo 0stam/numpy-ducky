@@ -7,5 +7,6 @@ ignore-names = [
     "getElement",
     "paintEvent",
     "resizeEvent",
-    "setText"
+    "setText",
+    "keyPressEvent"
 ]

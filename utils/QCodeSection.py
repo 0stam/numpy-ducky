@@ -128,6 +128,12 @@ class QCodeSection(QWidget):
         else:
             self.next_clicked.emit()
 
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            self.next_button.animateClick()
+        else:
+            super().keyPressEvent(event)
+
     def reset_next_button(self):
         self.was_ok = False
         self.next_button.setText("Check")

@@ -29,24 +29,3 @@ class MainWindow(QResponsiveWindow):
         self._update_responsive_labels()
 
         return self.level_view
-
-#    def _updateLayout(self):
-#        old_layout = self.mainWidget.layout()
-#        if old_layout:
-#            QWidget().setLayout(old_layout)
-#
-#        new_layout = self.levelView.getView()
-#        self.mainWidget.setLayout(new_layout)
-#        self.setCentralWidget(self.mainWidget)
-#        self.mainWidget.update()
-#        self._updateResponsiveLabels()
-#
-#    
-#    def applyLevelViewStrategy(self, level, levelViewStrategy: ILevelViewSrategy = DefaultLevelView):
-#        self.levelView = levelViewStrategy(self.viewManager, level)
-#        self._updateLayout()
-#
-#    def applyLevel(self, level):
-#        self.levelView.applyLevel(level)
-#        self._updateLayout()
-#

@@ -66,7 +66,10 @@ class Controller(IViewManager):
 
     def _create_window(self) -> MainWindow:
         window = MainWindow()
+        window.resize(1200, 800)
+        
         window.show()
+        
 
         return window
 

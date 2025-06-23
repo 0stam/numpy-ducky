@@ -2,7 +2,7 @@ from PySide6.QtWidgets import (
     QToolButton, QMenu, QWidgetAction, QWidget, QGridLayout,
     QGraphicsDropShadowEffect, QPushButton
 )
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, Signal, QPoint
 from utils.IQResponsive import IQResponsive
 from constants import Constants
 from typing import List, Optional
@@ -26,14 +26,14 @@ class QBetterDropdownMenu(QToolButton, IQResponsive):
         self.setToolButtonStyle(Qt.ToolButtonTextOnly)
         self.window_scale = 1.0
         self._init_font(font_size, font_base)
-        self._apply_drop_shadow()
         self._hide_menu_indicator()
 
         self._menu = QMenu(self)
-        self._menu.setStyleSheet(
-                "QMenu {" 
-                f"background-color: {Constants.BUTTON_COLOR}; border-radius: 8px; padding: 4px;" 
-                "}"
+        self._menu.setStyleSheet(f"""
+            QMenu {{
+                background-color: {Constants.BUTTON_COLOR};
+            }}
+        """
         )
         self.setMenu(self._menu)
 
@@ -48,6 +48,19 @@ class QBetterDropdownMenu(QToolButton, IQResponsive):
         action = QWidgetAction(self._menu)
         action.setDefaultWidget(self._grid_widget)
         self._menu.addAction(action)
+
+
+    def mousePressEvent(self, event):
+        # Oblicz środek przycisku
+        btn_rect = self.rect()
+        global_pos = self.mapToGlobal(btn_rect.center())
+
+        # Oblicz przesunięcie, żeby menu było wyśrodkowane względem przycisku
+        menu_width = self._menu.sizeHint().width()
+        popup_point = QPoint(global_pos.x() - menu_width // 2, global_pos.y() + self.height() // 2 + 5)
+
+        # Otwórz menu ręcznie
+        self._menu.popup(popup_point)
 
 
     def set_levels(self, levels: List[int]):
@@ -96,14 +109,6 @@ class QBetterDropdownMenu(QToolButton, IQResponsive):
         self.originalFontSize = size
         self.setFont(font_base)
         self._update_font()
-
-
-    def _apply_drop_shadow(self):
-        shadow = QGraphicsDropShadowEffect(self)
-        shadow.setBlurRadius(12)
-        shadow.setOffset(0, 2)
-        shadow.setColor(Qt.white)
-        self.setGraphicsEffect(shadow)
 
 
     def _hide_menu_indicator(self):

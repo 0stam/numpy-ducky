@@ -4,6 +4,7 @@ from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
 from utils.QIconedPushButton import QIconedPushButton
 from utils.QBetterDropdownMenu import QBetterDropdownMenu
+from constants import Constants
 
 
 class Header(QHBoxLayout):
@@ -25,18 +26,86 @@ class Header(QHBoxLayout):
         self.level_selector.set_current_level(levels[0])
 
     def update_navigation_panel(self, level: int, prev_available: bool, next_available: bool) -> None:
-        self.left_button.setEnabled(prev_available)
-        self.right_button.setEnabled(next_available)
+        if prev_available != self.left_button.isEnabled():
+            self.left_button.setEnabled(prev_available)
+
+            if prev_available:
+                self.left_button.setIcon(QIcon("assets/images/previous.svg"))
+            else:
+                self.left_button.setIcon(QIcon("assets/images/previous_disabled.svg"))
+        
+        if next_available != self.right_button.isEnabled():
+            self.right_button.setEnabled(next_available)
+
+            if next_available:
+                self.right_button.setIcon(QIcon("assets/images/next.svg"))
+            else:
+                self.right_button.setIcon(QIcon("assets/images/next_disabled.svg"))
+
         self.level_selector.set_current_level(level)
 
     def _get_navigation_panel(self):
-        self.level_selector = QBetterDropdownMenu("", 16)
+        self.level_selector = QBetterDropdownMenu("", 12)
+
         self.level_selector.level_selected.connect(self.level_selected.emit)
+
+        self.level_selector.setStyleSheet(f"""
+            QToolButton {{
+                color: white;
+                border: none;
+                padding: 3px;
+                background-color: {Constants.BUTTON_COLOR};
+            }}
+
+            QToolButton::menu-indicator {{ 
+                width: 0px; 
+                height: 0px; 
+                image: none; 
+            }}
+
+            QToolButton:hover {{
+                background-color: {Constants.BUTTON_HOVER_COLOR};
+            }}
+        """)
         
-        self.left_button = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(24, 24))
+        self.left_button = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(18, 18))
         self.left_button.clicked.connect(self.previous_clicked.emit)
-        self.right_button = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(24, 24))
+
+        self.left_button.setStyleSheet(f"""
+            QPushButton {{
+                border: none; 
+                background-color: {Constants.BUTTON_COLOR}; 
+                color: white;
+                padding: 3px;
+                border-top-left-radius: 10px;
+                border-bottom-left-radius: 10px;
+                transition: all 0.3s;
+            }}
+
+            QPushButton:hover {{
+                background-color: {Constants.BUTTON_HOVER_COLOR};
+            }}        
+        """)
+        
+        
+        self.right_button = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(18, 18))
         self.right_button.clicked.connect(self.next_clicked.emit)
+
+        self.right_button.setStyleSheet(f"""
+            QPushButton {{
+                border: none; 
+                background-color: {Constants.BUTTON_COLOR}; 
+                color: white;
+                padding: 3px;
+                border-top-right-radius: 10px;
+                border-bottom-right-radius: 10px;
+                transition: all 0.3s;
+            }}
+
+            QPushButton:hover {{
+                background-color: {Constants.BUTTON_HOVER_COLOR};
+            }}        
+        """)
 
         navigation_layout = QHBoxLayout()
         navigation_layout.addWidget(self.left_button)

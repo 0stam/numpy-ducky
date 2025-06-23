@@ -7,4 +7,4 @@ from controller.Controller import Controller # noqa: E402
 
 controller = Controller() 
 
-sys.exit(app.exec()) 
+sys.exit(app.exec())

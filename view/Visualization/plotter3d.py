@@ -107,9 +107,9 @@ class Plotter3D(QWidget):
         # Custom axis labels
         label_offset = -0.2
 
-        self._plot_labels(n_cols, (0.5, label_offset, 0), (1, 0, 0))
-        self._plot_labels(n_rows, (label_offset, 0.5, 0), (0, 1, 0))
-        self._plot_labels(n_layers, (label_offset, y_length - label_offset, 0), (0, 0, self.Z_SPACING))
+        self._plot_labels(n_rows, (0.5, label_offset, 0), (1, 0, 0))
+        self._plot_labels(n_cols, (label_offset, 0.5, 0), (0, 1, 0))
+        self._plot_labels(n_layers, (label_offset, x_length - label_offset, 0), (0, 0, self.Z_SPACING))
 
         # Show bounding grid
         self.plotter.show_bounds(

@@ -30,6 +30,9 @@ class LevelService:
         if not level:
             return False, None, "Server problem. Such level does not exist."
         
+        if not user_code:
+            return False, None, "User code cannot be empty."
+        
         regex_pattern = r'[\d\[\]\(\),:\s-]+'           
         if not re.fullmatch(regex_pattern, user_code):
             return False, None, "Invalid input format. You can use only digits, brackets [](), commas, colons, whitespace, and hyphens."

@@ -1,4 +1,5 @@
 from PySide6.QtGui import QFontDatabase
+from utils.paths import get_asset_path
 
 
 class Constants:
@@ -28,6 +29,5 @@ class Constants:
     CORRECT_HOVER_COLOR = "#4CAF50"
     CORRECT_PRESSED_COLOR = "#1B5E20"
 
-
-    TEXT_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont("assets/fonts/Jua-Regular.ttf"))[0]
-    CODE_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont("assets/fonts/SourceCodePro-Regular.ttf"))[0]
+    TEXT_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont(get_asset_path("fonts/Jua-Regular.ttf")))[0]
+    CODE_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont(get_asset_path("fonts/SourceCodePro-Regular.ttf")))[0]

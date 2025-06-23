@@ -4,9 +4,10 @@ from PySide6.QtCore import Qt
 
 from pathlib import Path
 from typing import Callable, Tuple
+from utils.paths import get_asset_path
 
 class Plotter2D(QWidget):
-    IMAGE_ROOT = Path("assets/images")
+    IMAGE_ROOT = Path("images")
     IMAGE_PATHS = {
         0: "tile_actual_grass.jpg",
         1: "tile_water.jpg",
@@ -92,7 +93,7 @@ class Plotter2D(QWidget):
 
     def _load_images(self):
         self.image_map = {
-                i: QPixmap(self.IMAGE_ROOT / img_path)
+                i: QPixmap(get_asset_path(self.IMAGE_ROOT / img_path))
                 for i, img_path in self.IMAGE_PATHS.items()
         }
 

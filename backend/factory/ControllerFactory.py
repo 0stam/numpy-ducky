@@ -3,13 +3,14 @@ from backend.service.LevelService import LevelService
 from backend.repository.LevelRepository import LevelRepository
 from pathlib import Path
 
+from utils.paths import get_asset_path
+
 
 class ControllerFactory:
 
     @staticmethod
     def create_level_controller() -> LevelController:
-        parent_dir_path = Path(__file__).resolve().parent.parent.parent
-        levels_json_path = parent_dir_path / "assets" / "levels" / "levels.json"
+        levels_json_path = get_asset_path("levels/levels.json")
 
         level_repo = LevelRepository(str(levels_json_path))
         level_service = LevelService(level_repo)

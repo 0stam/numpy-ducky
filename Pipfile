@@ -10,6 +10,7 @@ pyvistaqt = "*"
 numpy = "*"
 ruff = "*"
 pytest = "*"
+pyinstaller = "*"
 
 [dev-packages]
 ruff = "*"
@@ -19,3 +20,4 @@ python_version = "3.13"
 
 [scripts]
 start = "python main.py"
+build = "pyinstaller main.py --onefile --add-data assets:assets -y -n numpy_ducky"

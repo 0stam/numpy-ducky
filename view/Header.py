@@ -5,6 +5,7 @@ from PySide6.QtGui import QIcon
 from utils.QIconedPushButton import QIconedPushButton
 from utils.QBetterDropdownMenu import QBetterDropdownMenu
 from constants import Constants
+from utils.paths import get_asset_path
 
 
 class Header(QHBoxLayout):
@@ -30,17 +31,17 @@ class Header(QHBoxLayout):
             self.left_button.setEnabled(prev_available)
 
             if prev_available:
-                self.left_button.setIcon(QIcon("assets/images/previous.svg"))
+                self.left_button.setIcon(QIcon(get_asset_path("images/previous.svg")))
             else:
-                self.left_button.setIcon(QIcon("assets/images/previous_disabled.svg"))
+                self.left_button.setIcon(QIcon(get_asset_path("images/previous_disabled.svg")))
         
         if next_available != self.right_button.isEnabled():
             self.right_button.setEnabled(next_available)
 
             if next_available:
-                self.right_button.setIcon(QIcon("assets/images/next.svg"))
+                self.right_button.setIcon(QIcon(get_asset_path("images/next.svg")))
             else:
-                self.right_button.setIcon(QIcon("assets/images/next_disabled.svg"))
+                self.right_button.setIcon(QIcon(get_asset_path("images/next_disabled.svg")))
 
         self.level_selector.set_current_level(level)
 
@@ -68,7 +69,7 @@ class Header(QHBoxLayout):
             }}
         """)
         
-        self.left_button = QIconedPushButton(QIcon("assets/images/previous.svg"), QSize(18, 18))
+        self.left_button = QIconedPushButton(QIcon(get_asset_path("images/previous.svg")), QSize(18, 18))
         self.left_button.clicked.connect(self.previous_clicked.emit)
 
         self.left_button.setStyleSheet(f"""
@@ -88,7 +89,7 @@ class Header(QHBoxLayout):
         """)
         
         
-        self.right_button = QIconedPushButton(QIcon("assets/images/next.svg"), QSize(18, 18))
+        self.right_button = QIconedPushButton(QIcon(get_asset_path("images/next.svg")), QSize(18, 18))
         self.right_button.clicked.connect(self.next_clicked.emit)
 
         self.right_button.setStyleSheet(f"""

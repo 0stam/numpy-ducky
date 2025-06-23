@@ -44,6 +44,8 @@ class Plotter3D(QWidget):
         self._setup_plotter(background_color)
         self._load_meshes()
 
+        self.plotted_once = False
+
         layout = QStackedLayout(self)
         layout.addWidget(self.plotter)
 
@@ -67,10 +69,10 @@ class Plotter3D(QWidget):
 
             for i in range(n_rows):
                 for j in range(n_cols):
-                    x0 = j * cell_size
-                    x1 = (j + 1) * cell_size
-                    y0 = i * cell_size
-                    y1 = (i + 1) * cell_size
+                    x0 = i * cell_size
+                    x1 = (i + 1) * cell_size
+                    y0 = j * cell_size
+                    y1 = (j + 1) * cell_size
                     z0 = z * self.Z_SPACING
 
                     p0 = [x0, y0, z0]
@@ -115,10 +117,10 @@ class Plotter3D(QWidget):
             xtitle=x_name,
             ytitle=y_name,
             ztitle=z_name,
-            n_xlabels=n_cols + 1,
-            n_ylabels=n_rows + 1,
+            n_xlabels=n_rows + 1,
+            n_ylabels=n_cols + 1,
             n_zlabels=n_layers,
-            bounds=(0, x_length, 0, y_length, -0.005, z_length),  # Workaround for grid sometimes showing through bottom layer
+            bounds=(0, y_length, 0, x_length, -0.005, z_length),  # Workaround for grid sometimes showing through bottom layer
             grid="back",
             location='outer',
             use_2d=False,
@@ -131,6 +133,13 @@ class Plotter3D(QWidget):
         self.plotter.reset_camera()
 
         self.plotter.render()
+
+        if not self.plotted_once:
+            self.plotter.camera.zoom(0.9)
+            self.plotter.render()
+
+            self.plotted_once = True
+
         self.plotter.ren_win.SetOffScreenRendering(0)
 
     def _plot_labels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
@@ -156,7 +165,6 @@ class Plotter3D(QWidget):
         self.plotter = QtInteractor(self, auto_update=False)
         self.plotter.background_color = Color(background_color)
         self.plotter.enable_parallel_projection()
-        self.plotter.camera.zoom(0.9)
 
     def _load_meshes(self) -> None:
         self.duck_model_mesh = pv.read(self.MODEL_ROOT / self.DUCK_MODEL_PATH).scale(0.2).rotate(((0, 0, 1), (1, 0, 0), (0, 1, 0)))

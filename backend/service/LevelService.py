@@ -62,7 +62,7 @@ class LevelService:
 
 
 if __name__ == "__main__":
-    level_repo = LevelRepository("backend/data/levels.json")
+    level_repo = LevelRepository("levels/levels.json")
     level_service = LevelService(level_repo)
 
     print(level_service.check_user_solution(0, "[1:3, 2:5]"))

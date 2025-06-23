@@ -8,8 +8,8 @@ class ControllerFactory:
 
     @staticmethod
     def create_level_controller() -> LevelController:
-        backend_dir_path = Path(__file__).resolve().parent.parent
-        levels_json_path = backend_dir_path / "data" / "levels.json"
+        parent_dir_path = Path(__file__).resolve().parent.parent.parent
+        levels_json_path = parent_dir_path / "assets" / "levels" / "levels.json"
 
         level_repo = LevelRepository(str(levels_json_path))
         level_service = LevelService(level_repo)

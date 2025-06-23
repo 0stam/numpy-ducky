@@ -1,0 +1,86 @@
+[
+    {
+        "description": "<p>Welcome tu Numpy Ducky! It's a game where you help ducks by writing NumPy code.</p><p>Put all the ducks in water. Remember to be eco-friendly and don't put the water in any places where it's not necessary!</p><p>You can choose where to put the water by typing a number in the brackets, eg.:</p><p><code>arr[0]</code></p><p>Don't be afraid to display your solution by hitting <b>&lt;Enter&gt;</b></p>",
+        "dimensions": [5],
+        "solution": [2],
+        "axis_order": []
+    },
+    {
+        "description": "<code>arr[<i>idx</i>]</code>",
+        "dimensions": [8],
+        "solution": [7]
+    },
+    {
+        "description": "<code>arr[<i>idx</i>]</code>",
+        "dimensions": [12],
+        "solution": [11]
+    },
+    {
+        "description": "<p>This array is getting long–it's easier to count from the back. You can do that by putting minus before the index, eg.:</p><code>arr[-3]</code><p>Can you solve it using regular indexing? Sure, but the duck will give you a scornful look.</p>",
+        "dimensions": [17],
+        "solution": [16]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p>",
+        "dimensions": [17],
+        "solution": [14]
+    },
+    {
+        "description": "<p>More ducks! You can place a pool of water with a colon, eg.:</p><p><code>arr[2:6]</code></p>",
+        "dimensions": [7],
+        "solution": [3, 4]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>]</code></p>",
+        "dimensions": [6],
+        "solution": [1, 2, 3]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p>",
+        "dimensions": [8],
+        "solution": [4, 5, 6, 7]
+    },
+    {
+        "description": "<p>Try this out and see what happens: you can leave start or end empty</p>",
+        "dimensions": [15],
+        "solution": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p>",
+        "dimensions": [15],
+        "solution": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    },
+    {
+        "description": "<p>Tip: this level can be completed with just one character</p>",
+        "dimensions": [10],
+        "solution": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+        "description": "<p>The colon also works with negative indexes and counting from the back!</p>",
+        "dimensions": [10],
+        "solution": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+        "description": "Tablica 3×3×3. Zaznacz punkt (1,1,1).",
+        "dimensions": [3, 3, 3],
+        "solution": [13] 
+    },
+    {
+        "description": "\n        <ul>\n            <li>Example Level</li>\n            <li>Contains basic elements</li>\n            <li>Use this as a template for new levels</li>\n        </ul>\n        <pre><code>def example_function():\n    pass</code></pre>\n        ",
+        "dimensions": [4, 4],
+        "solution": [5, 6, 9, 10],
+        "axis_order": []
+    },
+    {
+        "description": "This is an example level with a simple description.",
+        "dimensions": [3, 4],
+        "solution": [4, 5, 7],
+        "axis_order": []
+    },
+    {
+        "description": "This is another example level with a different description.",
+        "dimensions": [2, 3, 2],
+        "solution": [1, 2, 3, 4],
+        "axis_order": []
+    }
+]

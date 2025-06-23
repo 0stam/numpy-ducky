@@ -26,8 +26,6 @@ And also we support 3D view of the visualisation, which can be moved freely with
 ![Demo of the wrong answer with error log](assets/docs/3D_support.png)<br>
 
 ## Specification
-### Platform:
- - any
 ### Python standard
  - Python 3.13
 ### Third party libraries:

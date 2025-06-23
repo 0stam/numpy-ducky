@@ -9,6 +9,7 @@ pyvista = "*"
 pyvistaqt = "*"
 numpy = "*"
 ruff = "*"
+pytest = "*"
 
 [dev-packages]
 ruff = "*"

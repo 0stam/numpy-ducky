@@ -46,7 +46,7 @@ class PlotterWidget(QWidget):
 
         if arr.ndim < 2:
             arr = np.expand_dims(arr, -1)
-            display_y_labels = False
+            show_y_axis = False
 
         size, axis_names, get_elem = self.get_axis_remap(arr, axis_order)
 

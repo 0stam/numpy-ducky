@@ -10,7 +10,7 @@ class QIconedPushButton(QPushButton, IQResponsive):
         self.setIcon(icon)
         self.setIconSize(icon_size)
         self.original_icon_size = icon_size
-        self.setStyleSheet(f"color: {Constants.TEXT_COLOR}")
+        self.setStyleSheet(f"color: {Constants.TEXT_COLOR}; border: none; background-color: transparent;")
 
         self.window_scale = 1.0
 

@@ -46,10 +46,26 @@ And also we support 3D view of the visualisation, which can be moved freely with
 git clone https://github.com/0stam/numpy-ducky.git
 cd numpy-ducky
 
-# Install and run
+# install dependencies
 pipenv install
-pipenv shell
-python .\main.py
+
+#build
+pipenv run build
+```
+
+### Run:
+After succesful build, navigate to ``` ./dist/ ``` and run ```numpy_ducky.exe``` </br>
+Congratulations! You heave now succefully run and built the numpy-ducky app 🦆
+
+### Testing and linting
+To lint using ruff, run:
+```bash
+ruff check --fix
+```
+
+To test the code, run:
+```bash
+pytest
 ```
 
 ## Troubleshoot

@@ -80,7 +80,6 @@ class Header(QHBoxLayout):
                 padding: 3px;
                 border-top-left-radius: 10px;
                 border-bottom-left-radius: 10px;
-                transition: all 0.3s;
             }}
 
             QPushButton:hover {{
@@ -100,7 +99,6 @@ class Header(QHBoxLayout):
                 padding: 3px;
                 border-top-right-radius: 10px;
                 border-bottom-right-radius: 10px;
-                transition: all 0.3s;
             }}
 
             QPushButton:hover {{

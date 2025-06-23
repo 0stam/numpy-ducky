@@ -1,4 +1,5 @@
 from PySide6.QtWidgets import QPushButton
+from PySide6.QtCore import Qt
 from utils.IQResponsive import IQResponsive
 from constants import Constants
 
@@ -8,6 +9,8 @@ class QBetterPushButton(QPushButton, IQResponsive):
         self.original_font_size = font_size
         self.window_scale = 1.0
         self.setFont(font_base)
+
+        self.setFocusPolicy(Qt.NoFocus)
 
         # domyślne kolory
         self._base_color = Constants.BUTTON_COLOR

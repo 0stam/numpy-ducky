@@ -10,11 +10,8 @@ from PySide6.QtWidgets import QStackedLayout, QWidget
 
 import numpy as np
 
-import pyvista as pv
-from pyvistaqt import QtInteractor
 
-from typing import Any, Dict, Tuple, Sequence, Callable, Optional
-from pathlib import Path
+from typing import Any, Tuple, Sequence, Callable, Optional
 
 
 class PlotterWidget(QWidget):

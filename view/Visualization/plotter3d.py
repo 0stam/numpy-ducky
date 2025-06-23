@@ -3,7 +3,6 @@ import os
 
 from pyvista.plotting import Color
 os.environ["QT_API"] = "pyside6"
-from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QWidget, QStackedLayout
 
 import numpy as np
@@ -11,7 +10,7 @@ import numpy as np
 import pyvista as pv
 from pyvistaqt import QtInteractor
 
-from typing import Any, Dict, Tuple, Sequence, Callable, Optional
+from typing import Tuple, Callable
 from pathlib import Path
 
 

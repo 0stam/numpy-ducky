@@ -1,9 +1,9 @@
-from PySide6.QtWidgets import QGraphicsPixmapItem, QGraphicsScene, QGraphicsTextItem, QGraphicsView, QStackedLayout, QWidget, QVBoxLayout
+from PySide6.QtWidgets import QGraphicsPixmapItem, QGraphicsScene, QGraphicsTextItem, QGraphicsView, QStackedLayout, QWidget
 from PySide6.QtGui import QBrush, QColor, QPixmap, QFont, QResizeEvent, QFontMetrics
 from PySide6.QtCore import Qt
 
 from pathlib import Path
-from typing import Callable, Optional, Sequence, Tuple
+from typing import Callable, Tuple
 
 class Plotter2D(QWidget):
     IMAGE_ROOT = Path("assets/images")
@@ -47,7 +47,6 @@ class Plotter2D(QWidget):
         get_elem: Callable,
         show_y_axis: bool
     ) -> None:
-        print(self.image_size)
         height, width = size
         x_name, y_name = axis_names
 

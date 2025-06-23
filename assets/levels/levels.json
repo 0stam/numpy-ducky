@@ -78,9 +78,19 @@
         "axis_order": []
     },
     {
+        "description": "A 5×8 array is given. Mark all the cells that belong to the rectangle with vertices (1,2) and (2,4).",
+        "dimensions": [5, 8],
+        "solution": [10, 11, 18, 19, 20]
+    },
+    {
         "description": "This is another example level with a different description.",
         "dimensions": [2, 3, 2],
         "solution": [1, 2, 3, 4],
         "axis_order": []
+    },
+    {
+        "description": "A 1×10 array. mark the elements with indices 3 and 7.",
+        "dimensions": [10],
+        "solution": [3, 7]
     }
 ]

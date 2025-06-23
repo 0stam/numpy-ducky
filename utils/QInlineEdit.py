@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QLineEdit
 from utils.IQResponsive import IQResponsive
-from PySide6.QtGui import QFocusEvent, QFontMetrics, QColor, QPalette
-from PySide6.QtCore import QEvent, QTimer, Qt
+from PySide6.QtGui import QFontMetrics, QColor, QPalette
+from PySide6.QtCore import QTimer, Qt
 
 class QInlineEdit(QLineEdit, IQResponsive):
     def __init__(self, length: int, font_size: int = 12, parent=None, auto_focus=True):

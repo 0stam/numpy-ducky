@@ -3,10 +3,6 @@ from PySide6.QtCore import Qt
 from utils.IQResponsive import IQResponsive
 from constants import Constants
 
-
-#why its better?
-#1. It's responsive (if you use QResponsiveWindow)
-#2. It adds option: setFontSize
 class QBetterLabel(QLabel, IQResponsive):
     def __init__(self, text, font_size: int = 12, font_base = Constants.TEXT_FONT_BASE, parent=None):
         super().__init__(parent)
@@ -15,6 +11,7 @@ class QBetterLabel(QLabel, IQResponsive):
         self.window_scale = 1.0
         self.setTextFormat(Qt.RichText)
         self.setFont(font_base)
+        self.set_text_color(Constants.TEXT_COLOR)
         self._update_font()
 
     def set_scale(self, scale: float):

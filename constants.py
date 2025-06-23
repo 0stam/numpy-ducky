@@ -4,7 +4,7 @@ from utils.paths import get_asset_path
 
 class Constants:
     BAKCGORUND_COLOR = "#D7AC00"
-    TEXT_COLOR = "#000000"
+    TEXT_COLOR = "#FFFFFF"
     
     CODE_PRIMARY = "#999999"
     CODE_SECONDARY = "#E0E0E0"
@@ -15,7 +15,7 @@ class Constants:
     CODE_INPUT_TEXT_HIGHLIGHT = "#000"
     CODE_INPUT_TEXT_HIGHLIGHT_BACKGROUND = "#D7AC00"
 
-    TEXT_BUTTON_COLOR = "white"
+    TEXT_BUTTON_COLOR = "#FFFFFF"
 
     BUTTON_COLOR = "#2C3E50"
     BUTTON_HOVER_COLOR = "#3E556A"      

@@ -1,7 +1,7 @@
 from view.utils.qcode_section import InputFragment, TextFragment
 from view.level_view.level_view_interface import ILevelView
 from view.main_window import MainWindow
-from model.factory.ControllerFactory import ControllerFactory
+from model.factory.controller_factory import ControllerFactory
 
 class Controller:
     def __init__(self) -> None:

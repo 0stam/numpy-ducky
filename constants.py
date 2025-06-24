@@ -4,6 +4,7 @@ from utils.paths import get_asset_path
 
 class Constants:
     BAKCGORUND_COLOR = "#D7AC00"
+    VISUALISATION_BACKGROUND_COLOR = "#dbca84"
     TEXT_COLOR = "#FFFFFF"
     
     CODE_PRIMARY = "#999999"

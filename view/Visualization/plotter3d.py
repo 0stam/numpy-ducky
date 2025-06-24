@@ -39,7 +39,7 @@ class Plotter3D(QWidget):
 
     Z_SPACING = 3.0  # Must be a float or it won't work
 
-    def __init__(self, background_color: str, *args, **kwargs):
+    def __init__(self, background_color: str, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         
         self._setup_plotter(background_color)
@@ -143,7 +143,7 @@ class Plotter3D(QWidget):
 
         self.plotter.ren_win.SetOffScreenRendering(0)
 
-    def _plot_labels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
+    def _plot_labels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]) -> None:
         labels = []
         points = []
 

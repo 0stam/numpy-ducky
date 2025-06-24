@@ -1,10 +1,12 @@
-from PySide6.QtWidgets import QPushButton
+from typing import Sequence
+from PySide6.QtWidgets import QPushButton, QWidget
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QFont
 from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 
 class QResponsivePushButton(QPushButton, IQResponsive):
-    def __init__(self, text: str, font_size: int = 12, font_base=Constants.TEXT_FONT_BASE, parent=None):
+    def __init__(self, text: str, font_size: int = 12, font_base: QFont | str | Sequence[str] = Constants.TEXT_FONT_BASE, parent: QWidget | None = None) -> None:
         super().__init__(text, parent)
         self.original_font_size = font_size
         self.window_scale = 1.0
@@ -29,7 +31,7 @@ class QResponsivePushButton(QPushButton, IQResponsive):
         self.original_font_size = size
         self._update_font()
 
-    def setText(self, text) -> None:
+    def setText(self, text: str) -> None:
         super().setText(text)
         self._update_font()
 

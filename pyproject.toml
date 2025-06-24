@@ -16,13 +16,3 @@ ignore-names = [
 pythonpath = ["."]
 testpaths = ["tests"]
 python_files = ["test_*.py", "*_test.py"]
-
-
-[tool.flake8]
-max-line-length = 88
-extend-ignore = E203
-select = ["E", "W", "F", "ANN"]
-
-[tool.flake8-annotations]
-suppress-none-returning = false
-suppress-dummy-args = false

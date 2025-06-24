@@ -13,7 +13,7 @@ class Header(QHBoxLayout):
     previous_clicked = Signal()
     level_selected = Signal(int)
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         
         self.setContentsMargins(10, 10, 10, 10)
@@ -22,7 +22,7 @@ class Header(QHBoxLayout):
         self.addStretch(1)
         self.addLayout(self._get_navigation_panel())
 
-    def set_levels(self, levels: list[int]):
+    def set_levels(self, levels: list[int]) -> None:
         self.level_selector.set_levels(levels)
         self.level_selector.set_current_level(levels[0])
 
@@ -45,7 +45,7 @@ class Header(QHBoxLayout):
 
         self.level_selector.set_current_level(level)
 
-    def _get_navigation_panel(self):
+    def _get_navigation_panel(self) -> QHBoxLayout:
         self.level_selector = QResponsiveDropdownMenu("", 12)
 
         self.level_selector.level_selected.connect(self.level_selected.emit)

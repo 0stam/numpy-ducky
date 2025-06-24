@@ -1,11 +1,11 @@
-from PySide6.QtWidgets import QMainWindow
+from PySide6.QtWidgets import QMainWindow, QWidget
 
 from view.utils.IQResponsive import IQResponsive
 from PySide6.QtGui import QResizeEvent
 
 class QResponsiveWindow(QMainWindow):
 
-    def __init__(self, parent=None):
+    def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.reference_window_hheight = 540
         self.reference_window_width = 960
@@ -24,7 +24,7 @@ class QResponsiveWindow(QMainWindow):
         self._update_window_scale()
         self._update_responsive_labels()
 
-    def _update_window_scale(self):
+    def _update_window_scale(self) -> None:
         scale_h = self.height() / self.reference_window_hheight
         scale_w = self.width() / self.reference_window_width
 

@@ -1,0 +1,3 @@
+[flake8]
+select = ANN
+ignore = ANN101, ANN002, ANN003, ANN401

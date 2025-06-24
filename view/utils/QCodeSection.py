@@ -12,7 +12,7 @@ class Fragment(QWidget):
         raise NotImplementedError("This method should be overridden by subclasses.")
 
 class TextFragment(Fragment):
-    def __init__(self, text: str, parent=None):
+    def __init__(self, text: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.label = QResponsiveLabel(text, 12, Constants.CODE_FONT_BASE)
         self.label.set_text_color(Constants.CODE_PRIMARY)
@@ -22,7 +22,7 @@ class TextFragment(Fragment):
         return self.label
 
 class InputFragment(Fragment):
-    def __init__(self, length: int, parent=None):
+    def __init__(self, length: int, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.input = QInlineEdit(length, parent=parent)
 
@@ -41,7 +41,7 @@ class QCodeSection(QWidget):
     next_clicked = Signal()
 
     class NumberedWidget(QWidget):
-        def __init__(self, how_many: int, parent=None):
+        def __init__(self, how_many: int, parent: QWidget | None = None) -> None:
             super().__init__(parent)
 
             self.how_many = how_many
@@ -64,7 +64,7 @@ class QCodeSection(QWidget):
             super().paintEvent(event)
 
     class CodeLayout(QVBoxLayout):
-        def __init__(self, fragmented_text: Sequence[Sequence[Fragment]]=[[]], parent=None):
+        def __init__(self, fragmented_text: Sequence[Sequence[Fragment]]=[[]], parent: QWidget | None = None) -> None:
             super().__init__(parent)
             self.setSpacing(0)
             self.setContentsMargins(5,2,5,0)
@@ -96,7 +96,7 @@ class QCodeSection(QWidget):
             return answers
 
 
-    def __init__(self, code_part, parent=None):
+    def __init__(self, code_part: Sequence[Sequence[Fragment]], parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setStyleSheet(f"background-color: {Constants.CODE_PRIMARY};")
 
@@ -162,7 +162,7 @@ class QCodeSection(QWidget):
         painter.fillRect(self.rect(), QColor(Constants.CODE_SECONDARY))
         super().paintEvent(event)
 
-def delete_layout(layout: QBoxLayout):
+def delete_layout(layout: QBoxLayout) -> None:
     if layout is None:
         return
 
@@ -180,7 +180,7 @@ def delete_layout(layout: QBoxLayout):
 
     layout.deleteLater()
 
-def replace_child_layout(parent_layout: QBoxLayout, old_layout: QBoxLayout, new_layout: QBoxLayout, insert_index=None):
+def replace_child_layout(parent_layout: QBoxLayout, old_layout: QBoxLayout, new_layout: QBoxLayout, insert_index: int | None = None) -> None:
     for i in range(parent_layout.count()):
         item = parent_layout.itemAt(i)
         if item.layout() == old_layout:

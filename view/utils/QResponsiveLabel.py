@@ -1,10 +1,12 @@
-from PySide6.QtWidgets import QLabel
+from typing import Sequence
+from PySide6.QtWidgets import QLabel, QWidget
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QFont
 from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 
 class QResponsiveLabel(QLabel, IQResponsive):
-    def __init__(self, text, font_size: int = 12, font_base = Constants.TEXT_FONT_BASE, parent=None):
+    def __init__(self, text: str, font_size: int = 12, font_base: QFont | str | Sequence[str] = Constants.TEXT_FONT_BASE, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setText(text)
         self.originalFontSize = font_size

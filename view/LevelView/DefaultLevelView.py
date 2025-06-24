@@ -12,7 +12,7 @@ from view.Visualization.PlotWidget import PlotterWidget
 import numpy as np
 
 class DefaultLevelView(ILevelView):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
 
         splitter = QSplitter(Qt.Horizontal, self)

@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Signal, QPoint
 from view.utils.IQResponsive import IQResponsive
 from constants import Constants
-from typing import List, Optional
+from typing import List, Optional, Sequence
 from functools import partial
 from PySide6.QtGui import QMouseEvent, QFont
 
@@ -17,7 +17,7 @@ class QResponsiveDropdownMenu(QToolButton, IQResponsive):
     _BTN_RADIUS = _BTN_SIZE // 2
     _GRID_COLUMNS = 4
 
-    def __init__(self, text: str, font_size: int = 12, font_base = Constants.TEXT_FONT_BASE, parent=None):
+    def __init__(self, text: str, font_size: int = 12, font_base: QFont | str | Sequence[str] = Constants.TEXT_FONT_BASE, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._levels: List[int] = []
         self._current: Optional[int] = None

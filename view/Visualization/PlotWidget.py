@@ -62,7 +62,7 @@ class PlotterWidget(QWidget):
         new_shape = tuple(arr.shape[ax] for ax in ax_order)
         new_ax_names = tuple(base_ax_names[ax] for ax in ax_order)
 
-        def getElement(*idx: int):
+        def getElement(*idx: int) -> Any:
             remapped_idx = tuple(idx[ax] for ax in ax_order)
 
             return arr[remapped_idx]

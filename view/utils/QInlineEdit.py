@@ -1,10 +1,10 @@
-from PySide6.QtWidgets import QLineEdit
+from PySide6.QtWidgets import QLineEdit, QWidget
 from view.utils.IQResponsive import IQResponsive
 from PySide6.QtGui import QFontMetrics, QColor, QPalette
 from PySide6.QtCore import QTimer, Qt
 
 class QInlineEdit(QLineEdit, IQResponsive):
-    def __init__(self, length: int, font_size: int = 12, parent=None, auto_focus=True):
+    def __init__(self, length: int, font_size: int = 12, parent: QWidget | None = None, auto_focus: bool = True) -> None:
         super().__init__(parent)
         self.length = length
         self.originalFontSize = font_size

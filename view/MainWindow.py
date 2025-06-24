@@ -8,7 +8,7 @@ from view.LevelView.ILevelView import ILevelView
 
 class MainWindow(QResponsiveWindow):
     
-    def __init__(self):
+    def __init__(self) -> None:
         QResponsiveWindow.__init__(self)
         
         self.setWindowTitle("Numpy Ducky")

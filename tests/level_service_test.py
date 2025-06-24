@@ -1,7 +1,7 @@
 import pytest
 import numpy as np
 from unittest.mock import MagicMock
-from backend.service.LevelService import LevelService
+from model.service.LevelService import LevelService
 
 
 def test_get_levels_amount_and_retrieval():

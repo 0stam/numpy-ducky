@@ -1,8 +1,8 @@
 from controller.IViewManager import IViewManager
-from utils.QCodeSection import InputFragment, TextFragment
+from view.utils.QCodeSection import InputFragment, TextFragment
 from view.LevelView.ILevelView import ILevelView
 from view.MainWindow import MainWindow
-from backend.factory.ControllerFactory import ControllerFactory
+from model.factory.ControllerFactory import ControllerFactory
 
 class Controller(IViewManager):
     def __init__(self):

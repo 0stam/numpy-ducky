@@ -1,8 +1,8 @@
 import pytest
 import numpy as np
 from unittest.mock import MagicMock
-from backend.controller.LevelController import LevelController
-from backend.model.Level import Level
+from model.controller.LevelController import LevelController
+from model.model.Level import Level
 
 
 @pytest.fixture

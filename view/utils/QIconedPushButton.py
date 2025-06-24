@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QPushButton
-from utils.IQResponsive import IQResponsive
+from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 from PySide6.QtCore import QSize
 

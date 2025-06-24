@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QPushButton
 from PySide6.QtCore import Qt
-from utils.IQResponsive import IQResponsive
+from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 
 class QBetterPushButton(QPushButton, IQResponsive):

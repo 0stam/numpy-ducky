@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import (
     QToolButton, QMenu, QWidgetAction, QWidget, QGridLayout,
-    QGraphicsDropShadowEffect, QPushButton
+    QPushButton
 )
 from PySide6.QtCore import Qt, Signal, QPoint
-from utils.IQResponsive import IQResponsive
+from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 from typing import List, Optional
 from functools import partial

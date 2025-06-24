@@ -1,7 +1,6 @@
-from backend.controller.LevelController import LevelController
-from backend.service.LevelService import LevelService
-from backend.repository.LevelRepository import LevelRepository
-from pathlib import Path
+from model.controller.LevelController import LevelController
+from model.service.LevelService import LevelService
+from model.repository.LevelRepository import LevelRepository
 
 from utils.paths import get_asset_path
 

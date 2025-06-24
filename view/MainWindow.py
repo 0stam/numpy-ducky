@@ -2,7 +2,7 @@ from typing import Optional
 from PySide6.QtWidgets import QWidget
 from constants import Constants
 
-from utils.QResponsiveWindow import QResponsiveWindow
+from view.utils.QResponsiveWindow import QResponsiveWindow
 from view.LevelView.DefaultLevelView import DefaultLevelView
 from view.LevelView.ILevelView import ILevelView
 

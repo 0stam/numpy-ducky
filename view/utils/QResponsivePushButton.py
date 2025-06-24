@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QPushButton
 from PySide6.QtCore import Qt
-from utils.IQResponsive import IQResponsive
+from view.utils.IQResponsive import IQResponsive
 
 class QResponsivePushButton(QPushButton, IQResponsive):
     def __init__(self, text, font_size: int = 12, parent=None):

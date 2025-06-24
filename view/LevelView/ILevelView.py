@@ -4,7 +4,7 @@ from PySide6.QtWidgets import QWidget
 from abc import abstractmethod
 import numpy as np
 
-from utils.QABC import AbstractWidget
+from view.utils.QABC import AbstractWidget
 
 
 class ILevelView(QWidget, AbstractWidget):

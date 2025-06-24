@@ -8,7 +8,8 @@ ignore-names = [
     "paintEvent",
     "resizeEvent",
     "setText",
-    "keyPressEvent"
+    "keyPressEvent",
+    "mousePressEvent"
 ]
 
 [tool.pytest.ini_options]

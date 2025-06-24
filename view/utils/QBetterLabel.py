@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QLabel
 from PySide6.QtCore import Qt
-from utils.IQResponsive import IQResponsive
+from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 
 class QBetterLabel(QLabel, IQResponsive):

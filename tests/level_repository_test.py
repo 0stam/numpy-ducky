@@ -1,7 +1,7 @@
 import json
 import pytest
-from backend.repository.LevelRepository import LevelRepository
-from backend.model.Level import Level
+from model.repository.LevelRepository import LevelRepository
+from model.model.Level import Level
 
 
 @pytest.fixture
@@ -70,7 +70,7 @@ def test_init_and_load(tmp_levels_file):
     all_levels = repo.get_all_levels()
     assert isinstance(all_levels, list)
     assert len(all_levels) == 2
-    assert all(isinstance(l, Level) for l in all_levels)
+    assert all(isinstance(level, Level) for level in all_levels)
 
 def test_level_fields(tmp_levels_file):
     repo = LevelRepository(tmp_levels_file)

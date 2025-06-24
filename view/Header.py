@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QHBoxLayout
-from utils.QBetterLabel import QBetterLabel
+from view.utils.QBetterLabel import QBetterLabel
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
-from utils.QIconedPushButton import QIconedPushButton
-from utils.QBetterDropdownMenu import QBetterDropdownMenu
+from view.utils.QIconedPushButton import QIconedPushButton
+from view.utils.QBetterDropdownMenu import QBetterDropdownMenu
 from constants import Constants
 from utils.paths import get_asset_path
 

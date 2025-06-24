@@ -1,11 +1,11 @@
 from typing import Sequence
-from utils.QBetterLabel import QBetterLabel
+from view.utils.QBetterLabel import QBetterLabel
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
-from utils.QInlineEdit import QInlineEdit
+from view.utils.QInlineEdit import QInlineEdit
 from PySide6.QtGui import QPainter, QColor
 from PySide6.QtCore import Qt, Signal
 from constants import Constants
-from utils.QBetterPushButton import QBetterPushButton
+from view.utils.QBetterPushButton import QBetterPushButton
 
 class Fragment(QWidget):
     def get_widget(self):

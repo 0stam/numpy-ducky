@@ -1,7 +1,7 @@
 from typing import Optional, Sequence
 
-from utils.QBetterLabel import QBetterLabel
-from utils.QCodeSection import QCodeSection
+from view.utils.QBetterLabel import QBetterLabel
+from view.utils.QCodeSection import QCodeSection
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QSplitter
 

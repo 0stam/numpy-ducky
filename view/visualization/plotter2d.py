@@ -114,6 +114,7 @@ class Plotter2D(QWidget):
     def _make_label(self, text: str | int, x: float, y: float) -> QGraphicsTextItem:
         label = QGraphicsTextItem(str(text))
         label.setFont(self.label_font)
+        label.setDefaultTextColor(Qt.black)
 
         x_font_adjust = self.label_font_metrics.horizontalAdvance(str(text)) / 2
         y_font_adjust = self.label_font_metrics.height() / 2

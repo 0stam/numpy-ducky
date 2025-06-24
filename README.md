@@ -36,7 +36,7 @@ And also we support 3D view of the visualisation, which can be moved freely with
 - ruff - https://github.com/astral-sh/ruff
 
 ### Project scheme:
-![Project scheme](res/doc_images/diagram.png)
+![Project scheme](assets/docs/scheme.svg)
 
 ## Building and running
 ### Build:

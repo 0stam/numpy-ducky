@@ -9,7 +9,7 @@ from typing import List, Optional
 from functools import partial
 
 
-class QBetterDropdownMenu(QToolButton, IQResponsive):
+class QResponsiveDropdownMenu(QToolButton, IQResponsive):
     level_selected = Signal(int)
 
     _BTN_SIZE = 30

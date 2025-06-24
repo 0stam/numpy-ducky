@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QHBoxLayout
-from view.utils.QBetterLabel import QBetterLabel
+from view.utils.QResponsiveLabel import QResponsiveLabel
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
 from view.utils.QIconedPushButton import QIconedPushButton
-from view.utils.QBetterDropdownMenu import QBetterDropdownMenu
+from view.utils.QResponsiveDropdownMenu import QResponsiveDropdownMenu
 from constants import Constants
 from utils.paths import get_asset_path
 
@@ -18,7 +18,7 @@ class Header(QHBoxLayout):
         
         self.setContentsMargins(10, 10, 10, 10)
 
-        self.addWidget(QBetterLabel("Numpy Ducky", 20))
+        self.addWidget(QResponsiveLabel("Numpy Ducky", 20))
         self.addStretch(1)
         self.addLayout(self._get_navigation_panel())
 
@@ -46,7 +46,7 @@ class Header(QHBoxLayout):
         self.level_selector.set_current_level(level)
 
     def _get_navigation_panel(self):
-        self.level_selector = QBetterDropdownMenu("", 12)
+        self.level_selector = QResponsiveDropdownMenu("", 12)
 
         self.level_selector.level_selected.connect(self.level_selected.emit)
 

@@ -1,11 +1,11 @@
 from typing import Sequence
-from view.utils.QBetterLabel import QBetterLabel
+from view.utils.QResponsiveLabel import QResponsiveLabel
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from view.utils.QInlineEdit import QInlineEdit
 from PySide6.QtGui import QPainter, QColor
 from PySide6.QtCore import Qt, Signal
 from constants import Constants
-from view.utils.QBetterPushButton import QBetterPushButton
+from view.utils.QResponsivePushButton import QResponsivePushButton
 
 class Fragment(QWidget):
     def get_widget(self):
@@ -14,7 +14,7 @@ class Fragment(QWidget):
 class TextFragment(Fragment):
     def __init__(self, text, parent=None):
         super().__init__(parent)
-        self.label = QBetterLabel(text, 12, Constants.CODE_FONT_BASE)
+        self.label = QResponsiveLabel(text, 12, Constants.CODE_FONT_BASE)
         self.label.set_text_color(Constants.CODE_PRIMARY)
         self.label.set_background_color(Constants.CODE_SECONDARY)
 
@@ -53,7 +53,7 @@ class QCodeSection(QWidget):
 
             self.labels = []
             for i in range(how_many):
-                label = QBetterLabel(str(i + 1), 12)
+                label = QResponsiveLabel(str(i + 1), 12)
                 label.setStyleSheet(f"color: {Constants.CODE_SECONDARY};")
                 self.labels.append(label)
                 self.layout().addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
@@ -109,7 +109,7 @@ class QCodeSection(QWidget):
         self.code_layout = QCodeSection.CodeLayout(code_part, parent)
         self.right_layout.addLayout(self.code_layout)
 
-        self.next_button = QBetterPushButton("Check")
+        self.next_button = QResponsivePushButton("Check")
         self.reset_next_button()
         self.right_layout.addWidget(self.next_button, alignment=Qt.AlignRight | Qt.AlignBottom)
         self.next_button.clicked.connect(self._on_next_button_clicked)

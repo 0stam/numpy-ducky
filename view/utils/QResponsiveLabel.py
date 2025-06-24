@@ -3,7 +3,7 @@ from PySide6.QtCore import Qt
 from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 
-class QBetterLabel(QLabel, IQResponsive):
+class QResponsiveLabel(QLabel, IQResponsive):
     def __init__(self, text, font_size: int = 12, font_base = Constants.TEXT_FONT_BASE, parent=None):
         super().__init__(parent)
         self.setText(text)

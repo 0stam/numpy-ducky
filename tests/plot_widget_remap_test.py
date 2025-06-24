@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from view.Visualization.PlotWidget import PlotterWidget
+from view.visualization.plotter_widget import PlotterWidget
 
 
 def test_no_axis_order_returns_original_shape_and_names() -> None:

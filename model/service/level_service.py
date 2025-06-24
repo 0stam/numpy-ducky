@@ -1,5 +1,5 @@
-from model.repository.LevelRepository import LevelRepository
-from model.model.Level import Level
+from model.repository.level_repository import LevelRepository
+from model.model.level import Level
 from typing import Tuple, List
 import numpy as np
 import re

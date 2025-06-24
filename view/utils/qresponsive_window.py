@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QMainWindow, QWidget
 
-from view.utils.IQResponsive import IQResponsive
+from view.utils.qresponsive_interface import IQResponsive
 from PySide6.QtGui import QResizeEvent
 
 class QResponsiveWindow(QMainWindow):

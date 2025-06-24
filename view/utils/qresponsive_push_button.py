@@ -2,7 +2,7 @@ from typing import Sequence
 from PySide6.QtWidgets import QPushButton, QWidget
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
-from view.utils.IQResponsive import IQResponsive
+from view.utils.qresponsive_interface import IQResponsive
 from constants import Constants
 
 class QResponsivePushButton(QPushButton, IQResponsive):

@@ -2,9 +2,9 @@ from typing import Optional
 from PySide6.QtWidgets import QWidget
 from constants import Constants
 
-from view.utils.QResponsiveWindow import QResponsiveWindow
-from view.LevelView.DefaultLevelView import DefaultLevelView
-from view.LevelView.ILevelView import ILevelView
+from view.utils.qresponsive_window import QResponsiveWindow
+from view.level_view.default_level_view import DefaultLevelView
+from view.level_view.level_view_interface import ILevelView
 from PySide6.QtGui import QIcon
 
 class MainWindow(QResponsiveWindow):

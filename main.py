@@ -3,7 +3,7 @@ import sys
 
 app = QApplication(sys.argv)
 
-from controller.Controller import Controller # noqa: E402
+from controller.controller import Controller # noqa: E402
 
 controller = Controller() 
 

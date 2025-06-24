@@ -1,11 +1,11 @@
 from typing import Sequence
-from view.utils.QResponsiveLabel import QResponsiveLabel
+from view.utils.qresponsive_label import QResponsiveLabel
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QBoxLayout
-from view.utils.QInlineEdit import QInlineEdit
+from view.utils.qinline_edit import QInlineEdit
 from PySide6.QtGui import QPainter, QColor, QKeyEvent, QPaintEvent
 from PySide6.QtCore import Qt, Signal
 from constants import Constants
-from view.utils.QResponsivePushButton import QResponsivePushButton
+from view.utils.qresponsive_push_button import QResponsivePushButton
 
 class Fragment(QWidget):
     def get_widget(self) -> QWidget:

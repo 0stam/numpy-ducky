@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QHBoxLayout
-from view.utils.QResponsiveLabel import QResponsiveLabel
+from view.utils.qresponsive_label import QResponsiveLabel
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
-from view.utils.QIconedPushButton import QIconedPushButton
-from view.utils.QResponsiveDropdownMenu import QResponsiveDropdownMenu
+from view.utils.qiconed_push_button import QIconedPushButton
+from view.utils.qresponsive_dropdown_menu import QResponsiveDropdownMenu
 from constants import Constants
 from utils.paths import get_asset_path
 

@@ -1,5 +1,5 @@
-from model.service.LevelService import LevelService
-from model.model.Level import Level
+from model.service.level_service import LevelService
+from model.model.level import Level
 from typing import Tuple
 import numpy as np
 

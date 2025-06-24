@@ -1,10 +1,9 @@
-from controller.IViewManager import IViewManager
-from view.utils.QCodeSection import InputFragment, TextFragment
-from view.LevelView.ILevelView import ILevelView
-from view.MainWindow import MainWindow
+from view.utils.qcode_section import InputFragment, TextFragment
+from view.level_view.level_view_interface import ILevelView
+from view.main_window import MainWindow
 from model.factory.ControllerFactory import ControllerFactory
 
-class Controller(IViewManager):
+class Controller:
     def __init__(self) -> None:
         self.backend = ControllerFactory.create_level_controller()
         self.active_level = 0

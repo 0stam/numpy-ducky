@@ -3,7 +3,7 @@ from PySide6.QtWidgets import (
     QPushButton
 )
 from PySide6.QtCore import Qt, Signal, QPoint
-from view.utils.IQResponsive import IQResponsive
+from view.utils.qresponsive_interface import IQResponsive
 from constants import Constants
 from typing import List, Optional, Sequence
 from functools import partial

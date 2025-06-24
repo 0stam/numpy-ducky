@@ -3,8 +3,8 @@
 # Setting the Qt bindings for QtPy
 import os
 
-from view.Visualization.plotter2d import Plotter2D
-from view.Visualization.plotter3d import Plotter3D
+from view.visualization.plotter2d import Plotter2D
+from view.visualization.plotter3d import Plotter3D
 os.environ["QT_API"] = "pyside6"
 from PySide6.QtWidgets import QStackedLayout, QWidget
 

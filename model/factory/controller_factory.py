@@ -1,6 +1,6 @@
-from model.controller.LevelController import LevelController
-from model.service.LevelService import LevelService
-from model.repository.LevelRepository import LevelRepository
+from model.controller.level_controller import LevelController
+from model.service.level_service import LevelService
+from model.repository.level_repository import LevelRepository
 
 from utils.paths import get_asset_path
 

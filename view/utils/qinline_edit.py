@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QLineEdit, QWidget
-from view.utils.IQResponsive import IQResponsive
+from view.utils.qresponsive_interface import IQResponsive
 from PySide6.QtGui import QFontMetrics, QColor, QPalette
 from PySide6.QtCore import QTimer, Qt
 

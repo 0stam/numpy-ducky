@@ -1,13 +1,13 @@
 from typing import Optional, Sequence
 
-from view.utils.QResponsiveLabel import QResponsiveLabel
-from view.utils.QCodeSection import QCodeSection
+from view.utils.qresponsive_label import QResponsiveLabel
+from view.utils.qcode_section import QCodeSection
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QSplitter
 
-from view.Header import Header
-from view.LevelView.ILevelView import ILevelView
-from view.Visualization.PlotWidget import PlotterWidget
+from view.header import Header
+from view.level_view.level_view_interface import ILevelView
+from view.visualization.plotter_widget import PlotterWidget
 
 import numpy as np
 

@@ -22,4 +22,4 @@ python_version = "3.13"
 
 [scripts]
 start = "python main.py"
-build = "pyinstaller main.py --onefile --add-data assets:assets -w -y -n numpy_ducky"
+build = "pyinstaller main.py --onefile --add-data assets:assets -w -y -n numpy_ducky -i assets/images/logo.ico"

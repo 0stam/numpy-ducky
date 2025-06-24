@@ -5,6 +5,7 @@ from constants import Constants
 from view.utils.QResponsiveWindow import QResponsiveWindow
 from view.LevelView.DefaultLevelView import DefaultLevelView
 from view.LevelView.ILevelView import ILevelView
+from PySide6.QtGui import QIcon
 
 class MainWindow(QResponsiveWindow):
     
@@ -17,6 +18,8 @@ class MainWindow(QResponsiveWindow):
         self.main_widget = QWidget()
         self.main_widget.setContentsMargins(5, 5, 5, 5)
         self.setCentralWidget(self.main_widget)
+
+        self.setWindowIcon(QIcon("assets/images/logo.png"))
 
     def init_level_view(self, level_view: Optional[ILevelView]=None) -> ILevelView:
         if level_view:

@@ -1,5 +1,5 @@
 # Numpy ducky
-Numpy ducky (based on [Flexbox Froggy](https://flexboxfroggy.com)) is a story-driven experience designed to teach you the basics of Numpy by helping ducks get into the water. 
+Numpy ducky (based on [Flexbox Froggy](https://flexboxfroggy.com)) is a story-driven experience designed to teach you the basics of NumPy by helping ducks get into water. 
 ### Table of contents:
 - [How to use](#how-to-use)
 - [Specification](#specification)
@@ -8,13 +8,13 @@ Numpy ducky (based on [Flexbox Froggy](https://flexboxfroggy.com)) is a story-dr
 ## How to use
 Right after launching the app, you will be greeted with the welcoming menu:
 ![Welcoming menu](assets/docs/welcoming_screen.png)<br>
-As you can see, the app is divided into 3 crucial sections
- - description - at top-left is to teach and explain new learning techniques related to numpy.
- - code task - at bottom-left is to check the actual undertanding of the user
+As you can see, the app is divided into 3 crucial sections:
+ - description - at top-left is to teach and explain new learning techniques related to numpy,
+ - code task - at bottom-left is to check the actual undertanding of the user,
  - visualisation - at the right is to visualise the user's answer and help them understand their query.
-To visualise, we use **dynamic expression resolution**, which enables our app to plot it.
+To visualise, we use **dynamic expression resolution**, which enables our app to plot the code output.
 
-And here it's how does it really work:
+And here it's how it really works:
 - wrong answer, projected on the visualisation:
 ![Demo of the wrong answer projected on the visualisation](assets/docs/wrong_screen.png)<br>
 - and sometimes, the query can't be visualised, so the error log is being shown:

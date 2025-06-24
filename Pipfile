@@ -14,6 +14,8 @@ pyinstaller = "*"
 
 [dev-packages]
 ruff = "*"
+flake8 = "*"
+flake8-annotations = "*"
 
 [requires]
 python_version = "3.13"

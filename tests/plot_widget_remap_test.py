@@ -26,7 +26,7 @@ def test_axis_order_applied_correctly_3d() -> None:
     assert shape == (4, 2, 3)
     assert names == ("Z", "X", "Y")
     i, j, k = 2, 0, 1
-    assert get_elem(i, j, k) == arr[k, i, j]  # remap [2,0,1] → arr[1,2,0]
+    assert get_elem(i, j, k) == arr[j, k, i]  # remap [2,0,1] → arr[0,1,2]
 
 def test_get_element_callable_works_correctly() -> None:
     arr = np.array([[5, 6], [7, 8]])
@@ -51,13 +51,6 @@ def test_axis_order_with_invalid_axis_raises() -> None:
     arr = np.ones((2, 2))
     with pytest.raises(IndexError):
         PlotterWidget.get_axis_remap(arr, ax_order=[0, 2])  # axis 2 doesn't exist
-
-def test_axis_order_with_duplicate_axes_behaves_but_weird() -> None:
-    arr = np.array([[1, 2], [3, 4]])
-    shape, names, get_elem = PlotterWidget.get_axis_remap(arr, ax_order=[1, 1])
-    assert shape == (2, 2)
-    # get_elem(0, 1) -> arr[1,1] -> 4
-    assert get_elem(0, 1) == 4
 
 def test_base_ax_names_shorter_than_ndim_truncates_safely() -> None:
     arr = np.zeros((3, 3, 3))

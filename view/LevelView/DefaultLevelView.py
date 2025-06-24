@@ -1,7 +1,7 @@
 from typing import Optional, Sequence
 
-from utils.QBetterLabel import QBetterLabel
-from utils.QCodeSection import QCodeSection
+from view.utils.QResponsiveLabel import QResponsiveLabel
+from view.utils.QCodeSection import QCodeSection
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget, QSplitter
 
@@ -12,7 +12,7 @@ from view.Visualization.PlotWidget import PlotterWidget
 import numpy as np
 
 class DefaultLevelView(ILevelView):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
 
         splitter = QSplitter(Qt.Horizontal, self)
@@ -74,8 +74,8 @@ class DefaultLevelView(ILevelView):
 
         return self.header
 
-    def _get_content_area(self) -> QBetterLabel:
-        self.content_area = QBetterLabel("")
+    def _get_content_area(self) -> QResponsiveLabel:
+        self.content_area = QResponsiveLabel("")
         return self.content_area
     
     def _get_code_area(self) -> QCodeSection:
@@ -90,8 +90,8 @@ class DefaultLevelView(ILevelView):
 
         return self.visual_area
     
-    def _get_error_area(self) -> QBetterLabel:
-        self.error_area = QBetterLabel("", font_size=10)
+    def _get_error_area(self) -> QResponsiveLabel:
+        self.error_area = QResponsiveLabel("", font_size=10)
         self.error_area.set_text_color("red")
 
         return self.error_area

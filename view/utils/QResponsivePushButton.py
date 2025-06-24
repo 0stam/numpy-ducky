@@ -1,10 +1,12 @@
-from PySide6.QtWidgets import QPushButton
+from typing import Sequence
+from PySide6.QtWidgets import QPushButton, QWidget
 from PySide6.QtCore import Qt
-from utils.IQResponsive import IQResponsive
+from PySide6.QtGui import QFont
+from view.utils.IQResponsive import IQResponsive
 from constants import Constants
 
-class QBetterPushButton(QPushButton, IQResponsive):
-    def __init__(self, text, font_size: int = 12, font_base=Constants.TEXT_FONT_BASE, parent=None):
+class QResponsivePushButton(QPushButton, IQResponsive):
+    def __init__(self, text: str, font_size: int = 12, font_base: QFont | str | Sequence[str] = Constants.TEXT_FONT_BASE, parent: QWidget | None = None) -> None:
         super().__init__(text, parent)
         self.original_font_size = font_size
         self.window_scale = 1.0
@@ -21,19 +23,19 @@ class QBetterPushButton(QPushButton, IQResponsive):
         self._update_font()
         self._update_style()
 
-    def set_scale(self, scale: float):
+    def set_scale(self, scale: float) -> None:
         self.window_scale = scale
         self._update_font()
 
-    def set_font_size(self, size: int):
+    def set_font_size(self, size: int) -> None:
         self.original_font_size = size
         self._update_font()
 
-    def setText(self, text):
+    def setText(self, text: str) -> None:
         super().setText(text)
         self._update_font()
 
-    def _update_font(self):
+    def _update_font(self) -> None:
         font = self.font()
         scaled_size = int(self.original_font_size * self.window_scale)
         font.setPointSize(scaled_size)
@@ -43,11 +45,11 @@ class QBetterPushButton(QPushButton, IQResponsive):
         self.setFixedHeight(int(scaled_size * 2))
         self.setFixedWidth(int(scaled_size * len(self.text()) + padding))
 
-    def set_text_color(self, color: str):
+    def set_text_color(self, color: str) -> None:
         self._text_color = color
         self._update_style()
 
-    def set_background_color(self, base: str, hover: str = None, pressed: str = None):
+    def set_background_color(self, base: str, hover: str = None, pressed: str = None) -> None:
         self._base_color = base
         if hover:
             self._hover_color = hover
@@ -55,7 +57,7 @@ class QBetterPushButton(QPushButton, IQResponsive):
             self._pressed_color = pressed
         self._update_style()
 
-    def _update_style(self):
+    def _update_style(self) -> None:
         self.setStyleSheet(f"""
             QPushButton {{
                 background-color: {self._base_color};

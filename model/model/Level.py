@@ -13,8 +13,8 @@ class Level:
         self.solution_mask_array[solution] = 2
         self.solution_mask_array = self.solution_mask_array.reshape(self.dimensions)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Level{self.name} - {self.description}"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Level('{self.name}', '{self.description}')"

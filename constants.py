@@ -1,9 +1,10 @@
 from PySide6.QtGui import QFontDatabase
+from utils.paths import get_asset_path
 
 
 class Constants:
     BAKCGORUND_COLOR = "#D7AC00"
-    TEXT_COLOR = "#000000"
+    TEXT_COLOR = "#FFFFFF"
     
     CODE_PRIMARY = "#999999"
     CODE_SECONDARY = "#E0E0E0"
@@ -14,7 +15,7 @@ class Constants:
     CODE_INPUT_TEXT_HIGHLIGHT = "#000"
     CODE_INPUT_TEXT_HIGHLIGHT_BACKGROUND = "#D7AC00"
 
-    TEXT_BUTTON_COLOR = "white"
+    TEXT_BUTTON_COLOR = "#FFFFFF"
 
     BUTTON_COLOR = "#2C3E50"
     BUTTON_HOVER_COLOR = "#3E556A"      
@@ -28,6 +29,5 @@ class Constants:
     CORRECT_HOVER_COLOR = "#4CAF50"
     CORRECT_PRESSED_COLOR = "#1B5E20"
 
-
-    TEXT_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont("assets/fonts/Jua-Regular.ttf"))[0]
-    CODE_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont("assets/fonts/SourceCodePro-Regular.ttf"))[0]
+    TEXT_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont(get_asset_path("fonts/Jua-Regular.ttf")))[0]
+    CODE_FONT_BASE = QFontDatabase.applicationFontFamilies(QFontDatabase.addApplicationFont(get_asset_path("fonts/SourceCodePro-Regular.ttf")))[0]

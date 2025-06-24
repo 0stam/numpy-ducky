@@ -2,6 +2,8 @@
 import os
 
 from pyvista.plotting import Color
+
+from utils.paths import get_asset_path
 os.environ["QT_API"] = "pyside6"
 from PySide6.QtWidgets import QWidget, QStackedLayout
 
@@ -22,7 +24,7 @@ class Plotter3D(QWidget):
         3: "blue"
     }
 
-    MODEL_ROOT = Path("assets/models")
+    MODEL_ROOT = Path("models")
     DUCK_MODEL_PATH = Path("duck.obj")
     DUCK_TEXTURE_PATH = Path("duck.png")
 
@@ -37,7 +39,7 @@ class Plotter3D(QWidget):
 
     Z_SPACING = 3.0  # Must be a float or it won't work
 
-    def __init__(self, background_color: str, *args, **kwargs):
+    def __init__(self, background_color: str, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         
         self._setup_plotter(background_color)
@@ -141,7 +143,7 @@ class Plotter3D(QWidget):
 
         self.plotter.ren_win.SetOffScreenRendering(0)
 
-    def _plot_labels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]):
+    def _plot_labels(self, n: int, origin: Tuple[float, float, float], offset: Tuple[float, float, float]) -> None:
         labels = []
         points = []
 
@@ -166,6 +168,6 @@ class Plotter3D(QWidget):
         self.plotter.enable_parallel_projection()
 
     def _load_meshes(self) -> None:
-        self.duck_model_mesh = pv.read(self.MODEL_ROOT / self.DUCK_MODEL_PATH).scale(0.2).rotate(((0, 0, 1), (1, 0, 0), (0, 1, 0)))
-        self.duck_texture = pv.read_texture(self.MODEL_ROOT / self.DUCK_TEXTURE_PATH)
+        self.duck_model_mesh = pv.read(get_asset_path(self.MODEL_ROOT / self.DUCK_MODEL_PATH)).scale(0.2).rotate(((0, 0, 1), (1, 0, 0), (0, 1, 0)))
+        self.duck_texture = pv.read_texture(get_asset_path(self.MODEL_ROOT / self.DUCK_TEXTURE_PATH))
 

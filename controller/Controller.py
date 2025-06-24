@@ -1,11 +1,11 @@
 from controller.IViewManager import IViewManager
-from utils.QCodeSection import InputFragment, TextFragment
+from view.utils.QCodeSection import InputFragment, TextFragment
 from view.LevelView.ILevelView import ILevelView
 from view.MainWindow import MainWindow
-from backend.factory.ControllerFactory import ControllerFactory
+from model.factory.ControllerFactory import ControllerFactory
 
 class Controller(IViewManager):
-    def __init__(self):
+    def __init__(self) -> None:
         self.backend = ControllerFactory.create_level_controller()
         self.active_level = 0
 
@@ -28,22 +28,22 @@ class Controller(IViewManager):
         self.level_view.update_user_selection(self.backend.get_solution_mask_array(idx), level.axis_order)
         self.window._update_responsive_labels()  # Can be removed if the code section regeneration logic is improved
 
-    def on_level_selected(self, level: int):
+    def on_level_selected(self, level: int) -> None:
         if level >= 0 and level < self.backend.get_levels_amount():
             self.active_level = level
             self.change_level(self.active_level)
 
-    def on_previous_level_clicked(self):
+    def on_previous_level_clicked(self) -> None:
         if self.active_level > 0:
             self.active_level -= 1
             self.change_level(self.active_level)
 
-    def on_next_level_clicked(self):
+    def on_next_level_clicked(self) -> None:
         if self.active_level < self.backend.get_levels_amount() - 1:
             self.active_level += 1
             self.change_level(self.active_level)
 
-    def on_code_submitted(self, code: list[str]):
+    def on_code_submitted(self, code: list[str]) -> None:
         if len(code) != 1:
             raise ValueError("Incorrect number of labels")
         

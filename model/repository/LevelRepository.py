@@ -1,6 +1,6 @@
 import os
 import json
-from backend.model.Level import Level
+from model.model.Level import Level
 from typing import Optional, List
 
 

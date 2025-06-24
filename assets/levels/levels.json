@@ -17,13 +17,13 @@
     },
     {
         "description": "<p>This array is getting long–it's easier to count from the back. You can do that by putting minus before the index, eg.:</p><code>arr[-3]</code><p>Can you solve it using regular indexing? Sure, but the duck will give you a scornful look.</p>",
-        "dimensions": [17],
-        "solution": [16]
+        "dimensions": [14],
+        "solution": [13]
     },
     {
         "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p>",
-        "dimensions": [17],
-        "solution": [14]
+        "dimensions": [14],
+        "solution": [11]
     },
     {
         "description": "<p>More ducks! You can place a pool of water with a colon, eg.:</p><p><code>arr[2:6]</code></p>",
@@ -42,13 +42,13 @@
     },
     {
         "description": "<p>Try this out and see what happens: you can leave start or end empty</p>",
-        "dimensions": [15],
-        "solution": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        "dimensions": [13],
+        "solution": [4, 5, 6, 7, 8, 9, 10, 11, 12]
     },
     {
         "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p>",
-        "dimensions": [15],
-        "solution": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        "dimensions": [13],
+        "solution": [0, 1, 2, 3, 4, 5, 6, 7, 8]
     },
     {
         "description": "<p>Tip: this level can be completed with just one character</p>",
@@ -61,41 +61,123 @@
         "solution": [0, 1, 2, 3, 4, 5, 6, 7, 8]
     },
     {
-        "description": "<p>Now you can use the colon to select a range of elements from the end of the array.</p>",
-        "dimensions": [2, 3],
-        "solution": [1, 4]
-    },
-    {
-        "description": "Tablica 3×3×3. Zaznacz punkt (1,1,1).",
-        "dimensions": [3, 3, 3],
-        "solution": [13] 
-    },
-    {
-        "description": "\n        <ul>\n            <li>Example Level</li>\n            <li>Contains basic elements</li>\n            <li>Use this as a template for new levels</li>\n        </ul>\n        <pre><code>def example_function():\n    pass</code></pre>\n        ",
-        "dimensions": [4, 4],
-        "solution": [5, 6, 9, 10],
-        "axis_order": []
-    },
-    {
-        "description": "This is an example level with a simple description.",
-        "dimensions": [3, 4],
-        "solution": [4, 5, 7],
-        "axis_order": []
-    },
-    {
-        "description": "A 5×8 array is given. Mark all the cells that belong to the rectangle with vertices (1,2) and (2,4).",
-        "dimensions": [5, 8],
-        "solution": [10, 11, 18, 19, 20]
-    },
-    {
-        "description": "This is another example level with a different description.",
-        "dimensions": [2, 3, 2],
-        "solution": [1, 2, 3, 4],
-        "axis_order": []
-    },
-    {
-        "description": "A 1×10 array. mark the elements with indices 3 and 7.",
+        "description": "<p>You can also select every n-th element:</p><p><code>arr[::2]</code></p>",
         "dimensions": [10],
-        "solution": [3, 7]
+        "solution": [0, 3, 6, 9]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>:<i>step</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p>",
+        "dimensions": [8],
+        "solution": [3, 5, 7]
+    },
+    {
+        "description": "<p>If the ducks sit in a very strange way, you can select the position manually with square brackets (or another array):</p><p><code>arr[[1, 4, 5]]</code></p>",
+        "dimensions": [8],
+        "solution": [2, 3, 6, 7]
+    },
+    {
+        "description": "<p>More dimensions! Now you can provide two indexes with a comma:</p><p><code>arr[0, 2]</code></p><p>There are more indexes now, but <i><b>all</b></i> the previous rules still apply!",
+        "dimensions": [5, 3],
+        "solution": [7]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>:<i>step</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p><p><code>arr[<i>idx1</i>, <i>idx2</i>]",
+        "dimensions": [4, 7],
+        "solution": [27]
+    },
+    {
+        "description": "<p>Don't get used to the axis directions, you never know what the data represents!</p><p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>:<i>step</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p><p><code>arr[<i>idx1</i>, <i>idx2</i>]",
+        "dimensions": [6, 5],
+        "solution": [8],
+        "axis_order": [1, 0]
+    },
+    {
+        "description": "Rembember the colon syntax? Here is a 2D example:<p><code>arr[1:2, 3:4]</code></p>",
+        "dimensions": [6, 6],
+        "solution": [7, 8, 13, 14, 19, 20],
+        "axis_order": [1, 0]
+    },
+    {
+        "description": "<p>Remember you can leave some params empty</p><p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>:<i>step</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p><p><code>arr[<i>idx1</i>, <i>idx2</i>]",
+        "dimensions": [4, 7],
+        "solution": [4, 5, 6, 11, 12, 13]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>:<i>step</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p><p><code>arr[<i>idx1</i>, <i>idx2</i>]",
+        "dimensions": [3, 8],
+        "solution": [1, 3, 5, 9, 11, 13],
+        "axis_order": [1, 0]
+    },
+    {
+        "description": "What happens when you put only one index into a 2D array? Eg.:<p><code>arr[0]</code></p>",
+        "dimensions": [5, 3],
+        "solution": [3, 4, 5]
+    },
+    {
+        "description": "<p>Putting just one index in the array is equivalent to:</p><p><code>arr[idx, :]</code></p>Or, in general, putting less indexes than dimensions makes numpy select <i>everything</i> from the other dimensions.</p><p>If you want to select a specific index on a dimension different than the first and everything on other dimensions, you can place the colon(s) manually:</p><p><code>arr[:, idx]</code></p><p>Remember this, because this will be one of the most important things when we come to 3D.</p>",
+        "dimensions": [5, 3],
+        "solution": [1, 4, 7, 10, 13]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>, :]</code></p><p><code>arr[:, idx]</code>",
+        "dimensions": [9, 4],
+        "solution": [12, 13, 14, 15],
+        "axis_order": [1, 0]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>, :]</code></p><p><code>arr[:, idx]</code>",
+        "dimensions": [4, 9],
+        "solution": [7, 16, 25, 34]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>, :]</code></p><p><code>arr[:, idx]</code>",
+        "dimensions": [4, 8],
+        "solution": [3, 4, 11, 12, 19, 20, 27, 28]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>, :]</code></p><p><code>arr[:, idx]</code>",
+        "dimensions": [5, 7],
+        "solution": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+    },
+    {
+        "description": "<p>You can also use an array of 2D points, although you need to put x and y coordinates in separate arrays:</p><p><code>arr[[x1, x2, ...], [y1, y2, ...]]</code><p>Don't worry about it too much. It's not used very often.",
+        "dimensions": [5, 4],
+        "solution": [0, 6, 13]
+    },
+    {
+        "description": "<p>Even more dimensions! The syntax doesn't change much, just put one more index:</p><p><code>arr[0, 0, 0]</code></p>",
+        "dimensions": [2, 2, 3],
+        "solution": [7]
+    },
+    {
+        "description": "<p><code>arr[<i>idx</i>]</code></p><p><code>arr[<i>-idx</i>]</code></p><p><code>arr[<i>start</i>:<i>end</i>:<i>step</i>] <i>start</i> inclusive, <i>end</i> exclusive</code></p><p><code>arr[<i>idx1</i>, <i>idx2</i>, ...]",
+        "dimensions": [4, 3, 3],
+        "solution": [9, 10, 12, 13, 18, 19, 21, 22]
+    },
+    {
+        "description": "<p>Now imagine this array represents a picture. The image dimensions are 4x5 pixels. <b>The image has 3 channels</b> (RGB).</p> How would you select <b>only the first channel?</b></p><p>In case you have trouble with this level, check out the next one.</p>",
+        "dimensions": [4, 5, 3],
+        "solution": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57]
+    },
+    {
+        "description": "<p>It works exactly the same as before:</p><p><code>arr[:, :, idx]</code></p><p>Let's try selecting another channel. Can you do it with a negative index?</p>",
+        "dimensions": [4, 5, 3],
+        "solution": [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59]
+    },
+    {
+        "description": "<p>Now let's try selecting a strip across all channels. Can you do it with a single index and colons?</p>",
+        "dimensions": [4, 5, 3],
+        "solution": [9, 10, 11, 24, 25, 26, 39, 40, 41, 54, 55, 56]
+    },
+    {
+        "description": "<p>Now let's try selecting a strip across all channels. Can you do it with a single index and colons?</p>",
+        "dimensions": [4, 5, 3],
+        "solution": [9, 10, 11, 24, 25, 26, 39, 40, 41, 54, 55, 56]
+    },
+    {
+        "description": "<p>Now imagine we have an array of images. There are <b>4 images</b>. Each of them is 3x5 pixels. Can you select the second image?</p>",
+        "dimensions": [4, 3, 5],
+        "solution": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+        "axis_order": [1, 2, 0]
     }
 ]

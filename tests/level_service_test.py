@@ -1,10 +1,10 @@
 import pytest
 import numpy as np
 from unittest.mock import MagicMock
-from backend.service.LevelService import LevelService
+from model.service.LevelService import LevelService
 
 
-def test_get_levels_amount_and_retrieval():
+def test_get_levels_amount_and_retrieval() -> None:
     repo = MagicMock()
     repo.get_all_levels.return_value = ['L1','L2','L3']
     service = LevelService(repo)
@@ -15,14 +15,14 @@ def test_get_levels_amount_and_retrieval():
 
 
 class DummyLevel:
-    def __init__(self, dimensions, solution_mask_array, total_elements):
+    def __init__(self, dimensions: list[int], solution_mask_array: list[list[int]], total_elements: int) -> None:
         self.dimensions = dimensions
         self.total_elements = total_elements
         self.solution_mask_array = np.array(solution_mask_array)
 
 
 @pytest.fixture
-def service_2d():
+def service_2d() -> LevelService:
     repo = MagicMock()
     dummy = DummyLevel(
         dimensions=[2, 3],
@@ -33,7 +33,7 @@ def service_2d():
     return LevelService(repo)
 
 @pytest.fixture
-def service_1d():
+def service_1d() -> LevelService:
     repo = MagicMock()
     dummy = DummyLevel(
         dimensions=[5],
@@ -44,7 +44,7 @@ def service_1d():
     return LevelService(repo)
 
 @pytest.fixture
-def service_3d():
+def service_3d() -> LevelService:
     repo = MagicMock()
     dummy = DummyLevel(
         dimensions=[2, 3, 2],
@@ -55,18 +55,18 @@ def service_3d():
     return LevelService(repo)
 
 
-def test_get_solution_mask_array_none(service_2d):
+def test_get_solution_mask_array_none(service_2d: LevelService) -> None:
     service_2d._level_repo.get_level_by_number.return_value = None
     assert service_2d.get_solution_mask_array(1) is None
 
-def test_get_solution_mask_array_valid(service_2d):
+def test_get_solution_mask_array_valid(service_2d: LevelService) -> None:
     arr = service_2d.get_solution_mask_array(1)
     expected = np.array([[0, 2, 0], [0, 2, 0]])
     assert isinstance(arr, np.ndarray)
     assert np.array_equal(arr, expected)
 
 
-def test_correct_solution(service_2d):
+def test_correct_solution(service_2d: LevelService) -> None:
     user_code = ":,1"
     is_correct, codes, error_msg = service_2d.check_user_solution(1, user_code)
     assert is_correct
@@ -75,39 +75,39 @@ def test_correct_solution(service_2d):
     assert np.array_equal(codes, expected)
     assert error_msg is None
 
-def test_missing_selection(service_2d):
+def test_missing_selection(service_2d: LevelService) -> None:
     user_code = "0,1"
     is_correct, codes, error_msg = service_2d.check_user_solution(1, user_code)
     assert not is_correct
     assert codes.flatten()[4] == 2
     assert error_msg is None 
 
-def test_extra_selection(service_2d):
+def test_extra_selection(service_2d: LevelService) -> None:
     user_code = "[0,0,1], [1,2,1]"
     is_correct, codes, error_msg = service_2d.check_user_solution(1, user_code)
     assert not is_correct
     assert codes.flatten()[2] == 1
     assert error_msg is None
 
-def test_invalid_chars(service_2d):
+def test_invalid_chars(service_2d: LevelService) -> None:
     user_code = "[1:3, 2A:5]"
     is_correct, codes, error_msg = service_2d.check_user_solution(1, user_code)
     assert not is_correct and codes is None
     assert error_msg == "Invalid input format. You can use only digits, brackets [](), commas, colons, whitespace, and hyphens."
 
-def test_shape_mismatch(service_2d):
+def test_shape_mismatch(service_2d: LevelService) -> None:
     user_code = "[1, 4, 5]"
     is_correct, codes, error_msg = service_2d.check_user_solution(1, user_code)
     assert not is_correct and codes is None
     assert error_msg.startswith("Error evaluating expression: ")
 
-def test_nonexistent_level(service_2d):
+def test_nonexistent_level(service_2d: LevelService) -> None:
     service_2d._level_repo.get_level_by_number.return_value = None
     is_correct, codes, error_msg = service_2d.check_user_solution(99, "[0]")
     assert not is_correct and codes is None
     assert error_msg == "Server problem. Such level does not exist."
 
-def test_eval_error_malformed(service_2d):
+def test_eval_error_malformed(service_2d: LevelService) -> None:
     is_correct, codes, error_msg = service_2d.check_user_solution(1, "[1,-]")
     assert not is_correct and codes is None
     assert error_msg.startswith("Error evaluating expression:")
@@ -120,7 +120,7 @@ def test_eval_error_malformed(service_2d):
     # mieszany slice i lista
     ("[0,1],1:2",[[0, 3, 0], [0, 3, 0]], True),
 ])
-def test_various_solutions(service_2d, user_code, expected_mask, expected_correct):
+def test_various_solutions(service_2d: LevelService, user_code: str, expected_mask: list[list[int]], expected_correct: bool) -> None:
     is_correct, codes, error_msg = service_2d.check_user_solution(1, user_code)
     assert is_correct == expected_correct
     assert error_msg is None
@@ -133,13 +133,13 @@ def test_various_solutions(service_2d, user_code, expected_mask, expected_correc
     ("[]",      [0, 2, 0, 2, 0], False), 
     ("[0,1,2,3,4]", [1, 3, 1, 3, 1], False),
 ])
-def test_1d_various(service_1d, user_code, expected_mask, expected_correct):
+def test_1d_various(service_1d: LevelService, user_code: str, expected_mask: list[int], expected_correct: bool) -> None:
     is_correct, codes, error_msg = service_1d.check_user_solution(1, user_code)
     assert is_correct == expected_correct
     assert error_msg is None
     assert np.array_equal(codes.flatten(), np.array(expected_mask))
 
-def test_1d_invalid_indices(service_1d):
+def test_1d_invalid_indices(service_1d: LevelService) -> None:
     user_code = "1,3"
     is_correct, codes, error_msg = service_1d.check_user_solution(1, user_code)
     assert not is_correct and codes is None
@@ -156,7 +156,7 @@ def test_1d_invalid_indices(service_1d):
     ("[0,1]", list(range(12)), False),
     (":", list(range(12)), False),
 ])
-def test_3d_various(service_3d, user_code, selected_indices, expected_correct, should_select = [1, 2, 3, 4]):
+def test_3d_various(service_3d: LevelService, user_code: str, selected_indices: list[int], expected_correct: bool, should_select: list[int] = [1, 2, 3, 4]) -> None:
     is_correct, codes, error_msg = service_3d.check_user_solution(1, user_code)
     assert is_correct == expected_correct
 

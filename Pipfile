@@ -10,12 +10,16 @@ pyvistaqt = "*"
 numpy = "*"
 ruff = "*"
 pytest = "*"
+pyinstaller = "*"
 
 [dev-packages]
 ruff = "*"
+flake8 = "*"
+flake8-annotations = "*"
 
 [requires]
 python_version = "3.13"
 
 [scripts]
 start = "python main.py"
+build = "pyinstaller main.py --onefile --add-data assets:assets -w -y -n numpy_ducky"

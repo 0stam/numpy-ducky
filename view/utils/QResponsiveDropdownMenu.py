@@ -1,22 +1,23 @@
 from PySide6.QtWidgets import (
     QToolButton, QMenu, QWidgetAction, QWidget, QGridLayout,
-    QGraphicsDropShadowEffect, QPushButton
+    QPushButton
 )
 from PySide6.QtCore import Qt, Signal, QPoint
-from utils.IQResponsive import IQResponsive
+from view.utils.IQResponsive import IQResponsive
 from constants import Constants
-from typing import List, Optional
+from typing import List, Optional, Sequence
 from functools import partial
+from PySide6.QtGui import QMouseEvent, QFont
 
 
-class QBetterDropdownMenu(QToolButton, IQResponsive):
+class QResponsiveDropdownMenu(QToolButton, IQResponsive):
     level_selected = Signal(int)
 
     _BTN_SIZE = 30
     _BTN_RADIUS = _BTN_SIZE // 2
     _GRID_COLUMNS = 4
 
-    def __init__(self, text, font_size: int = 12, font_base = Constants.TEXT_FONT_BASE, parent=None):
+    def __init__(self, text: str, font_size: int = 12, font_base: QFont | str | Sequence[str] = Constants.TEXT_FONT_BASE, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._levels: List[int] = []
         self._current: Optional[int] = None
@@ -50,20 +51,15 @@ class QBetterDropdownMenu(QToolButton, IQResponsive):
         self._menu.addAction(action)
 
 
-    def mousePressEvent(self, event):
-        # Oblicz środek przycisku
+    def mousePressEvent(self, event: QMouseEvent) -> None:
         btn_rect = self.rect()
         global_pos = self.mapToGlobal(btn_rect.center())
-
-        # Oblicz przesunięcie, żeby menu było wyśrodkowane względem przycisku
         menu_width = self._menu.sizeHint().width()
         popup_point = QPoint(global_pos.x() - menu_width // 2, global_pos.y() + self.height() // 2 + 5)
-
-        # Otwórz menu ręcznie
         self._menu.popup(popup_point)
 
 
-    def set_levels(self, levels: List[int]):
+    def set_levels(self, levels: List[int]) -> None:
         self._clear_grid()
         self._levels = levels
 
@@ -77,45 +73,45 @@ class QBetterDropdownMenu(QToolButton, IQResponsive):
             self._grid_layout.addWidget(button, row, col)
 
 
-    def set_current_level(self, level: int):
+    def set_current_level(self, level: int) -> None:
         self._current = level
         self.setText(f"Level: {level}")
         self.set_levels(self._levels)
 
 
-    def _on_level_clicked(self, level: int):
+    def _on_level_clicked(self, level: int) -> None:
         self._menu.hide()
         self.set_current_level(level)
         self.level_selected.emit(level)
 
 
-    def set_scale(self, scale: float):
+    def set_scale(self, scale: float) -> None:
         self.window_scale = scale
         self._update_font()
 
 
-    def set_font_size(self, size: int):
+    def set_font_size(self, size: int) -> None:
         self.originalFontSize = size
         self._update_font()
 
 
-    def _update_font(self):
+    def _update_font(self) -> None:
         f = self.font()
         f.setPointSize(int(self.originalFontSize * self.window_scale))
         self.setFont(f)
 
 
-    def _init_font(self, size: int, font_base) -> None:
+    def _init_font(self, size: int, font_base: QFont) -> None:
         self.originalFontSize = size
         self.setFont(font_base)
         self._update_font()
 
 
-    def _hide_menu_indicator(self):
+    def _hide_menu_indicator(self) -> None:
         self.setStyleSheet("QToolButton::menu-indicator { width: 0px; height: 0px; image: none; }")
 
 
-    def _clear_grid(self):
+    def _clear_grid(self) -> None:
         while self._grid_layout.count():
             item = self._grid_layout.takeAt(0)
             widget = item.widget()

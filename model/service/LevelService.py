@@ -1,5 +1,5 @@
-from backend.repository.LevelRepository import LevelRepository
-from backend.model.Level import Level
+from model.repository.LevelRepository import LevelRepository
+from model.model.Level import Level
 from typing import Tuple, List
 import numpy as np
 import re
@@ -29,6 +29,9 @@ class LevelService:
         level = self._level_repo.get_level_by_number(level_number)
         if not level:
             return False, None, "Server problem. Such level does not exist."
+        
+        if not user_code:
+            return False, None, "User code cannot be empty."
         
         regex_pattern = r'[\d\[\]\(\),:\s-]+'           
         if not re.fullmatch(regex_pattern, user_code):

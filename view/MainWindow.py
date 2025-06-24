@@ -2,15 +2,14 @@ from typing import Optional
 from PySide6.QtWidgets import QWidget
 from constants import Constants
 
-
-from utils.QResponsiveWindow import QResponsiveWindow
+from view.utils.QResponsiveWindow import QResponsiveWindow
 from view.LevelView.DefaultLevelView import DefaultLevelView
 from view.LevelView.ILevelView import ILevelView
 from PySide6.QtGui import QIcon
 
 class MainWindow(QResponsiveWindow):
     
-    def __init__(self):
+    def __init__(self) -> None:
         QResponsiveWindow.__init__(self)
         
         self.setWindowTitle("Numpy Ducky")

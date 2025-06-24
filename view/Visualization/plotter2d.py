@@ -4,9 +4,10 @@ from PySide6.QtCore import Qt
 
 from pathlib import Path
 from typing import Callable, Tuple
+from utils.paths import get_asset_path
 
 class Plotter2D(QWidget):
-    IMAGE_ROOT = Path("assets/images")
+    IMAGE_ROOT = Path("images")
     IMAGE_PATHS = {
         0: "tile_actual_grass.jpg",
         1: "tile_water.jpg",
@@ -21,7 +22,7 @@ class Plotter2D(QWidget):
     X_OFFSET = 80
     Y_OFFSET = 80
 
-    def __init__(self, background_color: str, *args, **kwargs):
+    def __init__(self, background_color: str, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
 
         self._load_images()
@@ -90,15 +91,15 @@ class Plotter2D(QWidget):
         super().resizeEvent(event)
         self._fit_plot_in_view()
 
-    def _load_images(self):
+    def _load_images(self) -> None:
         self.image_map = {
-                i: QPixmap(self.IMAGE_ROOT / img_path)
+                i: QPixmap(get_asset_path(self.IMAGE_ROOT / img_path))
                 for i, img_path in self.IMAGE_PATHS.items()
         }
 
         self.image_size = self.image_map[0].width()
 
-    def _plot_labels(self, scene: QGraphicsScene, n: int, origin: Tuple[float, float], step: Tuple[float, float]):
+    def _plot_labels(self, scene: QGraphicsScene, n: int, origin: Tuple[float, float], step: Tuple[float, float]) -> None:
         step_x, step_y = step
 
         for i in range(n):
@@ -110,7 +111,7 @@ class Plotter2D(QWidget):
 
             scene.addItem(label)
 
-    def _make_label(self, text, x: float, y: float) -> QGraphicsTextItem:
+    def _make_label(self, text: str | int, x: float, y: float) -> QGraphicsTextItem:
         label = QGraphicsTextItem(str(text))
         label.setFont(self.label_font)
 
@@ -121,7 +122,7 @@ class Plotter2D(QWidget):
 
         return label
 
-    def _fit_plot_in_view(self):
+    def _fit_plot_in_view(self) -> None:
         rect = self.view.sceneRect().adjusted(
             -self.MARGIN,
             -self.MARGIN,

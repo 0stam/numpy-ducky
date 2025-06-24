@@ -5,6 +5,7 @@ import os
 
 from view.visualization.plotter2d import Plotter2D
 from view.visualization.plotter3d import Plotter3D
+from constants import Constants
 os.environ["QT_API"] = "pyside6"
 from PySide6.QtWidgets import QStackedLayout, QWidget
 
@@ -15,7 +16,6 @@ from typing import Any, Tuple, Sequence, Callable, Optional
 
 
 class PlotterWidget(QWidget):
-    BACKGROUND_COLOR = "#dbca84"
 
     def __init__(
         self,
@@ -30,8 +30,8 @@ class PlotterWidget(QWidget):
         layout = QStackedLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
 
-        self.plotter2d = Plotter2D(self.BACKGROUND_COLOR)
-        self.plotter3d = Plotter3D(self.BACKGROUND_COLOR)
+        self.plotter2d = Plotter2D(Constants.VISUALISATION_BACKGROUND_COLOR)
+        self.plotter3d = Plotter3D(Constants.VISUALISATION_BACKGROUND_COLOR)
 
         layout.addWidget(self.plotter2d)
         layout.addWidget(self.plotter3d)

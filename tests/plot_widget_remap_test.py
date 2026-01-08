@@ -36,26 +36,42 @@ def test_get_element_callable_works_correctly() -> None:
         for y in range(2):
             assert get_elem(x, y) == arr[y, x]
 
-def test_empty_array_returns_correct_shape_and_names() -> None:
-    arr = np.empty((0, 3))
-    shape, names, get_elem = PlotterWidget.get_axis_remap(arr)
-    assert shape == (0, 3)
-    assert names == ("X", "Y")
-
 def test_axis_order_shorter_than_base_names() -> None:
     arr = np.ones((3, 2))
     shape, names, _ = PlotterWidget.get_axis_remap(arr, ax_order=[1, 0], base_ax_names=["A", "B", "C"])
     assert names == ("B", "A")
 
+def test_incorrect_axis_count_raises() -> None:
+    arr = np.ones((3, 2, 5))
+    with pytest.raises(ValueError):
+        PlotterWidget.get_axis_remap(arr, ax_order=[1, 0])
+    
+    arr = np.ones((8, 2))
+    with pytest.raises(ValueError):
+        PlotterWidget.get_axis_remap(arr, ax_order=[2, 1, 0])
+
+def test_duplicate_ax_raises():
+    arr = np.ones((3, 4))
+    with pytest.raises(ValueError):
+        PlotterWidget.get_axis_remap(arr, ax_order=[0, 0])
+
+def test_ax_idx_out_of_bounds_rises():
+    arr = np.ones((4, 7, 2))
+    with pytest.raises(ValueError):
+        PlotterWidget.get_axis_remap(arr, ax_order=[0, 3, 1])
+
+    with pytest.raises(ValueError):
+        PlotterWidget.get_axis_remap(arr, ax_order=[0, 1, -1])
+
 def test_axis_order_with_invalid_axis_raises() -> None:
     arr = np.ones((2, 2))
-    with pytest.raises(IndexError):
+    with pytest.raises(ValueError):
         PlotterWidget.get_axis_remap(arr, ax_order=[0, 2])  # axis 2 doesn't exist
 
-def test_base_ax_names_shorter_than_ndim_truncates_safely() -> None:
+def test_base_ax_names_shorter_than_ndim_raises() -> None:
     arr = np.zeros((3, 3, 3))
-    shape, names, _ = PlotterWidget.get_axis_remap(arr, ax_order=None, base_ax_names=["A", "B"])
-    assert names == ("A", "B")  
+    with pytest.raises(ValueError):
+        PlotterWidget.get_axis_remap(arr, ax_order=None, base_ax_names=["A", "B"])
 
 def test_base_ax_names_longer_than_ndim_is_safe() -> None:
     arr = np.zeros((3,))

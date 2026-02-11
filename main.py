@@ -3,7 +3,8 @@ import sys
 import os
 
 # Force X11 on Linux to ensure compatibility with PyVista
-os.environ["QT_QPA_PLATFORM"] = "xcb"
+if sys.platform.lower().startswith("linux"):
+    os.environ["QT_QPA_PLATFORM"] = "xcb"
 
 app = QApplication(sys.argv)
 

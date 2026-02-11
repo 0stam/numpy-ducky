@@ -39,7 +39,7 @@ And also we support 3D view of the visualisation, which can be moved freely with
 ![Project scheme](assets/docs/scheme.svg)
 
 ## Building and running
-### Build:
+### Build/run locally:
 ```bash
 git clone https://github.com/0stam/numpy-ducky.git
 cd numpy-ducky
@@ -47,7 +47,10 @@ cd numpy-ducky
 # install dependencies
 pipenv install
 
-#build
+# run without building
+pipenv run start
+
+# build
 pipenv run build
 ```
 

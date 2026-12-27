@@ -25,6 +25,7 @@ export function startApp(root: HTMLElement, levels: readonly Level[]): void {
     'footer',
     {},
     element('a', { href: GITHUB_URL, target: '_blank', rel: 'noopener' }, 'GitHub'),
+    element('a', { href: 'licenses.txt', target: '_blank' }, 'Licenses'),
   )
   const pictureArea = element('div', { className: 'picture' })
   const picture = createPicture(pictureArea)

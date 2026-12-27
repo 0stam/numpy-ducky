@@ -1,7 +1,7 @@
-import duckOnGrass from '../../assets/images/tile_actual_grass_duck.jpg'
-import grass from '../../assets/images/tile_actual_grass.jpg'
-import duckInWater from '../../assets/images/tile_water_duck.jpg'
-import water from '../../assets/images/tile_water.jpg'
+import duckInWater from '../assets/tiles/duck-in-water.webp'
+import duckOnGrass from '../assets/tiles/duck-on-grass.webp'
+import grass from '../assets/tiles/grass.webp'
+import water from '../assets/tiles/water.webp'
 import { remapAxes } from '../game/axisRemap'
 import type { Level } from '../game/levels'
 

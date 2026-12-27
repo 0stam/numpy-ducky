@@ -1,12 +1,12 @@
 @font-face {
   font-family: Jua;
-  src: url('../../assets/fonts/Jua-Regular.ttf');
+  src: url('../assets/fonts/jua.woff2');
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Ducky Code';
-  src: url('../../assets/fonts/SourceCodePro-Regular.ttf');
+  src: url('../assets/fonts/ducky-code.woff2');
   font-display: swap;
 }
 
@@ -275,6 +275,8 @@ code,
 }
 
 footer {
+  display: flex;
+  gap: 10px;
   margin-top: auto;
   padding: 5px;
   font-size: calc(9 * var(--pt));

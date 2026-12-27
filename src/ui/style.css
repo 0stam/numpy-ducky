@@ -1,0 +1,304 @@
+@font-face {
+  font-family: Jua;
+  src: url('../../assets/fonts/Jua-Regular.ttf');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ducky Code';
+  src: url('../../assets/fonts/SourceCodePro-Regular.ttf');
+  font-display: swap;
+}
+
+:root {
+  --background: #d7ac00;
+  --picture-background: #dbca84;
+  --text: #ffffff;
+  --code-primary: #999999;
+  --code-secondary: #e0e0e0;
+  --input-background: #ffffff;
+  --input-text: #000000;
+  --button: #2c3e50;
+  --button-hover: #3e556a;
+  --button-pressed: #1a252f;
+  --wrong: #d11606;
+  --wrong-hover: #ff3b2e;
+  --wrong-pressed: #9c0d03;
+  --correct: #2e7d32;
+  --correct-hover: #4caf50;
+  --correct-pressed: #1b5e20;
+
+  /* One text point: grows with a 960x540 window, from 0.75 to 2 times its size there */
+  --pt: min(calc(4px / 3 * 2), max(1px, calc(100vh * 4 / 3 / 540)), max(1px, calc(100vw * 4 / 3 / 960)));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: calc(12 * var(--pt)) / 1.25 Jua, sans-serif;
+}
+
+button {
+  border: 0;
+  background: var(--button);
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--button-hover);
+}
+
+button:active {
+  background: var(--button-pressed);
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+#app {
+  --split: 50%;
+  display: grid;
+  grid-template-columns: calc(var(--split) - 4px) 8px 1fr;
+  height: 100vh;
+  height: 100dvh;
+  padding: 5px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 5px;
+  overflow-y: auto;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+  padding: 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: calc(20 * var(--pt));
+  font-weight: normal;
+}
+
+nav {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+
+nav > button {
+  min-height: calc(20 * var(--pt));
+}
+
+.level {
+  padding: 0 calc(5 * var(--pt));
+}
+
+.arrow {
+  width: calc(20 * var(--pt));
+}
+
+.arrow::before {
+  content: '';
+  display: block;
+  width: calc(4 * var(--pt));
+  height: calc(8 * var(--pt));
+  margin: auto;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.arrow:disabled {
+  background: var(--button);
+  color: grey;
+  cursor: default;
+}
+
+.previous {
+  border-radius: 10px 0 0 10px;
+}
+
+.previous::before {
+  transform: scaleX(-1);
+}
+
+.next {
+  border-radius: 0 10px 10px 0;
+}
+
+.level-menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 5px);
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px;
+  background: var(--button);
+}
+
+.level-menu button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #333333;
+  font-size: 16px;
+}
+
+.level-menu button:hover {
+  background: var(--button-hover);
+}
+
+.level-menu [aria-current] {
+  background: var(--background);
+}
+
+.description {
+  padding: 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.description p {
+  margin: 0 0 calc(6 * var(--pt));
+}
+
+code,
+.code {
+  font-family: 'Ducky Code', monospace;
+}
+
+.code-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  flex-shrink: 0;
+  margin-top: calc(4 * var(--pt));
+  background: var(--code-secondary);
+}
+
+.line-numbers {
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  padding: 0 5px;
+  background: var(--code-primary);
+  color: var(--code-secondary);
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 2px 5px 0;
+  color: var(--code-primary);
+}
+
+.code input {
+  width: 17ch;
+  min-width: 0;
+  height: calc(20 * var(--pt));
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--input-background);
+  color: var(--input-text);
+  font: inherit;
+  text-align: center;
+}
+
+.code input:focus {
+  outline: none;
+}
+
+.code input::selection {
+  background: var(--background);
+  color: var(--input-text);
+}
+
+.submit {
+  justify-self: end;
+  height: calc(24 * var(--pt));
+  padding: 0 calc(12 * var(--pt));
+}
+
+.submit.wrong {
+  background: var(--wrong);
+}
+
+.submit.wrong:hover {
+  background: var(--wrong-hover);
+}
+
+.submit.wrong:active {
+  background: var(--wrong-pressed);
+}
+
+.submit.correct {
+  background: var(--correct);
+}
+
+.submit.correct:hover {
+  background: var(--correct-hover);
+}
+
+.submit.correct:active {
+  background: var(--correct-pressed);
+}
+
+.error {
+  margin: calc(4 * var(--pt)) 5px;
+  color: red;
+  font-size: calc(10 * var(--pt));
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: auto;
+  padding: 5px;
+  font-size: calc(9 * var(--pt));
+}
+
+footer a {
+  color: inherit;
+}
+
+.divider {
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.picture {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--picture-background);
+}
+
+.picture > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

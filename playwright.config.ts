@@ -4,7 +4,6 @@ export default defineConfig({
   testDir: 'tests/page',
   use: {
     baseURL: 'http://localhost:4173',
-    channel: 'chrome',
     viewport: { width: 1366, height: 650 },
   },
   webServer: {

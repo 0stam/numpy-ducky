@@ -55,9 +55,10 @@ export async function createPicture3d(): Promise<Picture3d> {
   const [duckGeometry, duckTexture] = await Promise.all([loadDuck(), loadTexture()])
   await document.fonts.load('32px Jua')
 
-  const duckMaterial = new MeshBasicMaterial({ map: duckTexture })
-  // Layers simply cover what was drawn before them, see orderLayers
-  const flat = { depthTest: false, depthWrite: false }
+  const duckMaterial = new MeshBasicMaterial({ map: duckTexture, transparent: true })
+  // Layers simply cover what was drawn before them, see setDrawOrder. Everything is marked as
+  // transparent, because Three.js always draws transparent things, like text, after the others.
+  const flat = { depthTest: false, depthWrite: false, transparent: true }
   const cellMaterials = [GRASS, WATER].map(
     (color) => new MeshBasicMaterial({ color, side: DoubleSide, ...flat }),
   )
@@ -81,7 +82,7 @@ export async function createPicture3d(): Promise<Picture3d> {
   let view = frame
   let content = new Group()
   let layerObjects: Layer[] = []
-  let labels: Label[] = []
+  let labels: Sprite[] = []
   let walls: Wall[] = []
 
   function show(level: Level, cells: readonly number[]): void {
@@ -122,7 +123,7 @@ export async function createPicture3d(): Promise<Picture3d> {
     content.add(...layerObjects.flatMap((layer) => [...layer.cells, layer.outlines, layer.ducks]))
     walls = createWalls(size, wallMaterial)
     labels = createLabels(size, names)
-    content.add(...walls.map(({ lines }) => lines), ...labels.map(({ sprite }) => sprite))
+    content.add(...walls.map(({ lines }) => lines), ...labels)
     scene.add(content)
 
     frame = view = initialView()
@@ -137,7 +138,7 @@ export async function createPicture3d(): Promise<Picture3d> {
       if (object instanceof InstancedMesh) object.dispose()
       else if (object instanceof Mesh || object instanceof LineSegments) object.geometry.dispose()
     })
-    for (const { sprite } of labels) {
+    for (const sprite of labels) {
       sprite.material.map?.dispose()
       sprite.material.dispose()
     }
@@ -178,12 +179,9 @@ export async function createPicture3d(): Promise<Picture3d> {
     const textSize = labelSize(width, height)
     const labelScale = ((2 * view.halfHeight) / height) * textSize * LABEL_CANVAS_RATIO
     canvas.dataset.labelSize = String(textSize)
-    for (const { sprite, anchor } of labels) {
-      sprite.scale.set(labelScale, labelScale, 1)
-      sprite.visible = !isBehindLayer(anchor, towardsCamera, size)
-    }
+    for (const sprite of labels) sprite.scale.set(labelScale, labelScale, 1)
     for (const { lines, facing } of walls) lines.visible = towardsCamera.dot(facing) < 0
-    orderLayers(layerObjects, towardsCamera.z < 0)
+    setDrawOrder(layerObjects, labels, towardsCamera.z < 0)
 
     renderer.render(scene, camera)
   }
@@ -278,16 +276,25 @@ interface Layer {
 }
 
 /**
- * Makes layers be drawn from the farthest to the nearest. Comparing depths instead would let bits
- * of ducks show through the layer they touch.
+ * Makes everything be drawn from the farthest layer to the nearest. Comparing depths instead would
+ * let bits of ducks show through the layer they touch, and cut labels where they cross a layer.
  */
-function orderLayers(layers: Layer[], fromBelow: boolean): void {
+function setDrawOrder(layers: Layer[], labels: Sprite[], fromBelow: boolean): void {
+  // Walls stay at 0, behind everything
+  const orderAt = (layer: number) => 1 + 4 * (fromBelow ? layers.length - 1 - layer : layer)
+
   layers.forEach(({ cells, outlines, ducks }, k) => {
-    const first = 1 + 3 * (fromBelow ? layers.length - 1 - k : k)
+    const first = orderAt(k)
     ducks.renderOrder = fromBelow ? first : first + 2
     for (const mesh of cells) mesh.renderOrder = fromBelow ? first + 1 : first
     outlines.renderOrder = fromBelow ? first + 2 : first + 1
   })
+
+  for (const label of labels) {
+    // The letter of the vertical axis can be halfway between two layers
+    const layer = label.position.z / LAYER_SPACING
+    label.renderOrder = orderAt(fromBelow ? Math.ceil(layer) : Math.floor(layer)) + 3
+  }
 }
 
 function createDucks(positions: Vec3[], geometry: BufferGeometry, material: Material): InstancedMesh {
@@ -324,11 +331,6 @@ function createWalls([rows, columns, layers]: Vec3, material: LineBasicMaterial)
   ]
 }
 
-interface Label {
-  sprite: Sprite
-  anchor: Vector3
-}
-
 /** Labels grow with the picture, but slower. They are 20 pixels tall in a 940 pixel panel. */
 const labelSize = (width: number, height: number) => 10 + Math.min(width, height) / 94
 
@@ -336,7 +338,7 @@ const LABEL_CANVAS_SIZE = 128
 /** How much larger the label's canvas is than its text. */
 const LABEL_CANVAS_RATIO = 2
 
-function createLabels([rows, columns, layers]: Vec3, names: string[]): Label[] {
+function createLabels([rows, columns, layers]: Vec3, names: string[]): Sprite[] {
   const top = (layers - 1) * LAYER_SPACING
   return [
     ...range(rows).map((i) => indexLabel(i, [i + 0.5, -LABEL_MARGIN, 0])),
@@ -361,7 +363,7 @@ function label(
   anchor: Vec3,
   align: CanvasTextAlign,
   baseline: CanvasTextBaseline,
-): Label {
+): Sprite {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = LABEL_CANVAS_SIZE
   const context = canvas.getContext('2d')!
@@ -370,21 +372,9 @@ function label(
   context.textBaseline = baseline
   context.fillText(text, LABEL_CANVAS_SIZE / 2, LABEL_CANVAS_SIZE / 2)
 
-  // Labels are hidden or shown as a whole, instead of being cut off by the layers they overlap
   const sprite = new Sprite(
     new SpriteMaterial({ map: new CanvasTexture(canvas), depthTest: false }),
   )
   sprite.position.set(...anchor)
-  sprite.renderOrder = 1
-  return { sprite, anchor: sprite.position }
-}
-
-function isBehindLayer(point: Vector3, towardsCamera: Vector3, [rows, columns, layers]: Vec3) {
-  return range(layers).some((k) => {
-    const distance = (k * LAYER_SPACING - point.z) / towardsCamera.z
-    if (!(distance > 1e-6 && distance < Infinity)) return false
-    const x = point.x + towardsCamera.x * distance
-    const y = point.y + towardsCamera.y * distance
-    return x > 0 && x < rows && y > 0 && y < columns
-  })
+  return sprite
 }

@@ -34,23 +34,66 @@ test('dragging turns the picture and a new answer resets it', async ({ page }) =
   expect(await canvas(page).screenshot()).toEqual(original)
 })
 
-/** Number of pixels with any trace of a duck. Nothing else is much redder than it is blue. */
-async function duckPixels(page: Page): Promise<number> {
+interface PixelCounts {
+  /** Pixels with any trace of a duck. Nothing else is much redder than it is blue. */
+  duck: number
+  /** Pixels inside text that has grass on both sides. Lines are too thin to count. */
+  textOnGrass: number
+}
+
+async function countPixels(page: Page): Promise<PixelCounts> {
   const image = (await canvas(page).screenshot()).toString('base64')
-  return page.evaluate(async (data) => {
+  return page.evaluate(async (encoded) => {
     const picture = new Image()
-    picture.src = `data:image/png;base64,${data}`
+    picture.src = `data:image/png;base64,${encoded}`
     await picture.decode()
-    const copy = new OffscreenCanvas(picture.width, picture.height).getContext('2d')!
+    const { width, height } = picture
+    const copy = new OffscreenCanvas(width, height).getContext('2d')!
     copy.drawImage(picture, 0, 0)
-    const { data: pixels } = copy.getImageData(0, 0, picture.width, picture.height)
-    let count = 0
-    for (let i = 0; i < pixels.length; i += 4) {
-      if (pixels[i] > 10 && pixels[i + 2] < pixels[i] * 0.4) count++
+    const { data } = copy.getImageData(0, 0, width, height)
+
+    const isDark = (i: number) => data[i] + data[i + 1] + data[i + 2] < 60
+    const isGrass = (i: number) => data[i] < 5 && data[i + 1] > 120 && data[i + 2] < 5
+    const near = Array.from({ length: 20 }, (_, i) => 4 * (i + 1))
+    const square = [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => 4 * (dy * width + dx)))
+
+    let duck = 0
+    let textOnGrass = 0
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] > 10 && data[i + 2] < data[i] * 0.4) duck++
+      if (
+        isDark(i) &&
+        square.every((step) => isDark(i + step)) &&
+        near.some((step) => isGrass(i - step)) &&
+        near.some((step) => isGrass(i + step))
+      ) {
+        textOnGrass++
+      }
     }
-    return count
+    return { duck, textOnGrass }
   }, image)
 }
+
+const duckPixels = async (page: Page) => (await countPixels(page)).duck
+
+test.describe('in high resolution', () => {
+  // Makes text thick enough to be told apart from lines
+  test.use({ deviceScaleFactor: 2 })
+
+  test('a layer covers the index numbers behind it', async ({ page }) => {
+    await page.goto('/#31')
+    await expect(canvas(page)).toBeVisible()
+    const box = (await canvas(page).boundingBox())!
+    await page.mouse.move(box.x + 300, box.y + 300)
+    await page.mouse.down()
+    // From here, the middle layer covers parts of numbers that belong to the lowest one
+    for (const down of [50, 55, 60, 65, 75, 85]) {
+      await page.mouse.move(box.x + 300, box.y + 300 + down)
+      expect((await countPixels(page)).textOnGrass, `dragged by ${down}`).toBe(0)
+    }
+    await page.mouse.up()
+  })
+})
 
 test('ducks cannot be seen through the layer they stand on', async ({ page }) => {
   await page.goto('/#30')

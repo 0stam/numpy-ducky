@@ -374,6 +374,12 @@ footer a {
     overflow: visible;
   }
 
+  /* Keeps the input close to the picture, so that both fit above the keyboard */
+  .description,
+  footer {
+    order: 1;
+  }
+
   .divider {
     display: none;
   }

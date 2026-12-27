@@ -18,15 +18,22 @@ export interface CodeBox {
   focus(): void
 }
 
-export function createCodeBox(submit: (code: string) => void): CodeBox {
+export function createCodeBox(
+  submit: (code: string) => void,
+  onEdit: () => void,
+  numericKeyboard: boolean,
+): CodeBox {
   const input = element('input', {
     type: 'text',
     autocomplete: 'off',
     autocapitalize: 'off',
     spellcheck: false,
+    oninput: onEdit,
   })
   input.setAttribute('autocorrect', 'off')
   input.setAttribute('aria-label', 'Index')
+  // The buttons below provide the symbols that this keyboard may lack
+  if (numericKeyboard) input.inputMode = 'numeric'
 
   // Keeps the cursor in the input while the button is clicked
   const button = element('button', { onpointerdown: (event) => event.preventDefault() })
@@ -39,6 +46,7 @@ export function createCodeBox(submit: (code: string) => void): CodeBox {
       onclick: () => {
         input.focus()
         input.setRangeText(symbol, input.selectionStart!, input.selectionEnd!, 'end')
+        onEdit()
       },
     }),
   )

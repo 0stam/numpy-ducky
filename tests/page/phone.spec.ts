@@ -34,6 +34,30 @@ test.describe('on a phone', () => {
     }
   })
 
+  test('symbol buttons count as changing a correct answer', async ({ page }) => {
+    await page.goto('/')
+    await answer(page, '2')
+    await expect(submitButton(page)).toHaveText('Correct! Next level')
+    await page.getByRole('button', { name: ':', exact: true }).tap()
+    await expect(submitButton(page)).toHaveText('Check')
+  })
+
+  test('the description is below the input and its errors', async ({ page }) => {
+    await page.goto('/#18')
+    await answer(page, '1, 2, 3')
+    const code = (await page.locator('.code-box').boundingBox())!
+    const error = (await page.locator('.error').boundingBox())!
+    const description = (await page.locator('.description').boundingBox())!
+    expect(error.height).toBeGreaterThan(0)
+    expect(error.y).toBeGreaterThanOrEqual(code.y + code.height)
+    expect(description.y).toBeGreaterThanOrEqual(error.y + error.height)
+  })
+
+  test('the numeric keyboard opens', async ({ page }) => {
+    await page.goto('/')
+    await expect(input(page)).toHaveAttribute('inputmode', 'numeric')
+  })
+
   test('opening a level does not bring up the keyboard', async ({ page }) => {
     await page.goto('/')
     await expect(levelButton(page)).toBeVisible()
@@ -68,8 +92,12 @@ test.describe('on a phone', () => {
   })
 })
 
-test('a laptop has no symbol buttons', async ({ page }) => {
+test('a laptop keeps its own layout and keyboard', async ({ page }) => {
   await page.goto('/')
+  await expect(input(page)).not.toHaveAttribute('inputmode')
+  const description = (await page.locator('.description').boundingBox())!
+  const code = (await page.locator('.code-box').boundingBox())!
+  expect(description.y + description.height).toBeLessThanOrEqual(code.y)
   await expect(input(page)).toBeVisible()
   await expect(page.locator('.symbols')).toBeHidden()
   await expect(page.locator('.symbols button')).toHaveCount(5)

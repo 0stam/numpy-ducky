@@ -7,7 +7,7 @@ import { element } from './element'
 import { createHeader } from './header'
 import { createDivider } from './splitter'
 
-/** Focusing the input on these brings up a keyboard that covers the game. */
+/** Focusing the input on these brings up a keyboard that covers a part of the game. */
 const ON_SCREEN_KEYBOARD = '(max-width: 699px), (pointer: coarse)'
 
 const GITHUB_URL = 'https://github.com/0stam/numpy-ducky'
@@ -17,7 +17,7 @@ export function startApp(root: HTMLElement, levels: readonly Level[]): void {
   let solved = false
 
   const header = createHeader(levels.length, openLevel)
-  const codeBox = createCodeBox(submit)
+  const codeBox = createCodeBox(submit, allowChecking, matchMedia(ON_SCREEN_KEYBOARD).matches)
   const description = element('div', { className: 'description' })
   const error = element('p', { className: 'error' })
   error.role = 'alert'
@@ -66,6 +66,13 @@ export function startApp(root: HTMLElement, levels: readonly Level[]): void {
     picture.show(levels[current], answer.cells)
     error.textContent = answer.error ?? ''
     codeBox.setButton(answer.error ? 'check' : answer.correct ? 'correct' : 'wrong')
+  }
+
+  /** After a correct answer, a changed one is checked instead of opening the next level. */
+  function allowChecking(): void {
+    if (!solved) return
+    solved = false
+    codeBox.setButton('check')
   }
 
   const showFromAddress = () => showLevel(levelFromHash(location.hash, levels.length))

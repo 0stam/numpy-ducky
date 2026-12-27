@@ -31,6 +31,25 @@ test('a correct answer leads to the next level', async ({ page }) => {
   await expect(input(page)).toBeFocused()
 })
 
+test('changing a correct answer allows more experiments', async ({ page }) => {
+  await page.goto('/')
+  await answer(page, '2')
+  await expect(submitButton(page)).toHaveText('Correct! Next level')
+
+  await input(page).press('Backspace')
+  await expect(submitButton(page)).toHaveText('Check')
+  await input(page).pressSequentially('0')
+  await input(page).press('Enter')
+  await expect(levelButton(page)).toHaveText('Level: 0')
+  await expect(submitButton(page)).toHaveText('Wrong, try again.')
+  await expect(tile(page, 0)).toHaveAttribute('data-cell', '1')
+
+  await answer(page, '2')
+  await expect(submitButton(page)).toHaveText('Correct! Next level')
+  await input(page).press('Enter')
+  await expect(levelButton(page)).toHaveText('Level: 1')
+})
+
 test('works with the mouse', async ({ page }) => {
   await page.goto('/')
   await input(page).fill('2')

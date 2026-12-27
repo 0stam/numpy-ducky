@@ -7,6 +7,13 @@ import type { Level } from '../game/levels'
 
 const TILES = [grass, water, duckOnGrass, duckInWater]
 
+/** Downloaded in advance and kept, so that tiles never flicker when they first change. */
+export const preloadedTiles = TILES.map((url) => {
+  const image = new Image()
+  image.src = url
+  return image
+})
+
 const TILE = 500
 const FONT_SIZE = 67
 const LABEL_OFFSET = 80
@@ -22,6 +29,16 @@ function label(text: string, x: number, y: number, attributes = {}): SVGElement 
   const created = svg('text', { x, y, ...attributes })
   created.textContent = text
   return created
+}
+
+/** Changes the tiles of a drawn level. Drawing it again would make the whole picture blink. */
+export function updateTiles(root: SVGElement, cells: readonly number[]): void {
+  for (const image of root.querySelectorAll('image')) {
+    const cell = String(cells[Number(image.dataset.index)])
+    if (image.dataset.cell === cell) continue
+    image.dataset.cell = cell
+    image.setAttribute('href', TILES[Number(cell)])
+  }
 }
 
 /** Draws a 1D or 2D level. 1D levels are shown as a single column. */

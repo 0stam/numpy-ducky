@@ -50,6 +50,27 @@ test('changing a correct answer allows more experiments', async ({ page }) => {
   await expect(levelButton(page)).toHaveText('Level: 1')
 })
 
+test('all tiles are downloaded before they are needed', async ({ page }) => {
+  const downloaded: string[] = []
+  page.on('requestfinished', (request) => downloaded.push(request.url()))
+  await page.goto('/')
+  await expect(tile(page, 2)).toBeVisible()
+  for (const name of ['grass', 'water', 'duck-on-grass', 'duck-in-water']) {
+    await expect
+      .poll(() => downloaded.some((url) => url.includes(`/${name}-`)), { message: name })
+      .toBe(true)
+  }
+})
+
+test('checking an answer keeps the picture instead of drawing it again', async ({ page }) => {
+  await page.goto('/')
+  const before = await tile(page, 2).elementHandle()
+  await answer(page, '2')
+  await expect(tile(page, 2)).toHaveAttribute('data-cell', '3')
+  await expect(tile(page, 2)).toHaveAttribute('href', /duck-in-water/)
+  expect(await before!.evaluate((image) => image.isConnected)).toBe(true)
+})
+
 test('works with the mouse', async ({ page }) => {
   await page.goto('/')
   await input(page).fill('2')

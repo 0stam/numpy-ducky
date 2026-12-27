@@ -1,6 +1,6 @@
 import type { Level } from '../game/levels'
 import { element } from '../ui/element'
-import { render2d } from './picture2d'
+import { render2d, updateTiles } from './picture2d'
 import type { Picture3d } from './picture3d'
 
 export interface Picture {
@@ -8,6 +8,7 @@ export interface Picture {
 }
 
 export function createPicture(container: HTMLElement): Picture {
+  let picture2d: { level: Level; root: SVGElement } | null = null
   let picture3d: Picture3d | null = null
   let loading: Promise<void> | null = null
   let draw3d: (() => void) | null = null
@@ -53,9 +54,15 @@ export function createPicture(container: HTMLElement): Picture {
     show(level, cells) {
       if (level.dimensions.length < 3) {
         draw3d = null
-        container.replaceChildren(render2d(level, cells))
+        if (picture2d?.level === level) {
+          updateTiles(picture2d.root, cells)
+        } else {
+          picture2d = { level, root: render2d(level, cells) }
+          container.replaceChildren(picture2d.root)
+        }
         return
       }
+      picture2d = null
 
       const draw = () => {
         if (draw3d !== draw) return // Something else has been shown since

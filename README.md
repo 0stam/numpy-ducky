@@ -2,6 +2,8 @@
 
 Numpy ducky (based on [Flexbox Froggy](https://flexboxfroggy.com)) is a story-driven experience designed to teach you the basics of NumPy by helping ducks get into water. It runs in the browser, so there is nothing to install.
 
+**You can play NumPy ducky [here](https://0stam.github.io/numpy-ducky/)**
+
 > Note: the original game was written in Python with Qt. Since it was a distribution and accessibility nightmare, we decided to vibe-rewrite it to a browser game, which is currently present in the repo.
 
 ### Table of contents:

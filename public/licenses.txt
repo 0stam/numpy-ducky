@@ -1,4 +1,4 @@
-Numpy Ducky and the software and fonts it uses
+﻿Numpy Ducky and the software and fonts it uses
 
 ========================================================================
 Numpy Ducky (game, texts, pictures and models)

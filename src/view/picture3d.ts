@@ -22,12 +22,12 @@ import {
   type Material,
   type Texture,
 } from 'three'
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import duckModelUrl from '../assets/duck.bin?url'
 import duckTextureUrl from '../assets/duck.webp'
 import { remapAxes } from '../game/axisRemap'
 import type { Level } from '../game/levels'
-import { frameLevel, LABEL_MARGIN, LAYER_SPACING, type Vec3 } from './camera'
+import { frameLevel, LABEL_MARGIN, LAYER_SPACING, type Frame, type Vec3 } from './camera'
+import { enableDragging } from './dragging'
 import type { Picture } from './picture'
 
 const BACKGROUND = '#dbca84'
@@ -59,10 +59,6 @@ export async function createPicture3d(): Promise<Picture3d> {
       new MeshBasicMaterial({
         color,
         side: DoubleSide,
-        // Pushed back a little so that lines are drawn cleanly on top
-        polygonOffset: true,
-        polygonOffsetFactor: 1,
-        polygonOffsetUnits: 1,
       }),
   )
   const lineMaterial = new LineBasicMaterial({ color: LINES })
@@ -70,13 +66,21 @@ export async function createPicture3d(): Promise<Picture3d> {
 
   const scene = new Scene()
   const camera = new OrthographicCamera()
-  const controls = new OrbitControls(camera, canvas)
-  controls.enablePan = false
-  controls.addEventListener('change', render)
+  enableDragging(canvas, {
+    get: () => view,
+    set(changed) {
+      view = changed
+      render()
+    },
+  })
 
   let size: Vec3 = [1, 1, 1]
   let ducksOnTop = false
+  /** The view a level starts with, and the one that dragging has led to. */
+  let frame = frameLevel(size, ducksOnTop, 1)
+  let view = frame
   let content = new Group()
+  let outlines = new LineSegments()
   let labels: Label[] = []
   let walls: Wall[] = []
 
@@ -103,10 +107,11 @@ export async function createPicture3d(): Promise<Picture3d> {
 
     disposeContent()
     content = new Group()
+    outlines = new LineSegments(cellOutlines(size), lineMaterial)
     content.add(
       new Mesh(cellGeometry(positions.grass), cellMaterials[0]),
       new Mesh(cellGeometry(positions.water), cellMaterials[1]),
-      new LineSegments(cellOutlines(size), lineMaterial),
+      outlines,
       ducks(positions.duck, duckGeometry, duckMaterial),
     )
     walls = createWalls(size, wallMaterial)
@@ -114,7 +119,9 @@ export async function createPicture3d(): Promise<Picture3d> {
     content.add(...walls.map(({ lines }) => lines), ...labels.map(({ sprite }) => sprite))
     scene.add(content)
 
-    resetCamera()
+    frame = view = initialView()
+    applySize()
+    render()
     canvas.dataset.ready = 'true'
   }
 
@@ -135,44 +142,43 @@ export async function createPicture3d(): Promise<Picture3d> {
     return [Math.max(1, clientWidth), Math.max(1, clientHeight)]
   }
 
-  function resetCamera(): void {
+  function initialView(): Frame {
     const [width, height] = panelSize()
-    const frame = frameLevel(size, ducksOnTop, width / height)
-    camera.up.set(...frame.up)
-    camera.position.set(...frame.position)
-    camera.zoom = 1
-    controls.target.set(...frame.target)
-    applySize()
-    controls.update()
-    render()
+    return frameLevel(size, ducksOnTop, width / height)
   }
 
   function applySize(): void {
     const [width, height] = panelSize()
-    const aspect = width / height
-    const { halfHeight } = frameLevel(size, ducksOnTop, aspect)
-    camera.top = halfHeight
-    camera.bottom = -halfHeight
-    camera.right = halfHeight * aspect
-    camera.left = -camera.right
-    camera.near = 1
-    camera.far = 200
-    camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(devicePixelRatio, 3))
     renderer.setSize(width, height, false)
   }
 
   function render(): void {
     const [width, height] = panelSize()
-    const towardsCamera = new Vector3().subVectors(camera.position, controls.target).normalize()
-    const unitsPerPixel = (camera.top - camera.bottom) / camera.zoom / height
-    const textSize = Math.min(36, Math.max(16, Math.min(width, height) / 32)) * unitsPerPixel
+    const position = new Vector3(...view.position)
+    const towardsCamera = position.clone().sub(new Vector3(...view.target)).normalize()
 
+    camera.position.copy(position)
+    camera.up.set(...view.up)
+    camera.lookAt(...view.target)
+    camera.top = view.halfHeight
+    camera.bottom = -view.halfHeight
+    camera.right = (view.halfHeight * width) / height
+    camera.left = -camera.right
+    camera.near = 1
+    camera.far = 200
+    camera.updateProjectionMatrix()
+
+    const textSize = labelSize(width, height)
+    const labelScale = ((2 * view.halfHeight) / height) * textSize * LABEL_CANVAS_RATIO
+    canvas.dataset.labelSize = String(textSize)
     for (const { sprite, anchor } of labels) {
-      sprite.scale.set(textSize * LABEL_CANVAS_RATIO, textSize * LABEL_CANVAS_RATIO, 1)
+      sprite.scale.set(labelScale, labelScale, 1)
       sprite.visible = !isBehindLayer(anchor, towardsCamera, size)
     }
     for (const { lines, facing } of walls) lines.visible = towardsCamera.dot(facing) < 0
+    // Moved a little closer, so that the lines aren't lost in the cells they surround
+    outlines.position.copy(towardsCamera).multiplyScalar(0.01)
 
     renderer.render(scene, camera)
   }
@@ -181,6 +187,9 @@ export async function createPicture3d(): Promise<Picture3d> {
     canvas,
     show,
     resize() {
+      const zoom = view.halfHeight / frame.halfHeight
+      frame = initialView()
+      view = { ...view, halfHeight: frame.halfHeight * zoom }
       applySize()
       render()
     },
@@ -300,6 +309,9 @@ interface Label {
   sprite: Sprite
   anchor: Vector3
 }
+
+/** Labels grow with the picture, but slower. They are 20 pixels tall in a 940 pixel panel. */
+const labelSize = (width: number, height: number) => 10 + Math.min(width, height) / 94
 
 const LABEL_CANVAS_SIZE = 128
 /** How much larger the label's canvas is than its text. */

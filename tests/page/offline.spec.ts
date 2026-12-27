@@ -87,4 +87,5 @@ test('licenses can be read once the game is installed for offline use', async ({
   await expect(text).toContainText('BM JUA')
   await expect(text).toContainText('Adobe')
   await expect(text).toContainText('MIT License')
+  await expect(text).toContainText('Jakub Ba\u0142dyga, Mateusz P\u0142aska')
 })

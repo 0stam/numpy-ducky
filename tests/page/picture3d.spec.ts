@@ -34,6 +34,63 @@ test('dragging turns the picture and a new answer resets it', async ({ page }) =
   expect(await canvas(page).screenshot()).toEqual(original)
 })
 
+/** Share of the picture that is as yellow as a duck. */
+async function yellowShare(page: Page): Promise<number> {
+  const image = (await canvas(page).screenshot()).toString('base64')
+  return page.evaluate(async (data) => {
+    const picture = new Image()
+    picture.src = `data:image/png;base64,${data}`
+    await picture.decode()
+    const copy = new OffscreenCanvas(picture.width, picture.height).getContext('2d')!
+    copy.drawImage(picture, 0, 0)
+    const { data: pixels } = copy.getImageData(0, 0, picture.width, picture.height)
+    let yellow = 0
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i] > 200 && pixels[i + 1] > 180 && pixels[i + 2] < 60) yellow++
+    }
+    return yellow / (pixels.length / 4)
+  }, image)
+}
+
+test('ducks cannot be seen through the layer they stand on', async ({ page }) => {
+  await page.goto('/#30')
+  await expect(canvas(page)).toBeVisible()
+  expect(await yellowShare(page)).toBeGreaterThan(0.01)
+
+  // Look at the level from right below
+  const box = (await canvas(page).boundingBox())!
+  await page.mouse.move(box.x + 200, box.y + box.height - 50)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 200, box.y + box.height - 50 - box.height * 0.575, { steps: 10 })
+  await page.mouse.up()
+  await page.screenshot({ path: 'test-results/below.png' })
+  expect(await yellowShare(page)).toBe(0)
+})
+
+test('the wheel zooms the picture, not the page', async ({ page }) => {
+  await page.goto('/#30')
+  await expect(canvas(page)).toBeVisible()
+  const before = await yellowShare(page)
+  await canvas(page).hover()
+  await page.mouse.wheel(0, 200)
+  await expect.poll(() => yellowShare(page)).toBeLessThan(before * 0.7)
+})
+
+test('labels are no larger than in the original at common sizes', async ({ page }) => {
+  await page.goto('/#28')
+  for (const [width, height] of [[1366, 650], [1918, 950]]) {
+    await page.setViewportSize({ width, height })
+    await expect
+      .poll(() => canvas(page).getAttribute('data-label-size').then(Number))
+      .toBeLessThanOrEqual(20)
+  }
+  const large = Number(await canvas(page).getAttribute('data-label-size'))
+  await page.setViewportSize({ width: 1366, height: 650 })
+  await expect
+    .poll(() => canvas(page).getAttribute('data-label-size').then(Number))
+    .toBeLessThan(large)
+})
+
 test('leaving a 3D level before it has loaded keeps the new level on screen', async ({ page }) => {
   let release = () => {}
   const released = new Promise<void>((resolve) => (release = resolve))

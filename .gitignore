@@ -214,3 +214,8 @@ tags
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/python,visualstudiocode,vim
+
+### Node ###
+node_modules/
+test-results/
+playwright-report/

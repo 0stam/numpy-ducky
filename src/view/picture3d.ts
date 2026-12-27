@@ -34,6 +34,8 @@ const BACKGROUND = '#dbca84'
 const GRASS = '#008000'
 const WATER = '#0000ff'
 const LINES = '#000000'
+// Thin black lines, blended into the background
+const WALL_LINES = '#635b3b'
 
 const LETTER_MARGIN = 0.8
 
@@ -54,15 +56,13 @@ export async function createPicture3d(): Promise<Picture3d> {
   await document.fonts.load('32px Jua')
 
   const duckMaterial = new MeshBasicMaterial({ map: duckTexture })
+  // Layers simply cover what was drawn before them, see orderLayers
+  const flat = { depthTest: false, depthWrite: false }
   const cellMaterials = [GRASS, WATER].map(
-    (color) =>
-      new MeshBasicMaterial({
-        color,
-        side: DoubleSide,
-      }),
+    (color) => new MeshBasicMaterial({ color, side: DoubleSide, ...flat }),
   )
-  const lineMaterial = new LineBasicMaterial({ color: LINES })
-  const wallMaterial = new LineBasicMaterial({ color: LINES, transparent: true, opacity: 0.55 })
+  const lineMaterial = new LineBasicMaterial({ color: LINES, ...flat })
+  const wallMaterial = new LineBasicMaterial({ color: WALL_LINES, ...flat })
 
   const scene = new Scene()
   const camera = new OrthographicCamera()
@@ -80,40 +80,46 @@ export async function createPicture3d(): Promise<Picture3d> {
   let frame = frameLevel(size, ducksOnTop, 1)
   let view = frame
   let content = new Group()
-  let outlines = new LineSegments()
+  let layerObjects: Layer[] = []
   let labels: Label[] = []
   let walls: Wall[] = []
 
   function show(level: Level, cells: readonly number[]): void {
     const { shape, names, flatIndex } = remapAxes(level.dimensions, level.axisOrder)
     size = shape as Vec3
-    const cellAt = (i: number, j: number, k: number) => cells[flatIndex(i, j, k)]
     const [rows, columns, layers] = size
 
-    const positions: Record<'grass' | 'water' | 'duck', Vec3[]> = { grass: [], water: [], duck: [] }
+    const grid = cellOutlines(rows, columns)
     ducksOnTop = false
-    for (let k = 0; k < layers; k++) {
+    layerObjects = range(layers).map((k) => {
+      const z = k * LAYER_SPACING
+      const grass: Vec3[] = []
+      const water: Vec3[] = []
+      const duckPlaces: Vec3[] = []
       for (let i = 0; i < rows; i++) {
         for (let j = 0; j < columns; j++) {
-          const cell = cellAt(i, j, k)
-          positions[cell % 2 ? 'water' : 'grass'].push([i, j, k * LAYER_SPACING])
-          if (cell >= 2) {
-            positions.duck.push([i + 0.4, j + 0.6, k * LAYER_SPACING])
-            ducksOnTop ||= k === layers - 1
-          }
+          const cell = cells[flatIndex(i, j, k)]
+          ;(cell % 2 ? water : grass).push([i, j, z])
+          if (cell >= 2) duckPlaces.push([i + 0.4, j + 0.6, z])
         }
       }
-    }
+      ducksOnTop = duckPlaces.length > 0
+
+      const outlines = new LineSegments(grid, lineMaterial)
+      outlines.position.z = z
+      return {
+        cells: [
+          new Mesh(cellGeometry(grass), cellMaterials[0]),
+          new Mesh(cellGeometry(water), cellMaterials[1]),
+        ],
+        outlines,
+        ducks: createDucks(duckPlaces, duckGeometry, duckMaterial),
+      }
+    })
 
     disposeContent()
     content = new Group()
-    outlines = new LineSegments(cellOutlines(size), lineMaterial)
-    content.add(
-      new Mesh(cellGeometry(positions.grass), cellMaterials[0]),
-      new Mesh(cellGeometry(positions.water), cellMaterials[1]),
-      outlines,
-      ducks(positions.duck, duckGeometry, duckMaterial),
-    )
+    content.add(...layerObjects.flatMap((layer) => [...layer.cells, layer.outlines, layer.ducks]))
     walls = createWalls(size, wallMaterial)
     labels = createLabels(size, names)
     content.add(...walls.map(({ lines }) => lines), ...labels.map(({ sprite }) => sprite))
@@ -177,8 +183,7 @@ export async function createPicture3d(): Promise<Picture3d> {
       sprite.visible = !isBehindLayer(anchor, towardsCamera, size)
     }
     for (const { lines, facing } of walls) lines.visible = towardsCamera.dot(facing) < 0
-    // Moved a little closer, so that the lines aren't lost in the cells they surround
-    outlines.position.copy(towardsCamera).multiplyScalar(0.01)
+    orderLayers(layerObjects, towardsCamera.z < 0)
 
     renderer.render(scene, camera)
   }
@@ -259,19 +264,33 @@ function linesOrTriangles(coordinates: number[]): BufferGeometry {
 
 const range = (length: number) => Array.from({ length }, (_, i) => i)
 
-function cellOutlines([rows, columns, layers]: Vec3): BufferGeometry {
-  return linesOrTriangles(
-    range(layers).flatMap((k) => {
-      const z = k * LAYER_SPACING
-      return [
-        ...range(rows + 1).flatMap((x) => [x, 0, z, x, columns, z]),
-        ...range(columns + 1).flatMap((y) => [0, y, z, rows, y, z]),
-      ]
-    }),
-  )
+function cellOutlines(rows: number, columns: number): BufferGeometry {
+  return linesOrTriangles([
+    ...range(rows + 1).flatMap((x) => [x, 0, 0, x, columns, 0]),
+    ...range(columns + 1).flatMap((y) => [0, y, 0, rows, y, 0]),
+  ])
 }
 
-function ducks(positions: Vec3[], geometry: BufferGeometry, material: Material): InstancedMesh {
+interface Layer {
+  cells: Mesh[]
+  outlines: LineSegments
+  ducks: InstancedMesh
+}
+
+/**
+ * Makes layers be drawn from the farthest to the nearest. Comparing depths instead would let bits
+ * of ducks show through the layer they touch.
+ */
+function orderLayers(layers: Layer[], fromBelow: boolean): void {
+  layers.forEach(({ cells, outlines, ducks }, k) => {
+    const first = 1 + 3 * (fromBelow ? layers.length - 1 - k : k)
+    ducks.renderOrder = fromBelow ? first : first + 2
+    for (const mesh of cells) mesh.renderOrder = fromBelow ? first + 1 : first
+    outlines.renderOrder = fromBelow ? first + 2 : first + 1
+  })
+}
+
+function createDucks(positions: Vec3[], geometry: BufferGeometry, material: Material): InstancedMesh {
   const mesh = new InstancedMesh(geometry, material, positions.length)
   positions.forEach((position, i) => {
     mesh.setMatrixAt(i, new Matrix4().makeTranslation(...position))

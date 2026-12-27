@@ -8,6 +8,9 @@ const BUTTON_TEXT: Record<ButtonState, string> = {
   correct: 'Correct! Next level',
 }
 
+/** Symbols that take extra taps to reach on a phone's keyboard. */
+const SYMBOLS = ['[', ']', ':', ',', '-']
+
 export interface CodeBox {
   root: HTMLElement
   setButton(state: ButtonState): void
@@ -28,6 +31,18 @@ export function createCodeBox(submit: (code: string) => void): CodeBox {
   // Keeps the cursor in the input while the button is clicked
   const button = element('button', { onpointerdown: (event) => event.preventDefault() })
 
+  const symbols = SYMBOLS.map((symbol) =>
+    element('button', {
+      type: 'button',
+      textContent: symbol,
+      onpointerdown: (event) => event.preventDefault(),
+      onclick: () => {
+        input.focus()
+        input.setRangeText(symbol, input.selectionStart!, input.selectionEnd!, 'end')
+      },
+    }),
+  )
+
   const root = element(
     'form',
     {
@@ -40,6 +55,7 @@ export function createCodeBox(submit: (code: string) => void): CodeBox {
     element('div', { className: 'line-numbers' }, element('span', {}, '1'), element('span', {}, '2')),
     element('div', { className: 'code' }, 'arr[', input, ']'),
     button,
+    element('div', { className: 'symbols' }, ...symbols),
   )
 
   // Holding Enter must not skip through levels

@@ -7,6 +7,9 @@ import { element } from './element'
 import { createHeader } from './header'
 import { createDivider } from './splitter'
 
+/** Focusing the input on these brings up a keyboard that covers the game. */
+const ON_SCREEN_KEYBOARD = '(max-width: 699px), (pointer: coarse)'
+
 const GITHUB_URL = 'https://github.com/0stam/numpy-ducky'
 
 export function startApp(root: HTMLElement, levels: readonly Level[]): void {
@@ -47,7 +50,7 @@ export function startApp(root: HTMLElement, levels: readonly Level[]): void {
     error.textContent = ''
     codeBox.setButton('check')
     codeBox.clear()
-    codeBox.focus()
+    if (!matchMedia(ON_SCREEN_KEYBOARD).matches) codeBox.focus()
     picture.show(levels[index], unansweredCells(levels[index]))
   }
 

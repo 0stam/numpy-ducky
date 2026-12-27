@@ -121,19 +121,15 @@ test('the wheel zooms the picture, not the page', async ({ page }) => {
   await expect.poll(() => duckPixels(page)).toBeLessThan(before * 0.7)
 })
 
-test('labels are no larger than in the original at common sizes', async ({ page }) => {
+test('labels grow with the window up to the original size', async ({ page }) => {
   await page.goto('/#28')
-  for (const [width, height] of [[1366, 650], [1918, 950]]) {
+  // The original always used 20 pixels
+  for (const [width, height, size] of [[1366, 650, 16.8], [1918, 950, 20], [1366, 650, 16.8]]) {
     await page.setViewportSize({ width, height })
     await expect
       .poll(() => canvas(page).getAttribute('data-label-size').then(Number))
-      .toBeLessThanOrEqual(20)
+      .toBeCloseTo(size, 1)
   }
-  const large = Number(await canvas(page).getAttribute('data-label-size'))
-  await page.setViewportSize({ width: 1366, height: 650 })
-  await expect
-    .poll(() => canvas(page).getAttribute('data-label-size').then(Number))
-    .toBeLessThan(large)
 })
 
 test('leaving a 3D level before it has loaded keeps the new level on screen', async ({ page }) => {
